@@ -1,0 +1,5 @@
+{
+  "lead_in": 1.0,
+  "rate": "-2%",
+  "voice": { "zh": "zh-CN-YunyangNeural", "en": "en-US-AndrewNeural" }
+}

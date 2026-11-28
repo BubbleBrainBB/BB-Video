@@ -8,7 +8,7 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-97ca00" alt="MIT license"></a>
-<a href="#style-gallery"><img src="https://img.shields.io/badge/styles-40-fe7d37" alt="40 styles"></a>
+<a href="#style-gallery"><img src="https://img.shields.io/badge/styles-41-fe7d37" alt="41 styles"></a>
 <a href="#install-and-requirements"><img src="https://img.shields.io/badge/npm%20deps-0-44cc11" alt="no npm dependencies"></a>
 <a href="#what-it-makes"><img src="https://img.shields.io/badge/aspect-16%3A9%20%C2%B7%209%3A16-007ec6" alt="16:9 and 9:16"></a>
 <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/README-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-8250df" alt="简体中文 README"></a>
@@ -58,9 +58,9 @@ The video follows the language of your request. Chinese and English are fully tu
 <!-- gallery:start -->
 ## Style gallery
 
-40 styles, one sample each, all made with this skill. Click a thumbnail for the full video with sound; the mp4s are on the [samples release](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples). The top row of each group plays a 7 s GIF and the second row shows a still; the full description of every style is folded under its group. Narration is mostly in Chinese; the four website promos and the swiss sample are music-only.
+41 styles, one sample each, all made with this skill. Click a thumbnail for the full video with sound; the mp4s are on the [samples release](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples). The top row of each group plays a 7 s GIF and the other rows show stills; the full description of every style is folded under its group. Narration is mostly in Chinese; the four website promos and the swiss sample are music-only.
 
-### Hand-drawn & painted · 8 styles
+### Hand-drawn & painted · 9 styles
 
 <table>
 <tr>
@@ -80,12 +80,17 @@ The video follows the language of your request. Chinese and English are fully tu
 <sub>Pencil test on animation paper</sub>
 </td>
 <td width="25%" valign="top">
-<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/drawnworld.mp4"><img src="examples/drawnworld/preview.gif" width="100%" alt="drawnworld"></a><br>
-<b><code>drawnworld</code></b><br>
-<sub>One pen draws a whole world</sub>
+<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/hudson.mp4"><img src="examples/hudson/preview.gif" width="100%" alt="hudson"></a><br>
+<b><code>hudson</code></b><br>
+<sub>Ridge behind ridge, fading blue</sub>
 </td>
 </tr>
 <tr>
+<td width="25%" valign="top">
+<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/drawnworld.mp4"><img src="examples/drawnworld/poster.jpg" width="100%" alt="drawnworld"></a><br>
+<b><code>drawnworld</code></b><br>
+<sub>One pen draws a whole world</sub>
+</td>
 <td width="25%" valign="top">
 <a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/storybook.mp4"><img src="examples/storybook/poster.jpg" width="100%" alt="storybook"></a><br>
 <b><code>storybook</code></b><br>
@@ -101,16 +106,21 @@ The video follows the language of your request. Chinese and English are fully tu
 <b><code>watercolour</code></b><br>
 <sub>Washes, glazes, bare paper</sub>
 </td>
+</tr>
+<tr>
 <td width="25%" valign="top">
 <a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/impressionist.mp4"><img src="examples/impressionist/poster.jpg" width="100%" alt="impressionist"></a><br>
 <b><code>impressionist</code></b><br>
 <sub>Impasto oil, no black shadows</sub>
 </td>
+<td width="25%"></td>
+<td width="25%"></td>
+<td width="25%"></td>
 </tr>
 </table>
 
 <details>
-<summary>Full descriptions, samples and sources for these 8 styles</summary>
+<summary>Full descriptions, samples and sources for these 9 styles</summary>
 
 - **`whiteboard`**: an infinite hand-drawn board: handwriting, arrows, KaTeX formulas, cartoon characters that talk and point; ends on a numbered "knowledge map"<br>Sample: Liu Bang slays the white snake (a Han-dynasty legend) · [GIF](examples/whiteboard/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/whiteboard.mp4)
 - **`marker`**: a glossy dry-erase whiteboard drawn in smooth, saturated liquid marker ink (no floating hand/pen): bold black felt-tip outlines, broad overlapping translucent chisel-tip marker fills (`multiply` layering), flat-tip highlighter sweeps, real stroke-order English and Chinese handwriting with subtle alcohol-ink overlap darkening, round magnets pinning cards/photos, and clean dry-erase S-sweep wipes between boards that leave faint ghosting streaks behind<br>Sample: The 25-Minute Rule (English narration): why the Pomodoro technique works — scrolling vs a 25:00 sprint, the 23-minute interruption cost charted in broad red and green marker fills, the Zeigarnik effect, and three magnet-pinned steps separated by dry-erase S-sweep wipes that leave faint ghosting streaks · [GIF](examples/marker/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/marker.mp4)<br><sub>Drawn in code · sources: Francesco Cirillo, Gloria Mark et al. (CHI 2008), Bluma Zeigarnik (1927)</sub>
@@ -120,6 +130,7 @@ The video follows the language of your request. Chinese and English are fully tu
 - **`ink`**: ink-wash handscroll: brush strokes, seals, figures in Chinese painting style<br>Sample: The Tang poem "On Stork Tower" · [GIF](examples/ink/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/ink.mp4)
 - **`watercolour`**: a watercolour being painted on cold-press paper, with no outlines: colour makes the shapes. Washes are transparent and darken each other like real glazes, so bare paper is the only white; pigment gathers into a slightly darker, uneven rim where a wash dried and settles into the paper's tooth; the painting's ragged edge stays inside the frame. Paint blooms out from where the brush touched, follows a stroke or grows along a branch, dark and soft while wet, then dry and hard-edged. Colour can be washed out again by a wet front that leaves a pale stain, and comes back as a new glaze. Information is told in paint: a counted field of dabs where a share loses or takes colour, swatches whose depth is the number, strokes pulled up from a pencil baseline, a pencil-ringed close-up, one glaze over the whole scene. A slow camera over one sheet, a fresh sheet per chapter, serif notes that soak in, a painted title<br>Sample: Why corals are turning white: a reef is painted in, then washed white patch by patch; a pencil-ringed close-up of one polyp shows the algae that give it colour and food being pushed out by warm water; the four global bleaching events as swatches that deepen (21% → 37% → 68% → 84% of reef area under bleaching-level heat) and a hundred dabs of which 84 lose their colour; then what recovery takes · [GIF](examples/watercolour/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/watercolour.mp4)<br><sub>Painted in code, no photos · sources: NOAA Coral Reef Watch, NOAA Ocean Service, NOAA NESDIS, ICRI, AIMS, GBRMPA, GCRMN</sub>
 - **`impressionist`**: an impressionist impasto oil painting on primed woven linen canvas: thick, opaque hog-bristle brushstrokes that blend two pigments on the brush with fine bristle grooves and subtle 3D impasto ridge highlights and shadows. Shadows are painted in luminous cobalt blue and violet rather than black (broken colour / optical mixing); harbour water shimmers horizontally, sunlit fields sway, starry skies swirl, and the exact same scene can shift continuously across hours of light. Information is told in thick oil paint — squeezed pigment swatches, side-by-side colour studies and palette-knife impasto bars — with diagonal palette-knife sweeps between canvases and Debussy-inspired Lydian piano and strings<br>Sample: Why Shadows Aren't Black (English narration): how the 1841 tin paint tube and vivid new pigments took artists outdoors — shimmering harbour sunrise, four sculpted oil swatches, a Monet haystack shifting into violet-amber dusk beside a studio-vs-outdoor shadow study, and Rouen Cathedral transforming from golden stone into starry cobalt night · [GIF](examples/impressionist/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/impressionist.mp4)<br><sub>Painted in code, no photos · sources: Musée Marmottan Monet, Metropolitan Museum of Art, Smithsonian, National Gallery, Musée d'Orsay</sub>
+- **`hudson`**: a 19th-century American wilderness panorama in smooth oil glazes, built in depth: a low sun veiled in haze, ridge behind ridge fading paler and bluer (aerial perspective), light rays in the valley air, a mirror lake with a path of glitter, a dark foreground of framing pines, a blasted tree and rocks, and one tiny figure for scale; canvas weave, fine age cracks and amber varnish over the paint, a gilt frame on a burgundy museum wall. The canvas is glazed in over an umber underpainting and the light comes up last; the air is a dial — thicken it, thin it, or take it away (the sky goes black and the far ridge is as dark and sharp as the near one); one picture turns from noon to sunset to dusk; the camera pushes in with real parallax and walks along the wall from one framed painting to the next. Information is told as engraved labels on leader lines, a surveyor's sight line, oil colour chips matched to the painting's own air, and museum wall labels (WebGL2)<br>Sample: Why Distant Mountains Look Blue (English narration): the same forest is deep green nearby and pale blue far away, and the blue is in the air between; one green seen through more and more air becomes three colour chips; the air is taken out of the painting — a black sky, every ridge equally dark and sharp — before a walk to a painting of the Moon; the Cherokee name for the Great Smoky Mountains, Shaconage, means “place of the blue smoke”; Leonardo named it aerial perspective, and a last canvas is glazed in ridge by ridge, near to far, and turns to sunset · [GIF](examples/hudson/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/hudson.mp4)<br><sub>All four paintings are original and drawn in code; none copies an existing painting · Sources: Encyclopaedia Britannica, AMS Glossary of Meteorology, U.S. National Park Service, NASA Earth Observatory, BBC Sky at Night Magazine, The Metropolitan Museum of Art</sub>
 
 </details>
 

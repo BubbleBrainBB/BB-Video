@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>__TITLE__ · hudson</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/libre-caslon-text@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/libre-caslon-text@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/libre-caslon-text@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/600.css">
+<style>html,body{margin:0;background:#1a1210}#stage{position:relative;overflow:hidden}</style>
+<script src="assets/manifest.js"></script>
+<script src="timeline.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/promo.js"></script>
+<script src="lib/hudson.js"></script>
+</head><body><div id="stage"></div><script>
+// __TITLE__ · hudson, narrated. Hand-written PROMO.compose: read styles/hudson/STYLE.md first.
+// Every on-screen title, note, swatch and plate must be traceable in brief.md.
+const { M: L10N } = PROMO;
+PROMO.compose({
+  bpm: 66, offset: 0, grain: false, chapters: false, tail: 1.2,
+  theme: { bg: '#1a1210', fg: '#fff4dc', ink: '#2a2118', muted: '#a89a82', accent: '#e0a23e', paper: '#f3ead6', fonts: { display: '"Cinzel", "Noto Serif SC", serif', serif: '"Libre Caslon Text", "Noto Serif SC", serif', sans: '"Libre Caslon Text", "Noto Serif SC", serif' } },
+  build: (F) => {
+    const T = F.T, s = T.start, e = T.end;
+    const H = PROMO.hudson(F, { light: 'golden', seed: '__TITLE__' });
+    // one painting, far to near: sky, three ranges fading into the air, a lake, the near shore, a dark foreground
+    H.sky({ sun: [H.L(-380, -120), -60], clouds: 0.45, rays: 0.6 });
+    H.range({ y: 30, amp: 150, depth: 0.92, kind: 'peaks', mat: 'rock', peak: { x: H.L(430, 150), w: 360, h: 170 } });
+    H.range({ y: 110, amp: 110, depth: 0.74, kind: 'peaks', mat: 'rock' });
+    H.range({ y: 175, amp: 80, depth: 0.5, kind: 'hills', mat: 'forest' });
+    H.water({ y: 250 });
+    H.range({ y: 335, amp: 55, depth: 0.2, kind: 'forest', mat: 'autumn' });
+    const fg = H.range({ y: H.L(455, 760), amp: 40, depth: 0.04, kind: 'hills', mat: 'earth' });
+    H.tree({ on: fg, x: H.L(-770, -400), h: 760, kind: 'pine' });
+    H.tree({ on: fg, x: H.L(-560, -250), h: 520, kind: 'pine' });
+    H.tree({ on: fg, x: H.L(760, 390), h: 620, kind: 'broadleaf', autumn: true });
+    H.rocks({ on: fg, x: H.L(330, 150), h: 100 });
+    H.figure({ on: fg, x: H.L(180, 60), h: 62 });
+    H.paintIn({ at: 0, dur: 3 });
+    H.title(L10N('开场标题', 'Opening Title'), { y: H.L(-330, -560), size: 64, sub: L10N('一句副题', 'One quiet line under it'), at: 1.6 });
+    H.note(L10N('远山', 'the far range'), { to: [H.L(430, 150), -110], depth: 0.92, dx: -110, dy: -70, at: s('l1') + 0.4 });
+
+    H.cam(0, { x: 0, y: 0, z: 1 });
+    H.cam(e('l1'), { x: 30, y: -6, z: 1.08 });
+
+    F.section(0, 1, { name: 'open' });
+    F.section(e('l1') + 0.2, 1, { name: 'close' });
+    F.coverAt(Math.max(3.4, e('l1') - 0.4));
+  },
+});
+</script></body></html>

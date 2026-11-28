@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>__TITLE__ · hudson</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/libre-caslon-text@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/libre-caslon-text@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/libre-caslon-text@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/600.css">
+<style>html,body{margin:0;background:#1a1210}#stage{position:relative;overflow:hidden}</style>
+<script src="assets/manifest.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/promo.js"></script>
+<script src="lib/hudson.js"></script>
+</head><body><div id="stage"></div><script>
+// __TITLE__ · hudson, on the beat (promo). Read styles/hudson/STYLE.md first.
+const { M: L10N } = PROMO;
+PROMO.compose({
+  bpm: 66, offset: 0.2, duration: 20, grain: false, chapters: false,
+  theme: { bg: '#1a1210', fg: '#fff4dc', ink: '#2a2118', muted: '#a89a82', accent: '#e0a23e', paper: '#f3ead6', fonts: { display: '"Cinzel", "Noto Serif SC", serif', serif: '"Libre Caslon Text", "Noto Serif SC", serif', sans: '"Libre Caslon Text", "Noto Serif SC", serif' } },
+  build: (F) => {
+    const b = (n) => F.beat(n);
+    F.section(0, 1, { name: 'hook' }); F.section(b(8), 2, { name: 'build' }); F.section(b(14), 3, { name: 'drop', hit: true }); F.section(b(19), 1, { name: 'resolve' });
+    const H = PROMO.hudson(F, { light: 'golden', seed: '__TITLE__' });
+    // one painting, far to near: sky, three ranges fading into the air, a lake, the near shore, a dark foreground
+    H.sky({ sun: [H.L(-380, -120), -60], clouds: 0.45, rays: 0.6 });
+    H.range({ y: 30, amp: 150, depth: 0.92, kind: 'peaks', mat: 'rock', peak: { x: H.L(430, 150), w: 360, h: 170 } });
+    H.range({ y: 110, amp: 110, depth: 0.74, kind: 'peaks', mat: 'rock' });
+    H.range({ y: 175, amp: 80, depth: 0.5, kind: 'hills', mat: 'forest' });
+    H.water({ y: 250 });
+    H.range({ y: 335, amp: 55, depth: 0.2, kind: 'forest', mat: 'autumn' });
+    const fg = H.range({ y: H.L(455, 760), amp: 40, depth: 0.04, kind: 'hills', mat: 'earth' });
+    H.tree({ on: fg, x: H.L(-770, -400), h: 760, kind: 'pine' });
+    H.tree({ on: fg, x: H.L(-560, -250), h: 520, kind: 'pine' });
+    H.tree({ on: fg, x: H.L(760, 390), h: 620, kind: 'broadleaf', autumn: true });
+    H.rocks({ on: fg, x: H.L(330, 150), h: 100 });
+    H.figure({ on: fg, x: H.L(180, 60), h: 62 });
+    // open on the framed canvas being painted, then step into it
+    H.wall(0, { y: 70, z: 0.66 }); H.wall(b(4), { y: 70, z: 0.66 }); H.wall(b(7), { z: 1 });
+    H.paintIn({ at: b(0.5), dur: b(5) });
+    H.plate('__TITLE__', { sub: L10N('一句话说明价值', 'One line that says what it is for'), size: 66, subSize: 38, at: b(1), until: b(6.5) });
+    H.title(L10N('第一个卖点', 'The first thing it does'), { y: H.L(-330, -560), size: 60, at: b(8), until: b(13.5) });
+    H.note(L10N('一个具体的点', 'one concrete point'), { to: [H.L(430, 150), -110], depth: 0.92, dx: -110, dy: -70, at: b(9.5), until: b(13.5) });
+    H.note(L10N('再一个', 'and another'), { to: [H.L(180, 60), 300], depth: 0.2, dx: 110, dy: -80, at: b(11.5), until: b(13.5) });
+    H.light(b(12), 'golden'); H.light(b(15), 'sunset');
+    H.title('__TITLE__', { y: H.L(-80, -200), size: 96, sub: L10N('一句话总结', 'One line to remember'), at: b(15) });
+    H.cam(b(7), { z: 1 }); H.cam(b(14), { x: 40, z: 1.1 }); H.cam(b(21), { x: 20, z: 1.16 });
+    F.coverAt(b(16.5));
+  },
+});
+</script></body></html>

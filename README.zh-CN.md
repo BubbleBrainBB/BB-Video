@@ -8,7 +8,7 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-97ca00" alt="MIT license"></a>
-<a href="#风格画廊"><img src="https://img.shields.io/badge/%E9%A3%8E%E6%A0%BC-40%20%E7%A7%8D-fe7d37" alt="40 种风格"></a>
+<a href="#风格画廊"><img src="https://img.shields.io/badge/%E9%A3%8E%E6%A0%BC-41%20%E7%A7%8D-fe7d37" alt="41 种风格"></a>
 <a href="#安装与环境"><img src="https://img.shields.io/badge/npm%20%E4%BE%9D%E8%B5%96-0-44cc11" alt="没有 npm 依赖"></a>
 <a href="#能做什么"><img src="https://img.shields.io/badge/%E7%94%BB%E5%B9%85-16%3A9%20%C2%B7%209%3A16-007ec6" alt="横屏 16:9，竖屏 9:16"></a>
 <a href="README.md"><img src="https://img.shields.io/badge/README-English-8250df" alt="English README"></a>
@@ -58,9 +58,9 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 <!-- gallery:start -->
 ## 风格画廊
 
-40 种风格，每种一支用这个技能做的样片。点图看带声音的完整视频，mp4 都在 [samples 发布页](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples)。每组第一排是 7 秒的动图，第二排是静态封面；每种风格的完整说明折叠在各组下面。旁白以中文为主；四支网站宣传片和 swiss 样片只有音乐。
+41 种风格，每种一支用这个技能做的样片。点图看带声音的完整视频，mp4 都在 [samples 发布页](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples)。每组第一排是 7 秒的动图，其余是静态封面；每种风格的完整说明折叠在各组下面。旁白以中文为主；四支网站宣传片和 swiss 样片只有音乐。
 
-### 手绘与笔触 · 8 种
+### 手绘与笔触 · 9 种
 
 <table>
 <tr>
@@ -80,12 +80,17 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 <sub>动画纸上的铅笔样片</sub>
 </td>
 <td width="25%" valign="top">
-<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/drawnworld.mp4"><img src="examples/drawnworld/preview.gif" width="100%" alt="drawnworld"></a><br>
-<b><code>drawnworld</code></b> 线稿成世界<br>
-<sub>一支笔画完，颜色才漫开</sub>
+<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/hudson.mp4"><img src="examples/hudson/preview.gif" width="100%" alt="hudson"></a><br>
+<b><code>hudson</code></b> 哈德逊河画派<br>
+<sub>层层远山，越远越蓝</sub>
 </td>
 </tr>
 <tr>
+<td width="25%" valign="top">
+<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/drawnworld.mp4"><img src="examples/drawnworld/poster.jpg" width="100%" alt="drawnworld"></a><br>
+<b><code>drawnworld</code></b> 线稿成世界<br>
+<sub>一支笔画完，颜色才漫开</sub>
+</td>
 <td width="25%" valign="top">
 <a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/storybook.mp4"><img src="examples/storybook/poster.jpg" width="100%" alt="storybook"></a><br>
 <b><code>storybook</code></b> 手绘绘本<br>
@@ -101,16 +106,21 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 <b><code>watercolour</code></b> 水彩<br>
 <sub>颜料晕开、叠色、留白</sub>
 </td>
+</tr>
+<tr>
 <td width="25%" valign="top">
 <a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/impressionist.mp4"><img src="examples/impressionist/poster.jpg" width="100%" alt="impressionist"></a><br>
 <b><code>impressionist</code></b> 印象派<br>
 <sub>厚涂笔触，影子不用黑</sub>
 </td>
+<td width="25%"></td>
+<td width="25%"></td>
+<td width="25%"></td>
 </tr>
 </table>
 
 <details>
-<summary>这 8 种风格的完整说明、样片和资料来源</summary>
+<summary>这 9 种风格的完整说明、样片和资料来源</summary>
 
 - **`whiteboard` 白板**：一块无限大的手绘白板：手写字、箭头、KaTeX 公式、会说话会指的卡通人物；结尾拉远成带编号的"知识地图"<br>样片：刘邦斩白蛇（典故） · [动图](examples/whiteboard/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/whiteboard.mp4)
 - **`marker` 马克笔白板**：一块微反光的冷白搪瓷干擦白板，用顺滑饱满的液态白板马克笔实时绘出画面（默认无浮空手/笔）：粗黑马克笔勾勒轮廓、宽头彩色马克笔以半透明叠色斜涂上色（`multiply` 重叠处自然加深，无蜡笔干涩感）、平头荧光笔一扫高亮、英/中文按真实笔顺手写、彩色圆磁铁固定卡片；每讲完一页用干擦 S 形扫过清空并留下极淡的灰印残影<br>样片：《The 25-Minute Rule》（英文旁白）：用液态干擦马克笔讲番茄工作法为什么有效——刷手机对比 25:00 计时、红绿宽马克笔柱状图讲被打断一次恢复需 23 分钟、蔡格尼克效应，以及三张彩色圆磁铁固定的实操卡片，页间用干擦 S 形扫过清空并留淡灰残影 · [动图](examples/marker/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/marker.mp4)<br><sub>用代码画的 · 资料来源：Francesco Cirillo、Gloria Mark 等（CHI 2008）、Bluma Zeigarnik（1927）</sub>
@@ -120,6 +130,7 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 - **`ink` 水墨**：手卷：笔触、印章、国画人物<br>样片：唐诗《登鹳雀楼》 · [动图](examples/ink/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/ink.mp4)
 - **`watercolour` 水彩**：一张正在冷压纸上画出来的水彩，不勾边，颜色自己成形。色层是透明的，像真的罩色一样层层叠深，白色只来自留白的纸；颜料干后在边缘聚成一圈略深、宽窄不均的水痕，沉进纸纹里；画的毛边留在画面里。颜料从落笔处晕开、顺着一笔扫过、或沿着枝干长出来，湿的时候深而软，干了变浅、边缘变硬。颜色还能被一道水线洗掉，留下淡淡的色渍，再罩一层又回来。信息用颜料讲：一片数得清的色点（其中一部分被洗掉或换色）、深浅就是数值的色卡、从铅笔基线往上拉的笔画、铅笔圈起来的特写、罩在整个场景上的一层色。镜头在一张纸上慢慢移，每章换一张新纸；衬线小字渗出来，标题是画上去的<br>样片：《珊瑚为什么在变白》：一片珊瑚礁画出来，再一片片被洗白；铅笔圈起来的特写里，给珊瑚颜色和养分的共生藻被过热的海水逼走；四次全球大白化画成越来越深的色卡（遇到白化级高温的珊瑚礁面积 21% → 37% → 68% → 84%），100 个色点里 84 个被洗掉颜色；最后是恢复要多久 · [动图](examples/watercolour/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/watercolour.mp4)<br><sub>用代码画的，没有照片 · 资料来源：NOAA Coral Reef Watch、NOAA Ocean Service、NOAA NESDIS、ICRI、AIMS、GBRMPA、GCRMN</sub>
 - **`impressionist` 印象派油画**：亚麻油画布上的厚涂印象派油画：不透明的猪鬃粗笔触一笔笔堆叠成形，每笔混合双色颜料，带有细腻鬃毛刷纹与微立体厚涂高光阴影。阴影绝不用纯黑，而是用钴蓝与紫罗兰并置（印象派分色光学混色）；港口水面波光粼粼、阳光麦田轻摆、星夜天空漩涡流转，同一建筑还能随日光从金色正午渐变成钴蓝星夜；信息用油画颜料讲——挤出的厚涂色团、并列色彩研究卡、刮刀油画柱状图，换场时以斜向刮刀油彩扫过画布，配德彪西风莉迪亚调式钢琴与弦乐<br>样片：《Why Shadows Aren't Black》（英文旁白）：为什么影子不是黑色的——1874 巴黎雾港日出、1841 锡管颜料与四团厚涂油彩色块、从正午渐变为暮色的莫奈干草堆与钴蓝紫罗兰阴影对比，以及在旋转星夜下从金色石墙化作钴蓝剪影的鲁昂大教堂（25 幅干草堆、30+ 幅大教堂） · [动图](examples/impressionist/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/impressionist.mp4)<br><sub>用代码厚涂绘制，没有照片 · 资料来源：马蒙丹莫奈美术馆、大都会艺术博物馆、史密森学会、英国国家美术馆、奥赛博物馆</sub>
+- **`hudson` 哈德逊河画派**：19 世纪美国荒野全景画，用平滑的油画罩染画出纵深：低垂的太阳隐在雾气里，一层层山脊越远越淡、越远越蓝（空气透视），光束落在山谷的雾里，湖面如镜、一道碎金，深色的前景里是当画框用的松树、枯树和岩石，还有一个衬托尺度的小人；画面上有画布纹理、细小的龟裂和琥珀色清漆，外面是鎏金画框，挂在暗红色的美术馆墙上。画是当场画出来的：先是赭色底稿，颜色一层层罩上去，最后光亮起来；空气可以调——变浓、变淡，或者整个拿走（天空变黑，远山和近山一样深、一样清楚）；同一幅画能从正午走到日落再到黄昏；镜头带着真实视差推进画里，再沿着墙从一幅画走到下一幅；信息用雕版式的标注讲：引线上的斜体小字、测量员的视线、按画里的空气算出来的油彩色卡、画框旁的展签（WebGL2）<br>样片：《Why Distant Mountains Look Blue》（英文旁白）：远山为什么是蓝的——同一片森林，近处深绿、远处淡蓝，蓝色不在山上，而在中间的空气里；同一种绿透过越来越多的空气，变成三张色卡；把空气拿走，天空变黑、每道山脊一样深一样清楚，再走到月球那幅画前；大雾山的切罗基语名字 Shaconage 意为“蓝烟之地”；达·芬奇把它叫作空气透视，最后一幅画从近到远一层层罩上颜色，转成日落 · [动图](examples/hudson/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/hudson.mp4)<br><sub>四幅画都是原创、用代码画的，没有临摹任何现有画作 · 资料来源：大英百科全书、美国气象学会术语表、美国国家公园管理局、NASA Earth Observatory、BBC Sky at Night Magazine、大都会艺术博物馆</sub>
 
 </details>
 

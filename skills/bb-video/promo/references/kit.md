@@ -287,6 +287,8 @@ Impressionist oil painting (`impressionist`) likewise: hand-written only (`PROMO
 
 3D pop-up paper diorama (`popup`) likewise: hand-written only (`await PROMO.popup(F, opt)`, `styles/popup/STYLE.md`), starters `styles/popup/explain.html` (narrated) and `index.html` (on the beat). Built in Three.js (`0.170.0`) with a custom tilt-shift macro depth-of-field pass and bloom: square painted paper tiles flip from a sepia architectural blueprint into colour ahead of a folk-art steam train (`W.tiles`, `W.track`, `W.train`), flat paper buildings/viaducts/trees/hills/lamps hinge 90° upright (`W.barn`, `W.bridge`, `W.windmill`, `W.tree`, `W.hill`, `W.house`, `W.station`, `W.clocktower`, `W.lamp`, `W.sailboat`), and lighting transitions from sunlit day to dusk to a glowing twilight harbour (`W.sky`) before pulling back wide (`W.camera`).
 
+Hudson River School landscape (`hudson`) likewise: hand-written only (`PROMO.hudson(F, opt)`, `styles/hudson/STYLE.md`), starters `styles/hudson/explain.html` (narrated) and `index.html` (on the beat). One WebGL2 fragment shader paints each canvas far to near (`H.sky`, `H.range` layers, `H.water`), trees and figures stand on a layer (`{ on: layer }`), and light, air and both cameras are keyed in time (`H.light`, `H.air`, `H.cam`, `H.wall`); scenes are framed paintings along one wall (`H.scene`, a gallery walk between them). With narration, titles go on the canvas or on a wall label beside the frame (`H.card`), not on the brass plate under it (the captions sit there).
+
 ## Adding a style
 
 1. Write `../styles/<name>/STYLE.md` from `../styles/TEMPLATE.md` (Chinese version: `../styles/TEMPLATE.zh.md`), and make `runtime/<name>.js`, the starter page, sound and score.
