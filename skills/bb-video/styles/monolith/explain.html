@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>__TITLE__ · monolith</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/400.css">
+<style>html,body{margin:0;background:#000}#stage{position:relative;overflow:hidden}</style>
+<script src="assets/manifest.js"></script>
+<script src="timeline.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/promo.js"></script>
+<script src="lib/monolith.js"></script>
+</head><body><div id="stage"></div><script>
+// __TITLE__ · monolith, narrated. Hand-written PROMO.compose: read styles/monolith/STYLE.md first.
+// Every on-screen title, tag, figure and readout line must be traceable in brief.md.
+const { M: L10N } = PROMO;
+PROMO.compose({
+  bpm: 52, offset: 0, grain: false, chapters: false, tail: 1.6,
+  theme: { bg: '#000000', fg: '#f4f1ea', ink: '#f4f1ea', muted: '#8a8f8e', accent: '#e39a44', paper: '#101112', fonts: { display: '"Jost", "Noto Sans SC", sans-serif', serif: '"Jost", "Noto Sans SC", sans-serif', sans: '"Jost", "Noto Sans SC", sans-serif' } },
+  build: (F) => {
+    const T = F.T, s = T.start, e = T.end;
+    const M = PROMO.monolith(F, { look: 'mist', seed: '__TITLE__' });
+    // one set: a slab the size of a tower standing in shallow water, a figure at its foot
+    M.ground({ kind: 'water' });
+    M.sun({ az: -150, el: 16 });
+    M.fog({ vis: 2400, shafts: 0.6 });
+    M.body({ shape: 'slab', at: [0, 190, 0], size: [60, 190, 24], mat: 'dark', round: 2, seams: 38 });
+    M.figure({ at: [-110, 0, M.L(-1150, -1500)] });
+    M.cam(0, { pos: [-260, 9, M.L(-1560, -1900)], look: [0, 150, 0], fov: M.L(34, 30) });
+    M.cam(e('l1') + 1.6, { pos: [-200, 9, M.L(-1380, -1720)], look: [0, 156, 0], fov: M.L(34, 30) });
+    M.title(L10N('开场标题', 'Opening Title'), { y: M.L(-150, -420), size: M.L(70, 46), sub: L10N('一行小字', 'one small line'), at: 0.5, until: s('l1') + 2.5 });
+    M.scale({ from: [110, 0, 0], to: [110, 380, 0], label: L10N('380 米', '380 M'), dx: M.L(130, 90), dy: 0, size: M.L(46, 38), at: s('l1') + 0.8 });
+    M.tag(L10N('一个人', 'one person'), { to: [-110, 2.6, M.L(-1150, -1500)], dx: -80, dy: -50, size: 34, mark: false, at: s('l1') + 2.4 });
+
+    F.section(0, 1, { name: 'open' });
+    F.section(e('l1') + 0.2, 1, { name: 'close' });
+    F.coverAt(Math.max(1.8, e('l1') - 0.4));
+  },
+});
+</script></body></html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>__TITLE__ · tableau</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/500.css">
+<style>html,body{margin:0;background:#000}#stage{position:relative;overflow:hidden}</style>
+<script src="assets/manifest.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/promo.js"></script>
+<script src="lib/tableau.js"></script>
+</head><body><div id="stage"></div><script>
+// __TITLE__ · tableau, on the beat (promo). Read styles/tableau/STYLE.md first.
+const { M: L10N } = PROMO;
+PROMO.compose({
+  bpm: 54, offset: 0.3, duration: 22, grain: false, chapters: false,
+  theme: { bg: '#05080f', fg: '#f3efe6', ink: '#f3efe6', muted: '#8d96a3', accent: '#ffb264', paper: '#0d121b', fonts: { display: '"Cormorant Garamond", "Noto Serif SC", serif', serif: '"Cormorant Garamond", "Noto Serif SC", serif', sans: '"Inter", "Noto Sans SC", sans-serif' } },
+  build: (F) => {
+    const b = (n) => F.beat(n);
+    F.section(0, 1, { name: 'hook' }); F.section(b(6), 2, { name: 'build' }); F.section(b(13), 3, { name: 'drop', hit: true }); F.section(b(17), 1, { name: 'resolve' });
+    const T = PROMO.tableau(F, { look: 'night', seed: '__TITLE__' });
+    // one plate, back to front: sky, trees, lawn and wet road, three houses (one window still lit), a streetlamp, a parked car
+    T.sky({ horizon: 90, stars: 0.5 });
+    T.treeline({ y: 96, h: 150 });
+    T.ground({ top: 150, walk: 292, road: 346 });
+    T.house({ x: T.L(-600, -330), y: 162, w: 400, h: 150, windows: [{ x: -110 }, { x: 100 }], door: { x: 0 } });
+    const home = T.house({ x: T.L(-60, 40), y: 168, w: 380, h: 250, roof: 'gable', color: '#aeb5b0', door: { x: -90 }, porch: { level: 0.5 },
+      windows: [{ x: 70, y: 96 }, { x: -90, y: 200, w: 62, h: 70 }, { x: 80, y: 200, w: 62, h: 70, lit: true, name: 'bedroom', color: 'warm', figure: {} }] });
+    T.house({ x: T.L(520, 420), y: 160, w: 420, h: 160, color: '#b7a894', windows: [{ x: -120 }, { x: 110 }], door: { x: 10 }, garage: { x: 150, w: 130 } });
+    T.tree({ x: T.L(-330, -140), y: 240, h: 420, kind: 'bare' });
+    const pole = T.pole({ x: T.L(820, 470), y: 300, h: 560 });
+    T.wires({ from: [-T.HW - 40, pole.y + 40], to: pole.top });
+    const lamp = T.lamp({ x: T.L(250, 200), y: 300, h: 420, arm: -1 });
+    T.car({ x: T.L(-480, -260), y: 420, len: 330, facing: 1, color: '#55626a' });
+    T.mailbox({ x: T.L(60, 110), y: 300 });
+    T.cam(0, { x: 0, y: 0, z: 1 }); T.cam(b(19), { x: 30, y: -30, z: 1.1 });
+    // the street goes dark one light at a time; the last window is the product's moment
+    lamp.set(b(9), 0.25, 0.6); home.lights.porch.set(b(10.5), 0, 0.3);
+    T.title(L10N('一句引子', 'A line to open'), { y: T.L(-300, -620), size: 64, at: b(1), until: b(5.5) });
+    T.label(L10N('一个具体的点', 'one concrete point'), { to: [T.L(20, 120), -32], dx: 110, dy: -80, at: b(6), until: b(12) });
+    T.caption({ big: L10N('一个数字', 'A NUMBER'), text: L10N('它说明什么', 'what it means'), at: b(8), until: b(12) });
+    T.title('__TITLE__', { y: T.L(-290, -600), size: 110, sub: L10N('一句话总结', 'ONE LINE TO REMEMBER'), at: b(13) });
+    home.lights.bedroom.set(b(17), 0, 0.2);
+    F.coverAt(b(15));
+  },
+});
+</script></body></html>

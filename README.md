@@ -8,7 +8,7 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-97ca00" alt="MIT license"></a>
-<a href="#style-gallery"><img src="https://img.shields.io/badge/styles-41-fe7d37" alt="41 styles"></a>
+<a href="#style-gallery"><img src="https://img.shields.io/badge/styles-43-fe7d37" alt="43 styles"></a>
 <a href="#install-and-requirements"><img src="https://img.shields.io/badge/npm%20deps-0-44cc11" alt="no npm dependencies"></a>
 <a href="#what-it-makes"><img src="https://img.shields.io/badge/aspect-16%3A9%20%C2%B7%209%3A16-007ec6" alt="16:9 and 9:16"></a>
 <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/README-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-8250df" alt="简体中文 README"></a>
@@ -58,7 +58,7 @@ The video follows the language of your request. Chinese and English are fully tu
 <!-- gallery:start -->
 ## Style gallery
 
-41 styles, one sample each, all made with this skill. Click a thumbnail for the full video with sound; the mp4s are on the [samples release](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples). The top row of each group plays a 7 s GIF and the other rows show stills; the full description of every style is folded under its group. Narration is mostly in Chinese; the four website promos and the swiss sample are music-only.
+43 styles, one sample each, all made with this skill. Click a thumbnail for the full video with sound; the mp4s are on the [samples release](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples). The top row of each group plays a 7 s GIF and the other rows show stills; the full description of every style is folded under its group. Narration is mostly in Chinese; the four website promos and the swiss sample are music-only.
 
 ### Hand-drawn & painted · 9 styles
 
@@ -250,7 +250,7 @@ The video follows the language of your request. Chinese and English are fully tu
 
 </details>
 
-### Retro film & cartoons · 7 styles
+### Retro film & cartoons · 8 styles
 
 <table>
 <tr>
@@ -265,17 +265,22 @@ The video follows the language of your request. Chinese and English are fully tu
 <sub>1930s rubber-hose cartoon</sub>
 </td>
 <td width="25%" valign="top">
-<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/pixel.mp4"><img src="examples/pixel/preview.gif" width="100%" alt="pixel"></a><br>
-<b><code>pixel</code></b><br>
-<sub>8-bit game with chiptune</sub>
-</td>
-<td width="25%" valign="top">
 <a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/trailer.mp4"><img src="examples/trailer/preview.gif" width="100%" alt="trailer"></a><br>
 <b><code>trailer</code></b><br>
 <sub>Letterbox, title cards, BRAAM</sub>
 </td>
+<td width="25%" valign="top">
+<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/tableau.mp4"><img src="examples/tableau/preview.gif" width="100%" alt="tableau"></a><br>
+<b><code>tableau</code></b><br>
+<sub>A street at night, one window lit</sub>
+</td>
 </tr>
 <tr>
+<td width="25%" valign="top">
+<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/pixel.mp4"><img src="examples/pixel/poster.jpg" width="100%" alt="pixel"></a><br>
+<b><code>pixel</code></b><br>
+<sub>8-bit game with chiptune</sub>
+</td>
 <td width="25%" valign="top">
 <a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/goldenage.mp4"><img src="examples/goldenage/poster.jpg" width="100%" alt="goldenage"></a><br>
 <b><code>goldenage</code></b><br>
@@ -291,12 +296,11 @@ The video follows the language of your request. Chinese and English are fully tu
 <b><code>lumen</code></b><br>
 <sub>A dark room, one light source</sub>
 </td>
-<td width="25%"></td>
 </tr>
 </table>
 
 <details>
-<summary>Full descriptions, samples and sources for these 7 styles</summary>
+<summary>Full descriptions, samples and sources for these 8 styles</summary>
 
 - **`newsreel`**: a 1930s cinema newsreel: archive photos with source tags, supers and rubber stamps on scratchy black-and-white film, intertitles, a brass march<br>Sample: The 2026 Tesla Roadster reveal, as a 1930s newsreel · [GIF](examples/newsreel/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/newsreel.mp4)<br><sub>Photos from Wikimedia Commons (CC0 / public domain / CC BY 2.0 Steve Jurvetson)</sub>
 - **`rubberhose`**: a 1930s black-and-white rubber-hose cartoon: grey watercolour washes and pen work behind an inked cast of things that come alive, with white gloves, pie-cut eyes and rubber-hose limbs, all bouncing on the beat to a hot two-beat band, drawn on twos with a boiling line and projected as a worn print (heavy grain, flicker, dust, scratches, a splice bump on every cut). Gags carry the telling: objects wake up and dance, time itself goes wrong, an alarm clock swells and bursts, and the band stops dead while everyone freezes<br>Sample: The Clock Goes Crazy: at midnight a whole clock factory wakes up and dances, time itself goes wrong, an alarm clock explodes, and the night janitor winds the master clock down until everything freezes, except one tiny watch · [GIF](examples/rubberhose/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/rubberhose.mp4)<br><sub>A wordless short with an invented cast, no real people or places named</sub>
@@ -305,10 +309,11 @@ The video follows the language of your request. Chinese and English are fully tu
 - **`goldenage`**: a golden-age American theatrical cartoon: a painted gouache night city of Art Deco towers and warm windows behind inked cel characters, drawn on twos with a boiling line and projected as a film print. Cartoon physics carry the telling: a giant ball flattens to a pancake and rebounds, skyscrapers accordion and ring like springs, an impact frame on every hit, characters hang in mid-air, and dead-still pauses set the laughs up; a small hot band and a slide whistle follow every action<br>Sample: The Moon Fell Down: a tiny worker loosens one screw, the moon drops onto Manhattan and bounces from tower to tower, a crane slings it back into the sky, and then a star comes loose · [GIF](examples/goldenage/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/goldenage.mp4)<br><sub>A wordless short with an invented cast, no real people or places named</sub>
 - **`mystery`**: a deadpan mock-science TV show: a blue 4:3 old-TV picture, an outlined title with red key words, numbered "symptoms" in brush script acted out by rubber-hose cartoon stickers, a chat screen, a storm of words, then a test card; or a case-file look (fog, struck-out guesses, an evidence board, a sourced answer)<br>Sample: Why your friend should call you dad (a deadpan mock-science proof) · [GIF](examples/mystery/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/mystery.mp4)<br><sub>Fiction, for fun · cartoons drawn in code</sub>
 - **`lumen`**: a dark motivational animated short: a code-drawn room nearly all black, lit by one motivated light — a phone screen on a face, a red alarm clock, a desk lamp, moonlight through blinds, dawn at a window — with rim light, a giant shadow on the wall, haze and grain; one original protagonist (a soft square head, a cowlick that shows the mood) acts everything with eyes and brows; slow push-ins that hold on the face, a low second-person voice, white thumbnail-style title cards; facts told in light: a clock racing, gauges, the night as a line, an x-ray of the head<br>Sample: Five more minutes: revenge bedtime procrastination — the night that won't end, what it costs the next day, and one small decision · [GIF](examples/lumen/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/lumen.mp4)<br><sub>General health information, not medical advice · original character and sets drawn in code · sources: Kroese et al. 2014, CDC / AASM, Williamson &amp; Feyer 2000, Van Dongen et al. 2003, Chang et al. 2015</sub>
+- **`tableau`**: a large colour photograph of an ordinary place at the blue hour, staged like a still from a film nobody made: a suburban street after rain, a bedroom or a kitchen at 3 a.m., one figure perfectly still. Every light source is in the frame and does the lighting — a window, a table lamp, an open fridge, a streetlamp's cone, a car's dome light — spilling warm into cold blue dark, with halation round the lamps, a little mist, a wet road that mirrors it all and fine grain. Nothing moves but the light and the air: a window goes dark, a clock turns over a minute, moths circle a lamp, the camera drifts a few percent; plates change with a shutter or a dissolve. Information is a serif title, one large figure with a line under it, a small label on a hairline, and the lights themselves (which window is lit, the time on a clock in the room). Every prop is drawn twice, as colour and as light, and a shader lights the scene (Canvas 2D + WebGL2). It is the look Gregory Crewdson's photographs made familiar, built as original scenes, never a re-staging of an existing photograph<br>Sample: 熬夜的账 (“The Cost of Staying Up”, Mandarin narration): why staying up late is bad for you — at 2 a.m. one window on the street is still lit; 17 hours awake is like a blood alcohol level of 0.05%, 24 hours like 0.10% (a car stopped in the road); the brain clears its waste during sleep, with the space between brain cells growing 60% in mice (rubbish waiting at the kerb under a streetlamp); under 6 hours a night means 4.2 times the chance of catching a cold compared with over 7 (a bedroom, the clock at 03:12); leptin down 18% and ghrelin up 28% (an open fridge); adults need at least 7 hours — and the last window goes dark · [GIF](examples/tableau/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/tableau.mp4)<br><sub>General health information, not medical advice · Scenes are invented and drawn in code · Sources: CDC / NIOSH, OSHA, Xie et al. 2013 (Science), Prather et al. 2015 (Sleep), Spiegel et al. 2004 (Annals of Internal Medicine)</sub>
 
 </details>
 
-### 3D & diagrams · 6 styles
+### 3D & diagrams · 7 styles
 
 <table>
 <tr>
@@ -328,12 +333,17 @@ The video follows the language of your request. Chinese and English are fully tu
 <sub>Wordless stick-figure parable</sub>
 </td>
 <td width="25%" valign="top">
-<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/cutaway.mp4"><img src="examples/cutaway/preview.gif" width="100%" alt="cutaway"></a><br>
-<b><code>cutaway</code></b><br>
-<sub>Slice it open, tour inside</sub>
+<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/monolith.mp4"><img src="examples/monolith/preview.gif" width="100%" alt="monolith"></a><br>
+<b><code>monolith</code></b><br>
+<sub>Something colossal in the fog</sub>
 </td>
 </tr>
 <tr>
+<td width="25%" valign="top">
+<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/cutaway.mp4"><img src="examples/cutaway/poster.jpg" width="100%" alt="cutaway"></a><br>
+<b><code>cutaway</code></b><br>
+<sub>Slice it open, tour inside</sub>
+</td>
 <td width="25%" valign="top">
 <a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/blueprint.mp4"><img src="examples/blueprint/poster.jpg" width="100%" alt="blueprint"></a><br>
 <b><code>blueprint</code></b><br>
@@ -345,12 +355,11 @@ The video follows the language of your request. Chinese and English are fully tu
 <sub>Print-style maps from real data</sub>
 </td>
 <td width="25%"></td>
-<td width="25%"></td>
 </tr>
 </table>
 
 <details>
-<summary>Full descriptions, samples and sources for these 6 styles</summary>
+<summary>Full descriptions, samples and sources for these 7 styles</summary>
 
 - **`toy3d`**: toy 3D: the product's real UI as physical slabs on a desk, a matte vinyl toy hopping across it (three.js)<br>Sample: Linear website promo · [GIF](examples/toy3d/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/toy3d.mp4)<br><sub>Footage from its public website</sub>
 - **`isometric`**: an isometric miniature world: tiles on plinths, low-poly buildings, belts, vans and little people that move on their own; one thing followed through a whole system, its route painted on the ground, a clock on each stage, the part being talked about lifts while the rest fades (three.js)<br>Sample: How a parcel gets to you: one parcel followed from the warehouse to your door · [GIF](examples/isometric/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/isometric.mp4)<br><sub>Figures: China's State Post Bureau, 2025 · the little world and its courier brand are drawn in code</sub>
@@ -358,6 +367,7 @@ The video follows the language of your request. Chinese and English are fully tu
 - **`cutaway`**: a cutaway tour: one complete 3D model of a thing with insides, drawn like a textbook illustration in a single take — flat toon colour in two or three steps with one highlight, outlines in a darker tone of each fill, white paper outside and a cream interior. The closed thing appears with a scale bar tied to the camera, a hole grows in its shell into a cutaway, and the camera flies from part to part: the rest fades back, the part does one small action that shows its job, and a three-row card says its name, what it does and, small and grey, how the drawing differs from the real thing (thicker, larger, fewer, coloured), each with its source in the fact sheet; bordered labels on leader lines, a framed close-up with its own little model, a closing fact on a plate<br>Sample: Inside one eyeball: a human eye opens into a cutaway and a beam of light is followed through nine stops — cornea, pupil, lens, vitreous, retina, macula, rods and cones, blind spot, optic nerve; each card also says how the drawing differs from the real thing · [GIF](examples/cutaway/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/cutaway.mp4)<br><sub>Drawn in code, built in millimetres · sources: EyeWiki (AAO), AAO, Webvision, Purves <i>Neuroscience</i>, StatPearls, Curcio et al. 1990</sub>
 - **`blueprint`**: a blueprint engineering drawing: cyanotype paper with a grid, white line work drafted in construction lines first, dimensions, leaders with numbered balloons, hatched sections, a parts list, a title block and one red pencil; mechanisms really work — gear trains mesh and turn at the right ratios, an escapement locks and releases, springs wind down, cams and levers move — in slow motion or time-lapse shown on the sheet; each subject arrives on a new sheet, and the camera pushes into a detail while the rest of the drawing falls back<br>Sample: What happens inside a mechanical watch: mainspring, going train, escapement, balance, motion work — drawn and running at the right ratios · [GIF](examples/blueprint/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/blueprint.mp4)<br><sub>A generic, illustrative movement · facts from Wikipedia</sub>
 - **`map`**: an animated map from real geodata: paper land, engraved water lines along the coast, parks, street texture, cartographic labels; routes draw on stroke by stroke, a tram or train travels a line and stops on the word, stations pop in, areas spread like ink, callout cards pinned to places, a year counter and a locator globe; the camera turns the globe, dives to the street, flies between places and tilts to follow a train<br>Sample: The Boston subway: from the 1897 tunnel under Boston Common to today's four-colour network · [GIF](examples/map/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/map.mp4)<br><sub>Map drawn from MassDOT / MBTA data, U.S. Census TIGER/Line and Natural Earth</sub>
+- **`monolith`**: something colossal and geometric standing in fog — a slab the height of a tower, a ring a kilometre across, a rough rock four hundred metres long — with a human figure a few pixels tall at its foot; one colour of air per scene (grey-teal mist, amber dust, a white desert, blue dusk, the black of space), a dim veiled sun, hard brutalist forms with long soft shadows and dark shafts through the haze, drifting dust, thin letterbox bars and film grain. Over the picture lies a hairline technical overlay: dimension lines with a figure, small crosses with leaders, orbits and trajectories drawn in true 3D, typed data lines, and titles in thin capitals tracked very wide. The sets are real 3D (sphere-traced in a WebGL2 shader: flat ground, dunes or a mirror floor, up to 10 bodies), each shot is one creeping camera move, and the fog closes between sets. It is the visual language of contemporary monumental sci-fi cinema — the look Denis Villeneuve's films made familiar — built as original sets, never a film's own ships, creatures or logos<br>Sample: The Visitor (English narration): in October 2017 a telescope in Hawaii caught something moving too fast to belong to the Sun — the interstellar object ‘Oumuamua; a scale study in mist (up to 400 m long, about ten times as long as wide, one person beside it); its open curve drawn from the real orbital elements, falling in from the direction of Lyra and passing the Sun at 87.3 km/s; a name that means “a messenger from afar arriving first”; a slight speed-up on the way out with no tail to be seen; it will never return · [GIF](examples/monolith/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/monolith.mp4)<br><sub>Its surface was never seen: the rock is an illustration of the reported proportions and colour, and the scale study never happened · Drawn in code · Sources: NASA Science, NASA / JPL, UC Berkeley (Bergner &amp; Seligman 2023), Wikipedia (orbital elements)</sub>
 
 </details>
 

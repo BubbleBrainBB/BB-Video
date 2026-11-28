@@ -8,7 +8,7 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-97ca00" alt="MIT license"></a>
-<a href="#风格画廊"><img src="https://img.shields.io/badge/%E9%A3%8E%E6%A0%BC-41%20%E7%A7%8D-fe7d37" alt="41 种风格"></a>
+<a href="#风格画廊"><img src="https://img.shields.io/badge/%E9%A3%8E%E6%A0%BC-43%20%E7%A7%8D-fe7d37" alt="43 种风格"></a>
 <a href="#安装与环境"><img src="https://img.shields.io/badge/npm%20%E4%BE%9D%E8%B5%96-0-44cc11" alt="没有 npm 依赖"></a>
 <a href="#能做什么"><img src="https://img.shields.io/badge/%E7%94%BB%E5%B9%85-16%3A9%20%C2%B7%209%3A16-007ec6" alt="横屏 16:9，竖屏 9:16"></a>
 <a href="README.md"><img src="https://img.shields.io/badge/README-English-8250df" alt="English README"></a>
@@ -58,7 +58,7 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 <!-- gallery:start -->
 ## 风格画廊
 
-41 种风格，每种一支用这个技能做的样片。点图看带声音的完整视频，mp4 都在 [samples 发布页](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples)。每组第一排是 7 秒的动图，其余是静态封面；每种风格的完整说明折叠在各组下面。旁白以中文为主；四支网站宣传片和 swiss 样片只有音乐。
+43 种风格，每种一支用这个技能做的样片。点图看带声音的完整视频，mp4 都在 [samples 发布页](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples)。每组第一排是 7 秒的动图，其余是静态封面；每种风格的完整说明折叠在各组下面。旁白以中文为主；四支网站宣传片和 swiss 样片只有音乐。
 
 ### 手绘与笔触 · 9 种
 
@@ -250,7 +250,7 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 
 </details>
 
-### 复古影像与卡通 · 7 种
+### 复古影像与卡通 · 8 种
 
 <table>
 <tr>
@@ -265,17 +265,22 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 <sub>黑白老拷贝，踩着爵士弹跳</sub>
 </td>
 <td width="25%" valign="top">
-<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/pixel.mp4"><img src="examples/pixel/preview.gif" width="100%" alt="pixel"></a><br>
-<b><code>pixel</code></b> 像素<br>
-<sub>8-bit 游戏和芯片音乐</sub>
-</td>
-<td width="25%" valign="top">
 <a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/trailer.mp4"><img src="examples/trailer/preview.gif" width="100%" alt="trailer"></a><br>
 <b><code>trailer</code></b> 预告片<br>
 <sub>遮幅、金属字卡、BRAAM</sub>
 </td>
+<td width="25%" valign="top">
+<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/tableau.mp4"><img src="examples/tableau/preview.gif" width="100%" alt="tableau"></a><br>
+<b><code>tableau</code></b> 暮色剧照<br>
+<sub>夜里的街，只剩一扇窗亮着</sub>
+</td>
 </tr>
 <tr>
+<td width="25%" valign="top">
+<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/pixel.mp4"><img src="examples/pixel/poster.jpg" width="100%" alt="pixel"></a><br>
+<b><code>pixel</code></b> 像素<br>
+<sub>8-bit 游戏和芯片音乐</sub>
+</td>
 <td width="25%" valign="top">
 <a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/goldenage.mp4"><img src="examples/goldenage/poster.jpg" width="100%" alt="goldenage"></a><br>
 <b><code>goldenage</code></b> 黄金卡通<br>
@@ -291,12 +296,11 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 <b><code>lumen</code></b> 暗调动画<br>
 <sub>黑房间里只有一个光源</sub>
 </td>
-<td width="25%"></td>
 </tr>
 </table>
 
 <details>
-<summary>这 7 种风格的完整说明、样片和资料来源</summary>
+<summary>这 8 种风格的完整说明、样片和资料来源</summary>
 
 - **`newsreel` 老新闻片**：上世纪三十年代的影院新闻片：带出处的资料照片、印在胶片上的字幕和橡皮图章、划痕黑白胶片、字幕卡、铜管进行曲<br>样片：特斯拉 2026 Roadster 发布会，做成三十年代新闻片 · [动图](examples/newsreel/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/newsreel.mp4)<br><sub>照片来自 Wikimedia Commons（CC0 / 公有领域 / CC BY 2.0 Steve Jurvetson）</sub>
 - **`rubberhose` 黑白橡皮管卡通**：1930 年代美国的黑白橡皮管卡通：灰色水彩打底、钢笔勾线的场景前面，是一群活过来的东西，戴白手套、长着切角圆眼、胳膊腿像橡皮管，全都踩着二拍子的热爵士乐队一起弹跳；一拍二绘制、线条微微抖动，放映出来是一卷老旧的拷贝（重颗粒、闪烁、灰尘、划痕、每个剪接点闪一下）。用一个接一个的笑点讲故事：东西醒过来跳舞，时间本身乱了套，闹钟胀大到炸开，乐队戛然而止，全场冻住<br>样片：《疯狂的时钟》：午夜，整座钟表工厂醒过来跳舞，时间本身乱了套，闹钟炸开了花，值夜班的清洁工把主钟的发条拧停，全场冻住，只剩一只小手表还在走 · [动图](examples/rubberhose/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/rubberhose.mp4)<br><sub>没有台词的短片，角色都是虚构的，没有画任何真实的人</sub>
@@ -305,10 +309,11 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 - **`goldenage` 美式黄金卡通**：美国黄金时代的影院卡通：水粉画的午夜城市，装饰艺术风的高楼和暖黄的窗，前面是墨线赛璐珞角色，一拍二绘制、线条微微抖动，带着放映拷贝的质感。用卡通物理讲故事：巨大的球压成薄饼再弹回去，摩天楼像弹簧一样压缩、回弹，每次撞击都有冲击帧，角色悬在半空才发现脚下没路，死寂的定格把笑点垫起来；一支小乐队和滑哨紧跟每个动作<br>样片：《月亮掉下来了》：一个小工人拧松一颗螺丝，月亮砸向曼哈顿，在高楼之间弹来弹去，被起重机一弹射回天上，然后旁边一颗星星也松了 · [动图](examples/goldenage/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/goldenage.mp4)<br><sub>没有台词的短片，角色都是虚构的，没有画任何真实的人</sub>
 - **`mystery` 悬疑探秘**：假正经的电视科普：4:3 老电视里的纯蓝画面，黑边白字标题、关键词标红，毛笔字写出"一、二、三"条"症状"，每条由复古卡通贴纸演出来，再配一段聊天截图、满屏大字，最后切到电视测试卡；也可以换成"破案"样子（迷雾、划掉的猜想、证据墙、有出处的答案）<br>样片：为什么你的朋友应该叫你爸爸（假正经科普论证） · [动图](examples/mystery/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/mystery.mp4)<br><sub>虚构内容，仅供娱乐 · 卡通画面由代码绘制</sub>
 - **`lumen` 暗调励志动画**：代码画的房间几乎全黑，只有一个有来源的光——照在脸上的手机屏、红色闹钟、台灯、百叶窗的月光、窗外的晨光——带轮廓光、墙上的巨大影子、雾气和颗粒；一个原创主角（方圆脑袋、随情绪变化的呆毛）用眼睛和眉毛演出一切；慢推镜头停在脸上，低沉的第二人称旁白，封面式白色大字卡；事实用光来讲：飞速跳动的时钟、发光仪表、夜晚时间线、头部透视图<br>样片：《再刷五分钟》：报复性熬夜——不想结束的夜晚、第二天的代价，和一个小小的决定 · [动图](examples/lumen/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/lumen.mp4)<br><sub>一般健康信息，不构成医疗建议 · 角色和场景原创、由代码绘制 · 资料来源：Kroese 等 2014、CDC / AASM、Williamson &amp; Feyer 2000、Van Dongen 等 2003、Chang 等 2015</sub>
+- **`tableau` 暮色剧照**：一张蓝调时分的大幅彩色照片，拍的是再普通不过的地方，却像一部没人拍过的电影的剧照：雨后的郊区街道，凌晨三点的卧室或厨房，一个一动不动的人；所有光源都在画面里、也只有它们在照明——一扇窗、一盏台灯、打开的冰箱、路灯的光锥、汽车的顶灯——暖光溢进冷蓝色的暗处，灯的周围有光晕，一点薄雾，湿漉漉的路面把一切倒映出来，细细的胶片颗粒。画面里除了光和空气什么都不动：一扇窗暗下去，闹钟跳过一分钟，飞蛾绕着路灯，镜头只极慢地推近几个百分点；换幕是一声快门或一次叠化。信息只有这几样：衬线体的标题、一个大数字配一行说明、细线引出的小标注，以及灯本身（哪扇窗亮着、房间里的钟几点）。每样东西都画两遍——颜色和光——由着色器合成夜景（Canvas 2D + WebGL2）。这是克鲁德逊的摄影让人熟悉的那种样子，但场景全部原创，不重摆任何一张现有的照片<br>样片：《熬夜的账》：为什么不能熬夜——凌晨两点，整条街只剩一扇窗亮着；连续清醒 17 小时相当于血液酒精浓度 0.05%，24 小时相当于 0.10%（一辆车停在路中间）；睡着后大脑才清理代谢废物，小鼠实验里脑细胞间隙增大 60%（路灯下等着收走的垃圾袋）；每晚睡不到 6 小时，感冒几率是睡够 7 小时的 4.2 倍（卧室，闹钟 03:12）；瘦素 −18%、胃饥饿素 +28%（打开的冰箱）；成年人每晚至少 7 小时——最后那扇窗的灯灭了 · [动图](examples/tableau/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/tableau.mp4)<br><sub>一般健康信息，不构成医疗建议 · 场景均为虚构，用代码绘制 · 资料来源：CDC / NIOSH、OSHA、Xie 等 2013（Science）、Prather 等 2015（Sleep）、Spiegel 等 2004（Annals of Internal Medicine）</sub>
 
 </details>
 
-### 三维与图解 · 6 种
+### 三维与图解 · 7 种
 
 <table>
 <tr>
@@ -328,12 +333,17 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 <sub>无旁白的对照故事</sub>
 </td>
 <td width="25%" valign="top">
-<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/cutaway.mp4"><img src="examples/cutaway/preview.gif" width="100%" alt="cutaway"></a><br>
-<b><code>cutaway</code></b> 剖视图解<br>
-<sub>把东西切开，一站站看</sub>
+<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/monolith.mp4"><img src="examples/monolith/preview.gif" width="100%" alt="monolith"></a><br>
+<b><code>monolith</code></b> 巨物科幻<br>
+<sub>雾里的庞然大物，脚下一个小人</sub>
 </td>
 </tr>
 <tr>
+<td width="25%" valign="top">
+<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/cutaway.mp4"><img src="examples/cutaway/poster.jpg" width="100%" alt="cutaway"></a><br>
+<b><code>cutaway</code></b> 剖视图解<br>
+<sub>把东西切开，一站站看</sub>
+</td>
 <td width="25%" valign="top">
 <a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/blueprint.mp4"><img src="examples/blueprint/poster.jpg" width="100%" alt="blueprint"></a><br>
 <b><code>blueprint</code></b> 蓝图<br>
@@ -345,12 +355,11 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 <sub>真实地理数据画的地图</sub>
 </td>
 <td width="25%"></td>
-<td width="25%"></td>
 </tr>
 </table>
 
 <details>
-<summary>这 6 种风格的完整说明、样片和资料来源</summary>
+<summary>这 7 种风格的完整说明、样片和资料来源</summary>
 
 - **`toy3d` 玩具三维**：产品真实的界面变成桌上的立体平台，一个哑光软胶玩具在上面跳（three.js）<br>样片：Linear 官网宣传片 · [动图](examples/toy3d/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/toy3d.mp4)<br><sub>画面取自其公开官网</sub>
 - **`isometric` 等距微缩世界**：45° 等距视角下的一个微缩世界：带底座的一块块地，低多边形的房子、传送带、货车和会自己动的小人；跟着一样东西走完整个系统，路线画在地面上，每一站插一张计时卡，正在讲的那一块抬起来、其余变淡（three.js）<br>样片：《一个快递是怎么到你手里的》：跟着一个包裹，从仓库走到你家门口 · [动图](examples/isometric/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/isometric.mp4)<br><sub>数据：国家邮政局（2025 年）· 微缩世界和快递品牌都由代码画成</sub>
@@ -358,6 +367,7 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 - **`cutaway` 剖视图解**：一个有内部结构的东西的完整三维模型，画得像教科书插图，一镜到底：两到三级的平涂色阶加一块高光，描边是填充色的深色版，白底、奶油色内部。先是闭合的整体和一把跟镜头挂钩的比例尺，外壳上一个洞逐渐开大成剖面，然后镜头一站一站飞过去：其余部分变淡，主体做一个演示功能的小动作，左下的三行信息卡写名称、一句功能，以及灰色小字「哪里画得和真实的不一样」（画厚了、画大了、数量画少了、上了颜色），每条在事实表里都有出处；还有带引线的标签、带独立小模型的特写窗、结尾的字卡<br>样片：《一只眼球的里面》：把人的眼球切开，跟着一束光走九站——角膜、瞳孔、晶状体、玻璃体、视网膜、黄斑、视杆和视锥、盲点、视神经；每张信息卡还写明哪里画得和真实的不一样 · [动图](examples/cutaway/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/cutaway.mp4)<br><sub>用代码画的，模型按毫米搭 · 资料来源：EyeWiki（美国眼科学会）、AAO、Webvision、Purves《Neuroscience》、StatPearls、Curcio 等 1990</sub>
 - **`blueprint` 蓝图工程图**：蓝晒图纸加网格，白色线条先画辅助线再加粗描线，尺寸标注、带编号气泡的引线、剖面线、零件表、图签，只用一支红铅笔做强调；机构真的会动——齿轮按真实速比啮合转动，擒纵锁住又放开，发条慢慢松开，凸轮和杠杆联动——慢放或快放的倍率标在图上；每个话题换一张新图纸，镜头推近局部时其余部分淡下去<br>样片：《机械表里发生了什么》：发条、轮系、擒纵、摆轮、走针——一边画一边按真实速比转起来 · [动图](examples/blueprint/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/blueprint.mp4)<br><sub>通用示意机芯 · 资料来源：维基百科</sub>
 - **`map` 地图动画**：用真实地理数据画的印刷感地图：纸色陆地、沿海岸刻线的水面、公园、街道纹理、按制图规范排的地名；线路一笔笔画出，电车 / 列车沿线开、说到哪站停哪站，车站依次弹出，区域像墨一样晕开，标注卡钉在地点上，年份计数器和定位小地球；镜头转地球、一路推到街道、在地点之间飞行、俯仰着跟车走<br>样片：《波士顿地铁》：从 1897 年波士顿公园底下的一段隧道，讲到今天的四色线网 · [动图](examples/map/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/map.mp4)<br><sub>地图数据来自 MassDOT / MBTA、美国人口普查局 TIGER/Line、Natural Earth</sub>
+- **`monolith` 巨物科幻**：雾里立着一个庞大的几何体——一块塔楼那么高的石板、一个直径一公里的环、一块四百米长的粗糙岩石——脚下是一个只有几个像素高的人；每个场景只有一种空气的颜色（灰青色的雾、琥珀色的沙尘、白亮的沙漠、蓝色的黄昏、太空的黑），太阳隐在雾后，粗野主义的硬朗造型拖着又长又软的影子，在雾里投下暗色的光柱，尘埃在光里漂；上下两条细黑边，胶片颗粒。画面上是一层细线的技术标注：带数字的尺寸线、带引线的小十字、在真三维空间里画出来的轨道和轨迹、逐字打出的数据行，标题是字距极宽的细体大写。场景是真三维的（WebGL2 着色器里做光线步进：平地、沙丘或镜面水面，最多 10 个物体），每个镜头只有一次极慢的推移，场景之间是浓雾合上再散开。这是当代巨物科幻电影（维伦纽瓦的电影让人熟悉的那种样子）的视觉语言，但场景全部原创，不照搬任何一部电影里的飞船、生物或标志<br>样片：《The Visitor》（英文旁白）：2017 年 10 月，夏威夷的一台望远镜发现了一个快得不属于太阳的东西——星际天体 ‘Oumuamua；雾中的比例研究（最长约 400 米，长是宽的十倍左右，旁边站一个人）；按真实轨道要素画出的开放曲线，从天琴座方向落进来，以每秒 87.3 公里掠过太阳；它的名字意为“远方最先到达的信使”；离开时略微加速却看不到彗尾；它不会再回来 · [动图](examples/monolith/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/monolith.mp4)<br><sub>从没有人拍到过它的表面，片中的岩石是按报道的比例和颜色画的示意；雾中的比例研究并未发生 · 用代码画的 · 资料来源：NASA Science、NASA / JPL、UC Berkeley（Bergner &amp; Seligman 2023）、维基百科（轨道要素）</sub>
 
 </details>
 

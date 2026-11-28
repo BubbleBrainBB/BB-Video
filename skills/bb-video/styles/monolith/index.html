@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>__TITLE__ · monolith</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/400.css">
+<style>html,body{margin:0;background:#000}#stage{position:relative;overflow:hidden}</style>
+<script src="assets/manifest.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/promo.js"></script>
+<script src="lib/monolith.js"></script>
+</head><body><div id="stage"></div><script>
+// __TITLE__ · monolith, on the beat (promo). Read styles/monolith/STYLE.md first.
+const { M: L10N } = PROMO;
+PROMO.compose({
+  bpm: 52, offset: 0.3, duration: 22, grain: false, chapters: false,
+  theme: { bg: '#000000', fg: '#f4f1ea', ink: '#f4f1ea', muted: '#8a8f8e', accent: '#e39a44', paper: '#101112', fonts: { display: '"Jost", "Noto Sans SC", sans-serif', serif: '"Jost", "Noto Sans SC", sans-serif', sans: '"Jost", "Noto Sans SC", sans-serif' } },
+  build: (F) => {
+    const b = (n) => F.beat(n);
+    F.section(0, 1, { name: 'hook' }); F.section(b(6), 2, { name: 'build' }); F.section(b(12), 3, { name: 'drop', hit: true }); F.section(b(17), 1, { name: 'resolve' });
+    const M = PROMO.monolith(F, { look: 'mist', seed: '__TITLE__' });
+    // one set: a slab the size of a tower standing in shallow water, a figure at its foot
+    M.ground({ kind: 'water' });
+    M.sun({ az: -150, el: 16 });
+    M.fog({ vis: 2400, shafts: 0.6 });
+    M.body({ shape: 'slab', at: [0, 190, 0], size: [60, 190, 24], mat: 'dark', round: 2, seams: 38 });
+    M.figure({ at: [-110, 0, M.L(-1150, -1500)] });
+    M.cam(0, { pos: [-260, 9, M.L(-1600, -1950)], look: [0, 150, 0], fov: M.L(34, 30) });
+    M.cam(b(11.5), { pos: [-200, 9, M.L(-1340, -1700)], look: [0, 158, 0], fov: M.L(34, 30) });
+    M.title(L10N('一句引子', 'A line to open'), { y: M.L(-150, -420), size: M.L(56, 44), at: b(1), until: b(5) });
+    M.tag(L10N('一个人', 'one person'), { to: [-110, 2.6, M.L(-1150, -1500)], dx: -80, dy: -50, size: 34, mark: false, at: b(3.2), until: b(11.5) });
+    M.scale({ from: [110, 0, 0], to: [110, 380, 0], label: L10N('一个数字', 'A NUMBER'), dx: M.L(140, 100), dy: 0, size: M.L(46, 38), at: b(6), until: b(11.5) });
+    M.readout([L10N('一项事实', 'ONE FACT'), L10N('第二项', 'A SECOND LINE'), L10N('第三项', 'A THIRD LINE')], { x: M.L(-810, -470), y: M.L(120, 620), size: M.L(44, 36), at: b(7.5), step: b(1), until: b(11.5) });
+
+    // the name: the fog closes, and opens on amber dust
+    M.scene('name', { at: b(12), look: 'amber', trans: 'fog', dur: b(2) });
+    M.ground({ kind: 'dunes', amp: 34, freq: 0.004 });
+    M.sun({ az: 8, el: 9, flare: 0.5 });
+    M.fog({ vis: 2600, shafts: 0.5 });
+    M.body({ shape: 'ring', at: [0, 300, 900], size: [260, 22], mat: 'dark' });
+    M.figure({ at: [40, 14, -260] });
+    M.cam(b(12), { pos: [0, 20, -520], look: [0, 210, 900], fov: 30 });
+    M.cam(b(21), { pos: [0, 20, -380], look: [0, 230, 900], fov: 30 });
+    M.title('__TITLE__', { y: M.L(-40, -200), size: M.L(110, 60), sub: L10N('一句话总结', 'one line to remember'), at: b(13) });
+    M.readout([L10N('现在可用', 'AVAILABLE NOW')], { x: M.L(-810, -470), y: M.L(250, 700), head: false, at: b(16.5) });
+    F.coverAt(b(15.5));
+  },
+});
+</script></body></html>
