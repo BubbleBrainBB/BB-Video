@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>__TITLE__ · popup</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/700.css">
+<style>html,body{margin:0;background:#efe5ce}#stage{position:relative;overflow:hidden}</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<script src="assets/manifest.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/promo.js"></script>
+<script src="lib/popup.js"></script>
+</head><body><div id="stage"></div><script>
+// __TITLE__ · popup, music-driven journey / promo. Read styles/popup/STYLE.md first.
+PROMO.compose({
+  bpm: 90, offset: 0, duration: 24, grain: false, chapters: false,
+  theme: { bg: '#efe5ce', fg: '#2d1c12', ink: '#2d1c12', muted: '#6b462c', accent: '#c83226', paper: '#f2e8d2', fonts: { display: '"Fraunces", "Noto Serif SC", serif', serif: '"Fraunces", "Noto Serif SC", serif', sans: '"Inter", "PingFang SC", sans-serif' } },
+  build: async (F) => {
+    const D = F.duration, W = await PROMO.popup(F, { seed: '__TITLE__', tiltBlur: 3.2 });
+    const waveX = (x) => Math.max(0, Math.min(1, (x + 26) / 62)) * (D * 0.72) - 1.2;
+    const track = W.track([[-26, 0, 2], [-10, 0, 1], [4, 3.0, -1], [16, 0, -2], [32, 0, 3]], { waveOf: (u, p) => waveX(p.x) - 0.8 });
+    const train = W.train({ track, cars: 2, start: 0, end: D * 0.82, from: 0.04, to: 0.92 });
+    W.tiles({ x0: -32, x1: 38, z0: -18, z1: 18, step: 2.6, waveOf: (x, z) => waveX(x) + Math.abs(z) * 0.06, kindOf: (x) => Math.abs(x - 4) < 3.4 ? 'water' : x > 22 ? 'cobble' : ((Math.round(x) & 1) ? 'grass' : 'grass2') });
+    W.bridge({ track, u0: 0.38, u1: 0.56, piers: 5, waveOf: (u, p) => waveX(p.x) - 0.6 });
+    W.barn({ x: -16, z: -6, at: waveX(-16) }); W.windmill({ x: -6, z: -7, at: waveX(-6) }); W.clocktower({ x: 27, z: -5.5, at: waveX(27) });
+    W.sky([[0, 'day'], [D * 0.55, 'dusk'], [D * 0.78, 'night']]);
+    W.camera([{ at: 0, follow: train, offset: [6, 9, 14], lookOff: [2, 0.8, 0] }, { at: D - 0.5, pos: [6, 32, 42], look: [4, 0, 1], dur: 4.5 }]);
+    F.section(0, 1, { name: 'hook' }); F.section(8, 2, { name: 'build' }); F.section(16, 3, { name: 'drop', hit: true }); F.section(20, 1, { name: 'resolve' });
+    F.coverAt(6);
+    W.run();
+  },
+});
+</script></body></html>

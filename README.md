@@ -9,7 +9,7 @@ Every frame is drawn with HTML / SVG / canvas as a pure function of time, render
 
 | Skill | What it makes |
 |---|---|
-| <a href="skills/bb-video"><code>bb&#8288;-&#8288;video</code></a> | **Explainer videos** with voiceover, captions and background music, and **promo / launch videos** for websites, apps and software with beat-synced music and sound effects — 16:9 and 9:16, in 39 visual styles |
+| <a href="skills/bb-video"><code>bb&#8288;-&#8288;video</code></a> | **Explainer videos** with voiceover, captions and background music, and **promo / launch videos** for websites, apps and software with beat-synced music and sound effects — 16:9 and 9:16, in 40 visual styles |
 
 You make one choice: **the style**. Everything else (narration, storyboard, voice, music, sound, layout, checks) is the agent's job.
 
@@ -54,6 +54,7 @@ You make one choice: **the style**. Everything else (narration, storyboard, voic
 | `watercolour` | a watercolour being painted on cold-press paper, with no outlines: colour makes the shapes. Washes are transparent and darken each other like real glazes, so bare paper is the only white; pigment gathers into a slightly darker, uneven rim where a wash dried and settles into the paper's tooth; the painting's ragged edge stays inside the frame. Paint blooms out from where the brush touched, follows a stroke or grows along a branch, dark and soft while wet, then dry and hard-edged. Colour can be washed out again by a wet front that leaves a pale stain, and comes back as a new glaze. Information is told in paint: a counted field of dabs where a share loses or takes colour, swatches whose depth is the number, strokes pulled up from a pencil baseline, a pencil-ringed close-up, one glaze over the whole scene. A slow camera over one sheet, a fresh sheet per chapter, serif notes that soak in, a painted title |
 | `marker` | a glossy dry-erase whiteboard drawn in smooth, saturated liquid marker ink (no floating hand/pen): bold black felt-tip outlines, broad overlapping translucent chisel-tip marker fills (`multiply` layering), flat-tip highlighter sweeps, real stroke-order English and Chinese handwriting with subtle alcohol-ink overlap darkening, round magnets pinning cards/photos, and clean dry-erase S-sweep wipes between boards that leave faint ghosting streaks behind |
 | `impressionist` | an impressionist impasto oil painting on primed woven linen canvas: thick, opaque hog-bristle brushstrokes that blend two pigments on the brush with fine bristle grooves and subtle 3D impasto ridge highlights and shadows. Shadows are painted in luminous cobalt blue and violet rather than black (broken colour / optical mixing); harbour water shimmers horizontally, sunlit fields sway, starry skies swirl, and the exact same scene can shift continuously across hours of light. Information is told in thick oil paint — squeezed pigment swatches, side-by-side colour studies and palette-knife impasto bars — with diagonal palette-knife sweeps between canvases and Debussy-inspired Lydian piano and strings |
+| `popup` | a 3D pop-up paper craft diorama unfolding from a sepia-sketched architectural blueprint sheet (Three.js + tilt-shift macro depth of field): a folk-art paper steam train travels along a curved 3D spline track as square painted paper tiles flip from sepia ink into vivid grass, cobblestones and river water ahead of it, while flat cutouts of barns, windmills, multi-arch stone viaducts, crossed-card trees, patterned hills, streetlamps and harbour houses hinge 90° upright with crisp shadows. Lighting shifts smoothly from bright afternoon to amber dusk to a glowing twilight harbour before sweeping back into an aerial overview of the entire unfolded world |
 
 What it covers:
 
@@ -318,6 +319,16 @@ One sample per style, all made with this skill (GIFs are 7 s cuts; the full mp4s
 <sub>Painted in code, no photos · sources: Musée Marmottan Monet, Metropolitan Museum of Art, Smithsonian, National Gallery, Musée d'Orsay</sub><br>
 <a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/impressionist.mp4">Full video</a>
 </td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/popup.mp4"><img src="examples/popup/preview.gif" width="100%" alt="popup"></a><br>
+<b><code>popup</code></b> · How Railways Shrank Time (English narration): a 3D pop-up paper diorama unfolding from a sepia blueprint sheet — painted grass, river and cobble tiles flip over ahead of a folk-art steam train while barns, spinning windmills, a six-arch stone viaduct, crossed-card trees, lanterns and a glowing twilight harbour town hinge 90° upright under a miniature tilt-shift lens<br>
+<sub>Built in Three.js + procedural paper textures, no photos · sources: Encyclopaedia Britannica, National Railway Museum, Royal Museums Greenwich</sub><br>
+<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/popup.mp4">Full video</a>
+</td>
+<td width="33%" valign="top"></td>
+<td width="33%" valign="top"></td>
 </tr>
 </table>
 <!-- gallery:end -->

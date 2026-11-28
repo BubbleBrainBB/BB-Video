@@ -285,6 +285,8 @@ Marker whiteboard (`marker`) likewise: hand-written only (`PROMO.marker(F, opt)`
 
 Impressionist oil painting (`impressionist`) likewise: hand-written only (`PROMO.impressionist(F, opt)`, `styles/impressionist/STYLE.md`), starters `styles/impressionist/explain.html` (narrated) and `index.html` (on the beat). Built from opaque 3D-lit hog-bristle impasto brushstrokes on woven linen with broken-colour shadows, living shimmer/swirl motion, and diagonal palette-knife scene sweeps (`I.scene`).
 
+3D pop-up paper diorama (`popup`) likewise: hand-written only (`await PROMO.popup(F, opt)`, `styles/popup/STYLE.md`), starters `styles/popup/explain.html` (narrated) and `index.html` (on the beat). Built in Three.js (`0.170.0`) with a custom tilt-shift macro depth-of-field pass and bloom: square painted paper tiles flip from a sepia architectural blueprint into colour ahead of a folk-art steam train (`W.tiles`, `W.track`, `W.train`), flat paper buildings/viaducts/trees/hills/lamps hinge 90° upright (`W.barn`, `W.bridge`, `W.windmill`, `W.tree`, `W.hill`, `W.house`, `W.station`, `W.clocktower`, `W.lamp`, `W.sailboat`), and lighting transitions from sunlit day to dusk to a glowing twilight harbour (`W.sky`) before pulling back wide (`W.camera`).
+
 ## Adding a style
 
 1. Write `../styles/<name>/STYLE.md` from `../styles/TEMPLATE.md` (Chinese version: `../styles/TEMPLATE.zh.md`), and make `runtime/<name>.js`, the starter page, sound and score.

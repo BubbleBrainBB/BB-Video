@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>__TITLE__ · popup</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/700.css">
+<style>html,body{margin:0;background:#efe5ce}#stage{position:relative;overflow:hidden}</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<script src="assets/manifest.js"></script>
+<script src="timeline.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/promo.js"></script>
+<script src="lib/popup.js"></script>
+</head><body><div id="stage"></div><script>
+// __TITLE__ · popup, narrated. Hand-written PROMO.compose: read styles/popup/STYLE.md first.
+const { M: L10N } = PROMO;
+PROMO.compose({
+  bpm: 88, offset: 0, grain: false, chapters: false, tail: 1.5,
+  theme: { bg: '#efe5ce', fg: '#2d1c12', ink: '#2d1c12', muted: '#6b462c', accent: '#c83226', paper: '#f2e8d2', fonts: { display: '"Fraunces", "Noto Serif SC", serif', serif: '"Fraunces", "Noto Serif SC", serif', sans: '"Inter", "PingFang SC", sans-serif' } },
+  build: async (F) => {
+    const T = F.T, e = T.end, D = F.duration;
+    const W = await PROMO.popup(F, { seed: '__TITLE__', tiltBlur: 3.0 });
+    const waveX = (x) => cl0((x + 26) / 62) * (D * 0.72) - 1.5;
+    const cl0 = (v) => Math.max(0, Math.min(1, v));
+
+    const track = W.track([[-26, 0, 2], [-10, 0, 1], [4, 3.0, -1], [16, 0, -2], [32, 0, 3]], { waveOf: (u, p) => waveX(p.x) - 0.8 });
+    const train = W.train({ track, cars: 2, start: 0, end: D * 0.82, from: 0.04, to: 0.92 });
+    W.tiles({ x0: -32, x1: 38, z0: -18, z1: 18, step: 2.6, waveOf: (x, z) => waveX(x) + Math.abs(z) * 0.06, kindOf: (x) => Math.abs(x - 4) < 3.4 ? 'water' : x > 22 ? 'cobble' : ((Math.round(x) & 1) ? 'grass' : 'grass2') });
+    W.bridge({ track, u0: 0.38, u1: 0.56, piers: 5, waveOf: (u, p) => waveX(p.x) - 0.6 });
+    W.barn({ x: -16, z: -6, at: waveX(-16) });
+    W.windmill({ x: -6, z: -7, at: waveX(-6) });
+    W.clocktower({ x: 27, z: -5.5, at: waveX(27) });
+    W.banner(L10N('立体书微缩世界', 'Pop-Up Paper World'), { at: 0.6, until: e('l1') });
+    W.sky([[0, 'day'], [D * 0.55, 'dusk'], [D * 0.78, 'night']]);
+    W.camera([{ at: 0, follow: train, offset: [6, 9, 14], lookOff: [2, 0.8, 0] }, { at: D - 0.5, pos: [6, 32, 42], look: [4, 0, 1], dur: 4.5 }]);
+    F.section(0, 1, { name: 'open' }); F.section(D * 0.6, 2, { name: 'close' });
+    F.coverAt(Math.min(4.5, D * 0.35));
+    W.run();
+  },
+});
+</script></body></html>
