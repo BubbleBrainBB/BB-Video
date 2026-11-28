@@ -28,7 +28,22 @@ def ensure_edge_tts():
         py = d / ".venv" / "bin" / "python"
         if py.exists() and (d / ".venv").stat().st_uid == os.getuid() and Path(sys.prefix).resolve() != (d / ".venv").resolve():
             os.execv(str(py), [str(py), *sys.argv])
-    sys.exit("edge-tts not found. Install it first: python3 -m venv .venv && .venv/bin/pip install edge-tts")
+    # edge-tts installed as a standalone tool (pipx install edge-tts / uv tool install edge-tts): the `edge-tts` command on PATH
+    # runs in its own environment. Its first line names that environment's interpreter: re-exec with it (only when you own it)
+    if not os.environ.get("BB_TTS_REEXEC"):
+        import shutil
+        exe = shutil.which("edge-tts")
+        if exe:
+            try:
+                with open(exe, "rb") as fh:
+                    first = fh.readline().decode("utf-8", "replace").strip()
+                py = Path(first[2:].strip().split()[0]) if first.startswith("#!") else None
+                if py and py.exists() and "python" in py.name and Path(exe).resolve().stat().st_uid == os.getuid() and py.resolve() != Path(sys.executable).resolve():
+                    os.environ["BB_TTS_REEXEC"] = "1"
+                    os.execv(str(py), [str(py), *sys.argv])
+            except OSError:
+                pass
+    sys.exit("edge-tts not found. Install it first: python3 -m venv .venv && .venv/bin/pip install edge-tts (or: pipx install edge-tts / uv tool install edge-tts)")
 
 
 ensure_edge_tts()
