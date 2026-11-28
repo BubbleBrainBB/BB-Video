@@ -283,6 +283,8 @@ Watercolour (`watercolour`) likewise: hand-written only (`PROMO.watercolour(F, o
 
 Marker whiteboard (`marker`) likewise: hand-written only (`PROMO.marker(F, opt)`, `styles/marker/STYLE.md`), starters `styles/marker/explain.html` (narrated) and `index.html` (on the beat). Each shape draws its smooth bold black outline first and colours in with broad overlapping translucent chisel-tip marker sweeps (`multiply`, no floating hand/pen by default); chapters separate with a clean dry-erase S-sweep wipe (`M.wipe`).
 
+Impressionist oil painting (`impressionist`) likewise: hand-written only (`PROMO.impressionist(F, opt)`, `styles/impressionist/STYLE.md`), starters `styles/impressionist/explain.html` (narrated) and `index.html` (on the beat). Built from opaque 3D-lit hog-bristle impasto brushstrokes on woven linen with broken-colour shadows, living shimmer/swirl motion, and diagonal palette-knife scene sweeps (`I.scene`).
+
 ## Adding a style
 
 1. Write `../styles/<name>/STYLE.md` from `../styles/TEMPLATE.md` (Chinese version: `../styles/TEMPLATE.zh.md`), and make `runtime/<name>.js`, the starter page, sound and score.

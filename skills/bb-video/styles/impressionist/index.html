@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>__TITLE__ · impressionist</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/600.css">
+<style>html,body{margin:0;background:#1b2232}#stage{position:relative;overflow:hidden}</style>
+<script src="assets/manifest.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/promo.js"></script>
+<script src="lib/impressionist.js"></script>
+</head><body><div id="stage"></div><script>
+// __TITLE__ · impressionist, on the beat (promo). Read styles/impressionist/STYLE.md first.
+const { M: L10N } = PROMO;
+PROMO.compose({
+  bpm: 88, offset: 0.25, duration: 18, grain: false, chapters: false,
+  theme: { bg: '#1b2232', fg: '#faf3e3', ink: '#1d2738', muted: '#9aa8bd', accent: '#ff5d2e', paper: '#cbbca4', fonts: { display: '"Cormorant Garamond", "Noto Serif SC", serif', serif: '"Cormorant Garamond", "Noto Serif SC", serif', sans: '"Inter", "PingFang SC", sans-serif' } },
+  build: (F) => {
+    const b = (n) => F.beat(n);
+    const I = PROMO.impressionist(F, { palette: 'sunrise', seed: '__TITLE__' });
+    F.section(0, 1, { name: 'hook' }); F.section(b(8), 2, { name: 'build' }); F.section(b(16), 3, { name: 'drop', hit: true }); F.section(b(22), 1, { name: 'resolve' });
+
+    I.sky({ y0: -560, y1: 110, at: 0, dur: b(4) });
+    I.water({ y0: 90, y1: 560, sunX: 160, at: b(0.5), dur: b(4.5) });
+    I.sun({ x: 160, y: -115, r: 60, at: b(1.5), dur: b(2.5) });
+    I.title(L10N('把光画进每一帧', 'Paint With Living Light'), { x: 0, y: -320, size: 68, at: b(2) });
+
+    I.scene('s2', { palette: 'starry', at: b(14) });
+    I.sky({ y0: -560, y1: 560, swirl: 1.0, at: b(14), dur: b(4) });
+    I.stars({ at: b(15.5), dur: b(2.5) });
+    I.title('__TITLE__', { x: 0, y: -40, size: 96, sub: L10N('一句话说明价值', 'One luminous tagline'), at: b(16.5) });
+    F.coverAt(b(19));
+  },
+});
+</script></body></html>

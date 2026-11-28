@@ -9,7 +9,7 @@ Every frame is drawn with HTML / SVG / canvas as a pure function of time, render
 
 | Skill | What it makes |
 |---|---|
-| <a href="skills/bb-video"><code>bb&#8288;-&#8288;video</code></a> | **Explainer videos** with voiceover, captions and background music, and **promo / launch videos** for websites, apps and software with beat-synced music and sound effects — 16:9 and 9:16, in 38 visual styles |
+| <a href="skills/bb-video"><code>bb&#8288;-&#8288;video</code></a> | **Explainer videos** with voiceover, captions and background music, and **promo / launch videos** for websites, apps and software with beat-synced music and sound effects — 16:9 and 9:16, in 39 visual styles |
 
 You make one choice: **the style**. Everything else (narration, storyboard, voice, music, sound, layout, checks) is the agent's job.
 
@@ -53,6 +53,7 @@ You make one choice: **the style**. Everything else (narration, storyboard, voic
 | `cutaway` | a cutaway tour: one complete 3D model of a thing with insides, drawn like a textbook illustration in a single take — flat toon colour in two or three steps with one highlight, outlines in a darker tone of each fill, white paper outside and a cream interior. The closed thing appears with a scale bar tied to the camera, a hole grows in its shell into a cutaway, and the camera flies from part to part: the rest fades back, the part does one small action that shows its job, and a three-row card says its name, what it does and, small and grey, how the drawing differs from the real thing (thicker, larger, fewer, coloured), each with its source in the fact sheet; bordered labels on leader lines, a framed close-up with its own little model, a closing fact on a plate |
 | `watercolour` | a watercolour being painted on cold-press paper, with no outlines: colour makes the shapes. Washes are transparent and darken each other like real glazes, so bare paper is the only white; pigment gathers into a slightly darker, uneven rim where a wash dried and settles into the paper's tooth; the painting's ragged edge stays inside the frame. Paint blooms out from where the brush touched, follows a stroke or grows along a branch, dark and soft while wet, then dry and hard-edged. Colour can be washed out again by a wet front that leaves a pale stain, and comes back as a new glaze. Information is told in paint: a counted field of dabs where a share loses or takes colour, swatches whose depth is the number, strokes pulled up from a pencil baseline, a pencil-ringed close-up, one glaze over the whole scene. A slow camera over one sheet, a fresh sheet per chapter, serif notes that soak in, a painted title |
 | `marker` | a glossy dry-erase whiteboard drawn in smooth, saturated liquid marker ink (no floating hand/pen): bold black felt-tip outlines, broad overlapping translucent chisel-tip marker fills (`multiply` layering), flat-tip highlighter sweeps, real stroke-order English and Chinese handwriting with subtle alcohol-ink overlap darkening, round magnets pinning cards/photos, and clean dry-erase S-sweep wipes between boards that leave faint ghosting streaks behind |
+| `impressionist` | an impressionist impasto oil painting on primed woven linen canvas: thick, opaque hog-bristle brushstrokes that blend two pigments on the brush with fine bristle grooves and subtle 3D impasto ridge highlights and shadows. Shadows are painted in luminous cobalt blue and violet rather than black (broken colour / optical mixing); harbour water shimmers horizontally, sunlit fields sway, starry skies swirl, and the exact same scene can shift continuously across hours of light. Information is told in thick oil paint — squeezed pigment swatches, side-by-side colour studies and palette-knife impasto bars — with diagonal palette-knife sweeps between canvases and Debussy-inspired Lydian piano and strings |
 
 What it covers:
 
@@ -311,7 +312,12 @@ One sample per style, all made with this skill (GIFs are 7 s cuts; the full mp4s
 <sub>Drawn in code · sources: Francesco Cirillo, Gloria Mark et al. (CHI 2008), Bluma Zeigarnik (1927)</sub><br>
 <a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/marker.mp4">Full video</a>
 </td>
-<td width="33%" valign="top"></td>
+<td width="33%" valign="top">
+<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/impressionist.mp4"><img src="examples/impressionist/preview.gif" width="100%" alt="impressionist"></a><br>
+<b><code>impressionist</code></b> · Why Shadows Aren't Black (English narration): how the 1841 tin paint tube and vivid new pigments took artists outdoors — shimmering harbour sunrise, four sculpted oil swatches, a Monet haystack shifting into violet-amber dusk beside a studio-vs-outdoor shadow study, and Rouen Cathedral transforming from golden stone into starry cobalt night<br>
+<sub>Painted in code, no photos · sources: Musée Marmottan Monet, Metropolitan Museum of Art, Smithsonian, National Gallery, Musée d'Orsay</sub><br>
+<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/impressionist.mp4">Full video</a>
+</td>
 </tr>
 </table>
 <!-- gallery:end -->

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>__TITLE__ · impressionist</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/600.css">
+<style>html,body{margin:0;background:#1b2232}#stage{position:relative;overflow:hidden}</style>
+<script src="assets/manifest.js"></script>
+<script src="timeline.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/promo.js"></script>
+<script src="lib/impressionist.js"></script>
+</head><body><div id="stage"></div><script>
+// __TITLE__ · impressionist, narrated. Hand-written PROMO.compose: read styles/impressionist/STYLE.md first.
+// Every on-screen title, plaque and figure must be traceable in brief.md.
+const { M: L10N } = PROMO;
+PROMO.compose({
+  bpm: 84, offset: 0, grain: false, chapters: false, tail: 1.2,
+  theme: { bg: '#1b2232', fg: '#faf3e3', ink: '#1d2738', muted: '#9aa8bd', accent: '#ff5d2e', paper: '#cbbca4', fonts: { display: '"Cormorant Garamond", "Noto Serif SC", serif', serif: '"Cormorant Garamond", "Noto Serif SC", serif', sans: '"Inter", "PingFang SC", sans-serif' } },
+  build: (F) => {
+    const T = F.T, s = T.start, e = T.end;
+    const I = PROMO.impressionist(F, { palette: 'sunrise', seed: '__TITLE__' });
+
+    I.sky({ y0: -560, y1: 110, at: 0, dur: 1.6 });
+    I.water({ y0: 90, y1: 560, sunX: 160, at: 0.3, dur: 1.7 });
+    I.sun({ x: 160, y: -115, r: 58, at: 0.7, dur: 1.0 });
+    I.boat({ x: -240, y: 245, s: 1.25, at: 1.2, dur: 0.9 });
+    I.title(L10N('开场标题', 'Opening Title'), { x: 0, y: -330, size: 70, at: s('l1') + 0.3 });
+
+    I.cam(0, { x: 0, y: 0, z: 1.0 });
+    I.cam(e('l1'), { x: 20, y: -10, z: 1.06 });
+
+    F.section(0, 1, { name: 'open' });
+    F.section(e('l1') + 0.2, 1, { name: 'close' });
+    F.coverAt(Math.max(1.8, e('l1') - 0.4));
+  },
+});
+</script></body></html>
