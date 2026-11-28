@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>__TITLE__ · marker</title>
+<style>html,body{margin:0;background:#f7f9fb}#stage{position:relative;overflow:hidden}</style>
+<script src="assets/manifest.js"></script>
+<script src="timeline.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/promo.js"></script>
+<script src="lib/marker.js"></script>
+</head><body><div id="stage"></div><script>
+// __TITLE__ · marker, narrated. Hand-written PROMO.compose: every drawing job is timed from the narration (T.start / T.end / T.word).
+// Read styles/marker/STYLE.md first. Facts with sources go in brief.md; every written word must be traceable there.
+// Structure: 2–4 clean whiteboard boards separated by dry-erase S-sweep wipes (M.wipe). Each shape draws its bold black marker outline first,
+// then colours itself in with broad translucent chisel-tip marker sweeps. Keep doodles above y = 350 (16:9) / 480 (9:16) to stay clear of captions.
+const { M: L10N } = PROMO;
+PROMO.compose({
+  bpm: 112, offset: 0, grain: false, chapters: false, tail: 1.4,
+  theme: { bg: '#f7f9fb', fg: '#181c22', ink: '#181c22', muted: '#737d8c', accent: '#e53935', paper: '#f7f9fb', fonts: { display: '"PingFang SC", "Noto Sans SC", sans-serif', sans: '"PingFang SC", "Noto Sans SC", sans-serif' } },
+  build: (F) => {
+    const T = F.T, s = T.start, e = T.end;
+    const B = PROMO.marker(F, { palette: 'classic', seed: '__TITLE__', rail: true });
+
+    // ---- Board 1: opening question + main doodle ----
+    B.group('b1', () => {
+      const title = B.write(L10N('核心问题', 'Core Question'), { x: 0, y: -320, size: 68, ink: 'ink' });
+      B.underline(title, { ink: 'red', double: true });
+      B.person({ x: -300, y: 210, h: 250, shirt: 'blue', mood: 'think', pose: 'point' });
+      B.bulb({ x: 260, y: 40, r: 62, fill: 'yellow' });
+      B.arrow({ from: [-140, 60], to: [140, 40], curve: -36, ink: 'red' });
+    });
+    B.draw('b1', { at: s('l1'), until: e('l1') });
+
+    // Add more boards separated by B.wipe(e('l1') + 0.15, { dur: 0.9 }) …
+
+    F.section(0, 1, { name: 'open' });
+    F.section(e('l1') + 0.2, 2, { name: 'close' });
+    F.coverAt(Math.max(0.5, e('l1') - 0.15));
+  },
+});
+</script></body></html>

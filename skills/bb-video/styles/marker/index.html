@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>__TITLE__ · marker</title>
+<style>html,body{margin:0;background:#f7f9fb}#stage{position:relative;overflow:hidden}</style>
+<script src="assets/manifest.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/promo.js"></script>
+<script src="lib/marker.js"></script>
+</head><body><div id="stage"></div><script>
+// __TITLE__ · marker, on the beat (promo). Read styles/marker/STYLE.md first.
+// Replace placeholders with verified product facts from brief.md.
+const { M: L10N } = PROMO;
+PROMO.compose({
+  bpm: 116, offset: 0.25, duration: 18, grain: false, chapters: false,
+  theme: { bg: '#f7f9fb', fg: '#181c22', ink: '#181c22', muted: '#737d8c', accent: '#e53935', paper: '#f7f9fb', fonts: { display: '"PingFang SC", "Noto Sans SC", sans-serif', sans: '"PingFang SC", "Noto Sans SC", sans-serif' } },
+  build: (F) => {
+    const b = (n) => F.beat(n);
+    const B = PROMO.marker(F, { palette: 'vivid', seed: '__TITLE__', rail: true });
+    F.section(0, 1, { name: 'hook' }); F.section(b(8), 2, { name: 'build' }); F.section(b(20), 3, { name: 'drop', hit: true }); F.section(b(28), 1, { name: 'resolve' });
+
+    B.group('hook', () => {
+      const t = B.write(L10N('把想法画出来', 'Sketch the Idea'), { x: 0, y: -260, size: 70 });
+      B.highlight(t, { color: 'hlYellow' });
+      B.bulb({ x: 0, y: 60, r: 78, fill: 'yellow' });
+    });
+    B.draw('hook', { at: b(0), until: b(7) });
+    B.wipe(b(7.5), { dur: 0.9 });
+
+    B.group('build', () => {
+      B.bars({ x: 0, y: 20, w: 680, h: 300, items: [[L10N('过去', 'Before'), 25, 'gray'], [L10N('现在', 'Now'), 95, 'green']], unit: '%' });
+    });
+    B.draw('build', { at: b(9.5), until: b(18) });
+    B.wipe(b(19), { dur: 0.9 });
+
+    B.group('end', () => {
+      const name = B.write('__TITLE__', { x: 0, y: -50, size: 96, ink: 'blue' });
+      B.ring(name, { ink: 'red', pad: 34 });
+      B.write(L10N('一句话说明价值', 'One crisp tagline'), { x: 0, y: 120, size: 46, ink: 'ink' });
+    });
+    B.draw('end', { at: b(21), until: b(29) });
+    F.coverAt(b(30));
+  },
+});
+</script></body></html>

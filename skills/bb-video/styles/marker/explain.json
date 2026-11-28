@@ -1,0 +1,5 @@
+{
+  "lead_in": 0.8,
+  "rate": "+6%",
+  "voice": { "zh": "zh-CN-XiaoxiaoNeural", "en": "en-US-AvaNeural" }
+}

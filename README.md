@@ -9,7 +9,7 @@ Every frame is drawn with HTML / SVG / canvas as a pure function of time, render
 
 | Skill | What it makes |
 |---|---|
-| <a href="skills/bb-video"><code>bb&#8288;-&#8288;video</code></a> | **Explainer videos** with voiceover, captions and background music, and **promo / launch videos** for websites, apps and software with beat-synced music and sound effects — 16:9 and 9:16, in 37 visual styles |
+| <a href="skills/bb-video"><code>bb&#8288;-&#8288;video</code></a> | **Explainer videos** with voiceover, captions and background music, and **promo / launch videos** for websites, apps and software with beat-synced music and sound effects — 16:9 and 9:16, in 38 visual styles |
 
 You make one choice: **the style**. Everything else (narration, storyboard, voice, music, sound, layout, checks) is the agent's job.
 
@@ -52,6 +52,7 @@ You make one choice: **the style**. Everything else (narration, storyboard, voic
 | `supercut` | a beat-cut footage supercut: real-world footage (licence-clean stills with a move and a shutter smear, clips for the holds) hard-cut on the beat two or three shots a second, with one small white caption pill pinned at the exact centre that never moves — a sentence is typed into it word by word across several shots, words arrive scrambled or under a colour bar, its ink takes the colour of the picture under it, hairline guides run from its edges to the frame edges. The key word flashes as giant eroded type, a grid fills cell by cell or splits 1 → 4 → 16, a held shot with two message bubbles says something concrete every few seconds, then single-word end cards. Drums and bass, no sound on ordinary cuts. For brand mood and abstract selling points; promos only, and it needs real footage |
 | `cutaway` | a cutaway tour: one complete 3D model of a thing with insides, drawn like a textbook illustration in a single take — flat toon colour in two or three steps with one highlight, outlines in a darker tone of each fill, white paper outside and a cream interior. The closed thing appears with a scale bar tied to the camera, a hole grows in its shell into a cutaway, and the camera flies from part to part: the rest fades back, the part does one small action that shows its job, and a three-row card says its name, what it does and, small and grey, how the drawing differs from the real thing (thicker, larger, fewer, coloured), each with its source in the fact sheet; bordered labels on leader lines, a framed close-up with its own little model, a closing fact on a plate |
 | `watercolour` | a watercolour being painted on cold-press paper, with no outlines: colour makes the shapes. Washes are transparent and darken each other like real glazes, so bare paper is the only white; pigment gathers into a slightly darker, uneven rim where a wash dried and settles into the paper's tooth; the painting's ragged edge stays inside the frame. Paint blooms out from where the brush touched, follows a stroke or grows along a branch, dark and soft while wet, then dry and hard-edged. Colour can be washed out again by a wet front that leaves a pale stain, and comes back as a new glaze. Information is told in paint: a counted field of dabs where a share loses or takes colour, swatches whose depth is the number, strokes pulled up from a pencil baseline, a pencil-ringed close-up, one glaze over the whole scene. A slow camera over one sheet, a fresh sheet per chapter, serif notes that soak in, a painted title |
+| `marker` | a glossy dry-erase whiteboard drawn in smooth, saturated liquid marker ink (no floating hand/pen): bold black felt-tip outlines, broad overlapping translucent chisel-tip marker fills (`multiply` layering), flat-tip highlighter sweeps, real stroke-order English and Chinese handwriting with subtle alcohol-ink overlap darkening, round magnets pinning cards/photos, and clean dry-erase S-sweep wipes between boards that leave faint ghosting streaks behind |
 
 What it covers:
 
@@ -304,7 +305,12 @@ One sample per style, all made with this skill (GIFs are 7 s cuts; the full mp4s
 <sub>Painted in code, no photos · sources: NOAA Coral Reef Watch, NOAA Ocean Service, NOAA NESDIS, ICRI, AIMS, GBRMPA, GCRMN</sub><br>
 <a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/watercolour.mp4">Full video</a>
 </td>
-<td width="33%" valign="top"></td>
+<td width="33%" valign="top">
+<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/marker.mp4"><img src="examples/marker/preview.gif" width="100%" alt="marker"></a><br>
+<b><code>marker</code></b> · The 25-Minute Rule (English narration): why the Pomodoro technique works — scrolling vs a 25:00 sprint, the 23-minute interruption cost charted in broad red and green marker fills, the Zeigarnik effect, and three magnet-pinned steps separated by dry-erase S-sweep wipes that leave faint ghosting streaks<br>
+<sub>Drawn in code · sources: Francesco Cirillo, Gloria Mark et al. (CHI 2008), Bluma Zeigarnik (1927)</sub><br>
+<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/marker.mp4">Full video</a>
+</td>
 <td width="33%" valign="top"></td>
 </tr>
 </table>

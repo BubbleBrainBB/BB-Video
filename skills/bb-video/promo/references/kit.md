@@ -281,6 +281,8 @@ Cutaway tour (`cutaway`) likewise: hand-written only (`await PROMO.cutaway(F, op
 
 Watercolour (`watercolour`) likewise: hand-written only (`PROMO.watercolour(F, opt)`, `styles/watercolour/STYLE.md`), starters `styles/watercolour/explain.html` (narrated: the usual way to use it) and `index.html` (on the beat). `at` is the moment the brush touches, not the moment a thing has landed: start a touch 0.2–0.4 s before its word or beat.
 
+Marker whiteboard (`marker`) likewise: hand-written only (`PROMO.marker(F, opt)`, `styles/marker/STYLE.md`), starters `styles/marker/explain.html` (narrated) and `index.html` (on the beat). Each shape draws its smooth bold black outline first and colours in with broad overlapping translucent chisel-tip marker sweeps (`multiply`, no floating hand/pen by default); chapters separate with a clean dry-erase S-sweep wipe (`M.wipe`).
+
 ## Adding a style
 
 1. Write `../styles/<name>/STYLE.md` from `../styles/TEMPLATE.md` (Chinese version: `../styles/TEMPLATE.zh.md`), and make `runtime/<name>.js`, the starter page, sound and score.
