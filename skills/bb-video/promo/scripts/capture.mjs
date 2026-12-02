@@ -34,7 +34,17 @@ const flag = (n) => args.includes('--' + n);
 const proj = path.resolve(args[0] && !args[0].startsWith('--') ? args[0] : '.');
 process.env.BV_LANG ??= isZh(proj) ? 'zh' : 'en';
 if (flag('research') && !opt('research')) { console.error(M('用法：node capture.mjs <项目目录> --research <网址> [--mobile]（调研）/ node capture.mjs <项目目录> [--only 名字,名字]（按 shots.json 截图）', 'Usage: node capture.mjs <project dir> --research <url> [--mobile] (research) / node capture.mjs <project dir> [--only name,name] (screenshots per shots.json)')); process.exit(1); }
-const CHROME = process.env.CHROME_PATH || ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium', '/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => fs.existsSync(p));
+const CHROME = process.env.CHROME_PATH || [
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/Applications/Chromium.app/Contents/MacOS/Chromium',
+  '/usr/bin/google-chrome', '/usr/bin/chromium',
+  process.env.PROGRAMFILES && path.join(process.env.PROGRAMFILES, 'Google/Chrome/Application/chrome.exe'),
+  process.env['PROGRAMFILES(X86)'] && path.join(process.env['PROGRAMFILES(X86)'], 'Google/Chrome/Application/chrome.exe'),
+  process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Google/Chrome/Application/chrome.exe'),
+  process.env.PROGRAMFILES && path.join(process.env.PROGRAMFILES, 'Microsoft/Edge/Application/msedge.exe'),
+  process.env['PROGRAMFILES(X86)'] && path.join(process.env['PROGRAMFILES(X86)'], 'Microsoft/Edge/Application/msedge.exe'),
+  process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Microsoft/Edge/Application/msedge.exe'),
+].filter(Boolean).find((p) => fs.existsSync(p));
 if (!CHROME) { console.error(M('找不到 Chrome，请设置 CHROME_PATH', 'Chrome not found: set CHROME_PATH')); process.exit(1); }
 const VIEW = { desktop: [1440, 900], wide: [1920, 1080], mobile: [390, 844] };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
