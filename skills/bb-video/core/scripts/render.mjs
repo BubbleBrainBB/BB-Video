@@ -21,6 +21,7 @@
 //   node render.mjs <project> --rhythm          re-measure the rendered video against the rhythm sheet (quick mode) → review/rhythm-*.png
 //   node render.mjs <project> --scan [--aspect]  re-run the frame check (jumps, flashes, frozen frames, dead air) on the rendered video, no re-render
 // Options: --workers 4  --fps 30  --out file  --no-audio  --html page  --offline  --force  --frame-timeout 60 (if a frame takes longer than this many seconds, retake it on a fresh page)
+//   --encoder auto|nvenc|cpu (default auto: uses h264_nvenc when available and falls back to libx264; also configurable via BB_ENCODER)  --cq 16 (NVENC quality)
 //   --blur 6     motion blur: 6 sub-frames per frame in a 180° shutter (promo finals default 6; everything else 1 = off)
 //   --poster     put the cover frame (compose's cover) at frame 0
 //   --no-bgm / --bgm-style <style> / --bgm-volume 1.2 / --bgm <file>   explainer background music (script.json "bgm")
@@ -35,7 +36,7 @@
 // The final video gets BT.709 color tags and a frame check (sudden jumps / one-frame flashes / frozen frames / dead air; with a voiceover, dead air is
 //   looked for where nobody is speaking: the lead-in, long pauses, the tail after the last line).
 // The lint runs every time; with "errors" the final render is refused (drafts and stills are unaffected); add --force to render anyway.
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import { renderPlan, writeWav, SR, loadScore, loadModule } from './music.mjs';
 import { makeProjectBgm, voiceRms } from './bgm.mjs';
@@ -43,7 +44,7 @@ import { isZh } from './lang.mjs';
 import os from 'node:os';
 import crypto from 'node:crypto';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 import { useEnvProxy } from './net.mjs';
 useEnvProxy();   // web fonts are fetched by Node: behind a proxy it needs switching on
 
@@ -106,13 +107,19 @@ const CHROME = process.env.CHROME_PATH || [
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/Applications/Chromium.app/Contents/MacOS/Chromium',
   '/usr/bin/google-chrome', '/usr/bin/chromium',
-].find((p) => fs.existsSync(p));
+  process.env.PROGRAMFILES && path.join(process.env.PROGRAMFILES, 'Google/Chrome/Application/chrome.exe'),
+  process.env['PROGRAMFILES(X86)'] && path.join(process.env['PROGRAMFILES(X86)'], 'Google/Chrome/Application/chrome.exe'),
+  process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Google/Chrome/Application/chrome.exe'),
+  process.env.PROGRAMFILES && path.join(process.env.PROGRAMFILES, 'Microsoft/Edge/Application/msedge.exe'),
+  process.env['PROGRAMFILES(X86)'] && path.join(process.env['PROGRAMFILES(X86)'], 'Microsoft/Edge/Application/msedge.exe'),
+  process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Microsoft/Edge/Application/msedge.exe'),
+].filter(Boolean).find((p) => fs.existsSync(p));
 if (!CHROME) { console.error(M('找不到 Chrome，请设置 CHROME_PATH', 'Chrome not found; please set CHROME_PATH')); process.exit(1); }
 const html = path.join(proj, opt('html', 'index.html'));
 if (!fs.existsSync(html)) { console.error(M('找不到 ', 'Not found: ') + html); process.exit(1); }
 // The project's lib/ was copied from the skill when the project was created: if the skill has changed since (bug fixes), suggest a refresh — never overwrite automatically (some projects stay on an old version on purpose)
 {
-  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..'), lib = path.join(proj, 'lib'), stale = [];
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'), lib = path.join(proj, 'lib'), stale = [];
   const SRC = ['core/runtime', 'promo/runtime', 'explainer/runtime'].map((d) => path.join(root, d));
   // Compare only the files the page actually loads (lib/ holds every style's runtime; changes to other styles need no reminder)
   const loaded = new Set([...fs.readFileSync(html, 'utf8').matchAll(/src=["'](?:\.\/)?lib\/([\w.-]+\.js)["']/g)].map((m) => m[1]));
@@ -296,6 +303,25 @@ function ffmpeg(argv, label) {
   p.stderr.on('data', (d) => (err += d));
   p.done = new Promise((res, rej) => p.on('close', (c) => (c ? rej(new Error(`ffmpeg(${label}) ${M('失败', 'failed')}: ${err}`)) : res())));
   return p;
+}
+
+function detectNvenc() {
+  const mode = String(opt('encoder', process.env.BB_ENCODER || 'auto')).trim().toLowerCase();
+  if (mode === 'cpu') return false;
+  if (mode === 'nvenc') return true;
+  try {
+    const enc = spawnSync('ffmpeg', ['-hide_banner', '-encoders'], { encoding: 'utf8', timeout: 3000 });
+    if (enc.error || enc.status !== 0 || !`${enc.stdout || ''}${enc.stderr || ''}`.includes('h264_nvenc')) return false;
+    // Probe a 1-frame encode so broken drivers or headless GPUs without NVENC cleanly fall back to libx264
+    const probe = spawnSync('ffmpeg', [
+      '-hide_banner', '-loglevel', 'error',
+      '-f', 'lavfi', '-i', 'color=c=black:s=256x256:d=0.04',
+      '-frames:v', '1', '-c:v', 'h264_nvenc', '-f', 'null', '-',
+    ], { encoding: 'utf8', timeout: 5000 });
+    return !probe.error && probe.status === 0;
+  } catch {
+    return false;
+  }
 }
 
 // ---------- Sound: narration + music + effects, one pipeline ----------
@@ -979,10 +1005,15 @@ async function main() {
     // BT.709 + TV range (players and platforms interpret colour this way by default; untagged video looks washed out or oversaturated)
     const color = 'scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p';
     const vfOf = (n) => (n > 1 ? `tmix=frames=${n},select='eq(mod(n\\,${n})\\,${n - 1})',setpts=N/${fps}/TB,${color}` : color);
-    // Bitrate cap: quality is CRF 18, but styles with full-screen halftone / paper grain (riso) shoot past 17 Mbps — cap 1080p at 12 Mbps (platforms re-compress anyway); change with --maxrate, --maxrate 0 for no cap
+    // Encoder: runtime GPU (h264_nvenc) with automatic CPU fallback (libx264); override with --encoder cpu|nvenc or BB_ENCODER
+    const hasNvenc = detectNvenc();
+    // Bitrate cap: quality is CRF 18 (or NVENC CQ 16), but styles with full-screen halftone / paper grain (riso) shoot past 17 Mbps — cap 1080p at 12 Mbps (platforms re-compress anyway); change with --maxrate, --maxrate 0 for no cap
     const cap = Number(opt('maxrate', 12)), capArgs = draft || !cap ? [] : ['-maxrate', `${cap}M`, '-bufsize', `${cap * 2}M`];
-    const x264 = (n) => ['-c:v', 'libx264', '-preset', draft ? 'veryfast' : 'medium', '-crf', draft ? '26' : '18', ...capArgs, '-vf', vfOf(n),
-      '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv'];
+    const cq = Number(opt('cq', draft ? 24 : 16));
+    const colorTags = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv'];
+    const x264 = (n) => (hasNvenc
+      ? ['-c:v', 'h264_nvenc', '-preset', draft ? 'p3' : 'p5', '-rc', 'vbr', '-cq', String(cq), ...capArgs, '-vf', vfOf(n), ...colorTags]
+      : ['-c:v', 'libx264', '-preset', draft ? 'veryfast' : 'medium', '-crf', draft ? '26' : '18', ...capArgs, '-vf', vfOf(n), ...colorTags]);
     if (N > 1) console.log(M(`运动模糊：每帧 ${N} 张子帧（180° 快门）${blurs.length ? `，${blurs.length} 段快动作加到 ${Math.max(...blurs.map((b) => b[2]))} 张` : ''}${cuts.length ? `，${cuts.length} 个硬切点不叠` : ''}`, `Motion blur: ${N} sub-frames per frame (180° shutter)${blurs.length ? `, ${blurs.length} fast segment(s) up to ${Math.max(...blurs.map((b) => b[2]))}` : ''}${cuts.length ? `, ${cuts.length} cut(s) kept sharp` : ''}`));
     const segs = (await Promise.all(pages.map(async (page, w) => {
       const a = f0 + Math.floor((total * w) / workers), b = f0 + Math.floor((total * (w + 1)) / workers);
@@ -1028,7 +1059,7 @@ async function main() {
     }))).flat();
     process.stdout.write('\n');
     const list = path.join(tmp, 'list.txt');
-    fs.writeFileSync(list, segs.map((s) => `file '${s}'`).join('\n'));
+    fs.writeFileSync(list, segs.map((s) => `file '${s.replace(/\\/g, '/').replace(/'/g, "'\\''")}'`).join('\n'));
     const out = path.join(outDir, opt('out', nameFor(draft ? 'draft' : 'video', plan0)));
     const inputs = ['-f', 'concat', '-safe', '0', '-i', list];
     const maps = ['-map', '0:v'];

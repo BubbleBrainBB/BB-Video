@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { M, isZh } from '../../core/scripts/lang.mjs';
 import { useEnvProxy } from '../../core/scripts/net.mjs';
 useEnvProxy();   // behind a proxy, Node's fetch needs it switched on
@@ -129,7 +130,7 @@ if (cmd === 'fetch') {
     console.log(M(`✓ ${path.relative(proj, file)}（${c.licence} · ${c.author || '?'}）`, `✓ ${path.relative(proj, file)} (${c.licence} · ${c.author || '?'})`));
     await new Promise((res) => setTimeout(res, 800));   // be gentle with Commons
   }
-  console.log(M(`下一步：node ${path.join(path.dirname(new URL(import.meta.url).pathname), '..', '..', 'explainer', 'scripts', 'assets.mjs')} ${path.relative(process.cwd(), proj)}（来源信息会进 manifest，片中来源标签和 CREDITS 都从这里来）`,
-    `Next: node ${path.join(path.dirname(new URL(import.meta.url).pathname), '..', '..', 'explainer', 'scripts', 'assets.mjs')} ${path.relative(process.cwd(), proj)} (the credit goes into the manifest; on-screen source tags and CREDITS come from it)`));
+  console.log(M(`下一步：node ${path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'explainer', 'scripts', 'assets.mjs')} ${path.relative(process.cwd(), proj)}（来源信息会进 manifest，片中来源标签和 CREDITS 都从这里来）`,
+    `Next: node ${path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'explainer', 'scripts', 'assets.mjs')} ${path.relative(process.cwd(), proj)} (the credit goes into the manifest; on-screen source tags and CREDITS come from it)`));
 }
 } catch (e) { console.error(e.message); process.exit(1); }   // a network error is one readable line, not a stack
