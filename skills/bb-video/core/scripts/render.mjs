@@ -297,11 +297,19 @@ async function openPage(cdp, scale) {
   };
 }
 
+let gpuHintQueued = false;
 function ffmpeg(argv, label) {
   const p = spawn('ffmpeg', ['-v', 'error', '-y', ...argv], { stdio: ['pipe', 'inherit', 'pipe'] });
   let err = '';
   p.stderr.on('data', (d) => (err += d));
   p.done = new Promise((res, rej) => p.on('close', (c) => (c ? rej(new Error(`ffmpeg(${label}) ${M('失败', 'failed')}: ${err}`)) : res())));
+  // GPU encoding has no fallback once the render is under way (the one-frame probe passed, or --encoder nvenc forced it):
+  // say how to get back to the CPU encoder, once, as the last line below the error and its stack
+  p.on('close', (c) => {
+    if (!c || gpuHintQueued || !argv.includes('h264_nvenc')) return;
+    gpuHintQueued = true;
+    process.once('exit', () => console.error(M('\n提示：显卡编码（h264_nvenc）失败了。加 --encoder cpu（或设环境变量 BB_ENCODER=cpu）改用 CPU 编码重新渲染。', '\nHint: GPU encoding (h264_nvenc) failed. Render again with --encoder cpu (or set BB_ENCODER=cpu) to use the CPU encoder.')));
+  });
   return p;
 }
 
