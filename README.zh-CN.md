@@ -8,7 +8,7 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-97ca00" alt="MIT license"></a>
-<a href="#风格画廊"><img src="https://img.shields.io/badge/%E9%A3%8E%E6%A0%BC-43%20%E7%A7%8D-fe7d37" alt="43 种风格"></a>
+<a href="#风格画廊"><img src="https://img.shields.io/badge/%E9%A3%8E%E6%A0%BC-44%20%E7%A7%8D-fe7d37" alt="44 种风格"></a>
 <a href="#安装与环境"><img src="https://img.shields.io/badge/npm%20%E4%BE%9D%E8%B5%96-0-44cc11" alt="没有 npm 依赖"></a>
 <a href="#能做什么"><img src="https://img.shields.io/badge/%E7%94%BB%E5%B9%85-16%3A9%20%C2%B7%209%3A16-007ec6" alt="横屏 16:9，竖屏 9:16"></a>
 <a href="README.md"><img src="https://img.shields.io/badge/README-English-8250df" alt="English README"></a>
@@ -58,7 +58,7 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 <!-- gallery:start -->
 ## 风格画廊
 
-43 种风格，每种一支用这个技能做的样片。点图看带声音的完整视频，mp4 都在 [samples 发布页](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples)。每组第一排是 7 秒的动图，其余是静态封面；每种风格的完整说明折叠在各组下面。旁白以中文为主；四支网站宣传片和 swiss 样片只有音乐。
+44 种风格，每种一支用这个技能做的样片。点图看带声音的完整视频，mp4 都在 [samples 发布页](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples)。每组第一排是 7 秒的动图，其余是静态封面；每种风格的完整说明折叠在各组下面。旁白以中文为主；四支网站宣传片、swiss 样片与 tarot 多米诺片只有音乐。
 
 ### 手绘与笔触 · 9 种
 
@@ -134,7 +134,7 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 
 </details>
 
-### 纸艺与手工 · 6 种
+### 纸艺与手工 · 7 种
 
 <table>
 <tr>
@@ -170,13 +170,17 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 <b><code>tapestry</code></b> 刺绣长卷<br>
 <sub>一针一线绣出的长卷</sub>
 </td>
-<td width="25%"></td>
+<td width="25%" valign="top">
+<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/tarot.mp4"><img src="examples/tarot/poster.jpg" width="100%" alt="tarot"></a><br>
+<b><code>tarot</code></b> 塔罗多米诺<br>
+<sub>推倒一张，整副牌踩着节拍倒下去</sub>
+</td>
 <td width="25%"></td>
 </tr>
 </table>
 
 <details>
-<summary>这 6 种风格的完整说明、样片和资料来源</summary>
+<summary>这 7 种风格的完整说明、样片和资料来源</summary>
 
 - **`origami` 折纸**：折痕、明暗，纸展开成下一个画面<br>样片：为什么天空是蓝色的 · [动图](examples/origami/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/origami.mp4)
 - **`cutout` 剪纸**：马蒂斯的剪纸拼贴<br>样片：为什么天空是蓝色的 · [动图](examples/cutout/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/cutout.mp4)
@@ -184,6 +188,7 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 - **`shadow` 皮影戏**：刻花、透光的牛皮人物，油灯照着的幕布<br>样片：刘邦斩白蛇（带角色配音） · [动图](examples/shadow/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/shadow.mp4)
 - **`popup` 立体书纸雕世界**：铺在泛黄棕墨建筑蓝图上的 3D 立体书纸雕世界（Three.js + 微距移轴景深）：一辆民艺风红蓝纸雕蒸汽火车沿着 3D 曲线铁轨前行，前方一块块手绘方形纸砖从线稿翻面变成青草地、石板路与碧绿河流，平躺的农舍、风车、多孔石拱高架桥、十字交叉纸板树、波纹纸山、路灯与彩色海港小屋依次 90° 折起立定并投下利落纸影；天色从明朗午后流转到琥珀黄昏与灯火通明的蓝调海港，片尾镜头缓缓拉高俯瞰整座盛开的微缩纸雕世界<br>样片：《How Railways Shrank Time》（英文旁白）：铺在棕墨建筑蓝图上的 3D 立体书纸雕世界——民艺风蒸汽火车沿曲线铁轨前行，前方一块块纸砖从蓝图翻面化作草地、碧绿河流与海港石板，谷仓、风车、六孔石拱高架桥、十字交叉纸板树、路灯与灯火通明的暮色海港依次 90° 折起立定，微距移轴景深最后拉高俯瞰全境 · [动图](examples/popup/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/popup.mp4)<br><sub>Three.js + 程序化纸艺纹理绘制，没有照片 · 资料来源：大英百科全书、英国国家铁路博物馆、格林尼治皇家博物馆</sub>
 - **`tapestry` 贝叶挂毯 · 中世纪刺绣长卷**：一整块看得见经纬的亚麻布，所有东西都用几种羊毛线绣上去：轮廓是茎绣，大块颜色是铺线钉线，脸和手露出布底；上下两条花边，斜杠隔开一只只鸟兽；风格化的树分开场景；人物扁平、侧身、动作夸张；每一卷的标题在树枝拱门下，旁白用中文绣字；人物和器物一针一线地绣出来，整条长卷慢慢卷过，推近时能看清一根根线<br>样片：《一本书是怎么来的》：泥板、纸莎草长卷、羊皮纸册子、蔡伦造纸、《金刚经》、毕昇活字、古腾堡《圣经》、蒸汽印刷机、第一本电子书 · [动图](examples/tapestry/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/tapestry.mp4)<br><sub>人物均为通用的刺绣形象 · 资料来源：大英博物馆、大都会艺术博物馆、大英百科全书、《后汉书》、《梦溪笔谈》、大英图书馆、美国国会图书馆、古腾堡计划</sub>
+- **`tarot` 塔罗多米诺**：代码画的厚卡烫金塔罗牌，立在嵌着金色星盘的镜面丝绒桌上，四周是烛光和星空。推倒第一张，一切踩着节拍自己倒下去，每一次相撞是一个木琴音：长队与弯道、门牌一撞分成三条线、一圈螺旋边倒边数数、最后一张悬在边缘——然后所有牌离地起飞，拼回巨大的字母，再翻面露出各自的画面。倒牌物理每一帧实时求解（盒体对盒体），牌与牌只会靠着、推着，不会互相穿过（Three.js）<br>样片：《BB Video 塔罗多米诺》（128 BPM 纯配乐，横屏 16:9 与竖屏 9:16）：你只推一张牌（“你只选风格”），流程自己倒到位，分成 16:9 / 1:1 / 9:16 三条线，一圈螺旋数过全部 44 种风格的样片，最后拼成巨大的 BB · [动图](examples/tarot/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/tarot.mp4)<br><sub>原创程序化塔罗雕版，用代码绘制 · 牌面图片是本仓库的样片 · 事实来自本仓库文档</sub>
 
 </details>
 

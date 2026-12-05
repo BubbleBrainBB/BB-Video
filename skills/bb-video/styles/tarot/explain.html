@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>__TITLE__ · tarot</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/500.css">
+<style>html,body{margin:0;background:#05060d}#stage{position:relative;overflow:hidden}</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<script src="assets/manifest.js"></script>
+<script src="timeline.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/promo.js"></script>
+<script src="lib/tarot.js"></script>
+</head><body><div id="stage"></div><script>
+// __TITLE__ · tarot domino, narrated. One hero card per narration line: it is struck as the line begins, leans slowly while it is spoken, and its
+// run of small cards reaches the next hero exactly as the next line starts. Read styles/tarot/STYLE.md, then give every hero its own name, art and shot.
+const { M: L10N } = PROMO;
+PROMO.compose({
+  bpm: 84, offset: 0, grain: false, chapters: false, tail: 2.5,
+  theme: { bg: '#05060d', fg: '#f6eedc', ink: '#f6eedc', muted: '#b5a88d', accent: '#dfba62', paper: '#121830', fonts: { display: '"Cinzel", "Noto Serif SC", serif', serif: '"Noto Serif SC", serif', sans: '"Noto Sans SC", sans-serif' } },
+  build: async (F) => {
+    const lines = F.T.lines.filter((l) => !l.silence);
+    const sm = (q) => { q = Math.max(0, Math.min(1, q)); return q * q * (3 - 2 * q); };
+    const T = await PROMO.tarot(F, { look: 'midnight', seed: '__TITLE__' });
+    const L = T.L;
+    const ART = ['sun', 'moon', 'star', 'wheel', 'quill', 'waveform', 'mirror', 'eye', 'prism', 'key'], TONE = ['dark', 'ivory', 'dark', 'emerald', 'crimson'];
+    let n = 0; const small = (x = {}) => { const i = n++; return { art: ART[i % ART.length], tone: TONE[i % TONE.length], h: 3.2, w: 1.86, ...x }; };
+
+    const RUN = 4;   // small cards between two heroes
+    const w = T.walk(0, 0, 0);
+    w.put('c0', { hero: true, h: 3.9, w: 2.27, d: 0.13, art: 'magician', tone: 'ivory', name: '__TITLE__' });
+    const heroes = lines.map((l, i) => 'h' + i);
+    const lanes = [];
+    const run = (tag, turn) => { const ids = []; for (let j = 0; j < RUN; j++) { const id = tag + j; w.put(id, small({ turn }), j ? 1.55 : 2.5); ids.push(id); } lanes.push(ids); return ids; };
+    const runs = [run('r0_', 0.14)];
+    lines.forEach((l, i) => {
+      w.put(heroes[i], { hero: true, h: 4.3, w: 2.5, d: 0.13, art: ART[(i * 3 + 4) % ART.length], tone: i % 2 ? 'crimson' : 'ivory', name: L10N('第 ' + (i + 1) + ' 节', 'Part ' + (i + 1)) }, 2.15);
+      if (i < lines.length - 1) runs.push(run('r' + (i + 1) + '_', (i % 2 ? 1 : -1) * 0.16));
+    });
+
+    // contacts: a run of small cards ends on the next hero at the moment its line starts
+    const GAP = 0.24, chain = (from, ids, to, t0, t1) => {
+      const dt = (t1 - t0) / ids.length;
+      ids.forEach((id, j) => T.hit(t0 + j * dt, j ? ids[j - 1] : from, id));
+      T.hit(t1, ids[ids.length - 1], to, { accent: 0.4 });
+    };
+    const first = lines[0] ? lines[0].start : 2;
+    const push = Math.max(0.15, first - (RUN * GAP + 0.7));
+    T.push('c0', push);
+    chain('c0', runs[0], heroes[0], push + 0.6, Math.max(push + 0.6 + RUN * 0.08, first));
+    lines.forEach((l, i) => {
+      if (i === lines.length - 1) return;
+      const s = Math.max(first, l.start), next = lines[i + 1].start, dur = Math.min(RUN * GAP, (next - s) * 0.5);
+      chain(heroes[i], runs[i + 1], heroes[i + 1], next - dur, next);
+      // the hero leans slowly while its line is spoken, then drops onto the run
+      T.at(heroes[i]).card.ease = (u) => 0.16 * Math.min(1, u * 5) + 0.84 * Math.pow(u, 5);
+    });
+    const last = lines.length - 1, lastLine = lines[last];
+    T.teeter(heroes[last], lastLine.start + 0.2, Math.max(lastLine.start + 1.2, lastLine.end + 0.4));
+    const land = Math.max(lastLine.start + 1.2, lastLine.end + 0.4);
+    T.flash(land, 0.6); T.punch(land, 1.6); F.sfx(land, 'hit', 0.7);
+    T.sparks(land, [T.at(heroes[last]).p[0], 0.4, T.at(heroes[last]).p[2]], { n: 260, speed: 8, life: 1.4 });
+    T.ring(land, T.at(heroes[last]).p, { r: 12, dur: 1.2 });
+
+    // camera: a new angle for every line, joined by quick whips (narrated films don't hard-cut off the beat)
+    const VIEW = [[6.4, 3.4, 4.6], [5.4, -4.4, 1.7], [4.0, 1.0, 8.6], [6.0, 4.8, 2.6]];
+    T.shot(0, (t) => { const q = sm(t / Math.max(0.6, first)); return { pos: [L(1.5, 1.2) + q * L(5, 5), 0.9 + q * 1.8, L(5.6, 8) + q * 1.4], look: [L(-1.4, 0), L(2.2, 3), -q * 3], fov: L(38, 48) }; });
+    lines.forEach((l, i) => {
+      const v = VIEW[i % VIEW.length];
+      T.shot(Math.max(0.1, l.start - 0.35), (t) => { const H = T.at(heroes[i]), wv = T.wave(t), q = sm((t - (l.end - 0.4)) / 1.2), d = Math.max(0, t - l.start);
+        const p = [H.p[0] + (wv.p[0] - H.p[0]) * q, 0, H.p[2] + (wv.p[2] - H.p[2]) * q];
+        return { pos: T.rel(p, H.h * 0.5, v[0] - Math.min(1.2, d * 0.18), v[1] * L(1, 0.5) + d * 0.12, v[2] * L(1, 1.35)), look: T.rel(p, H.h * 0.5, -0.8, 0, 1.6), fov: L(40, 54) }; }, { blend: 0.7 });
+    });
+    T.shot(land, (t) => { const H = T.at(heroes[last]), q = sm((t - land) / 2.5); return { pos: T.rel(H.p, H.h, 7 + q * 8, 5 + q * 3, 4 + q * 9), look: T.rel(H.p, H.h, -1, 0, 0.6), fov: L(42, 56) }; }, { blend: 0.9 });
+    T.fade(0, 0.8, 1, 0);
+
+    T.words('__TITLE__', { at: 0.1, until: Math.max(1, first - 0.15), size: L(110, 110), y: L(-400, -690), gold: true });
+    T.words('__TITLE__', { at: land + 0.2, size: L(110, 110), y: L(-390, -660), gold: true });
+    lines.forEach((l, i) => F.info('card', l.start, l.end, { group: 'line-' + i }));
+    F.section(0, 1, { name: 'hook' }); F.section(first, 2, { name: 'run' }); F.section(land, 1, { name: 'resolve' });
+    F.coverAt(Math.min(F.duration - 0.5, first + 0.9));
+  },
+});
+</script></body></html>

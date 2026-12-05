@@ -8,7 +8,7 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-97ca00" alt="MIT license"></a>
-<a href="#style-gallery"><img src="https://img.shields.io/badge/styles-43-fe7d37" alt="43 styles"></a>
+<a href="#style-gallery"><img src="https://img.shields.io/badge/styles-44-fe7d37" alt="44 styles"></a>
 <a href="#install-and-requirements"><img src="https://img.shields.io/badge/npm%20deps-0-44cc11" alt="no npm dependencies"></a>
 <a href="#what-it-makes"><img src="https://img.shields.io/badge/aspect-16%3A9%20%C2%B7%209%3A16-007ec6" alt="16:9 and 9:16"></a>
 <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/README-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-8250df" alt="简体中文 README"></a>
@@ -58,7 +58,7 @@ The video follows the language of your request. Chinese and English are fully tu
 <!-- gallery:start -->
 ## Style gallery
 
-43 styles, one sample each, all made with this skill. Click a thumbnail for the full video with sound; the mp4s are on the [samples release](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples). The top row of each group plays a 7 s GIF and the other rows show stills; the full description of every style is folded under its group. Narration is mostly in Chinese; the four website promos and the swiss sample are music-only.
+44 styles, one sample each, all made with this skill. Click a thumbnail for the full video with sound; the mp4s are on the [samples release](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples). The top row of each group plays a 7 s GIF and the other rows show stills; the full description of every style is folded under its group. Narration is mostly in Chinese; the four website promos, the swiss sample and the tarot domino film are music-only.
 
 ### Hand-drawn & painted · 9 styles
 
@@ -134,7 +134,7 @@ The video follows the language of your request. Chinese and English are fully tu
 
 </details>
 
-### Paper & craft · 6 styles
+### Paper & craft · 7 styles
 
 <table>
 <tr>
@@ -170,13 +170,17 @@ The video follows the language of your request. Chinese and English are fully tu
 <b><code>tapestry</code></b><br>
 <sub>A medieval scroll, stitched</sub>
 </td>
-<td width="25%"></td>
+<td width="25%" valign="top">
+<a href="https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/tarot.mp4"><img src="examples/tarot/poster.jpg" width="100%" alt="tarot"></a><br>
+<b><code>tarot</code></b><br>
+<sub>One push, and the deck falls on the beat</sub>
+</td>
 <td width="25%"></td>
 </tr>
 </table>
 
 <details>
-<summary>Full descriptions, samples and sources for these 6 styles</summary>
+<summary>Full descriptions, samples and sources for these 7 styles</summary>
 
 - **`origami`**: folded paper: creases, shading, paper unfolding into the next scene<br>Sample: Why is the sky blue? · [GIF](examples/origami/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/origami.mp4)
 - **`cutout`**: Matisse paper cut-outs<br>Sample: Why is the sky blue? · [GIF](examples/cutout/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/cutout.mp4)
@@ -184,6 +188,7 @@ The video follows the language of your request. Chinese and English are fully tu
 - **`shadow`**: shadow puppetry: carved, translucent leather puppets on a lamp-lit screen<br>Sample: Liu Bang slays the white snake, with character voices · [GIF](examples/shadow/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/shadow.mp4)
 - **`popup`**: a 3D pop-up paper craft diorama unfolding from a sepia-sketched architectural blueprint sheet (Three.js + tilt-shift macro depth of field): a folk-art paper steam train travels along a curved 3D spline track as square painted paper tiles flip from sepia ink into vivid grass, cobblestones and river water ahead of it, while flat cutouts of barns, windmills, multi-arch stone viaducts, crossed-card trees, patterned hills, streetlamps and harbour houses hinge 90° upright with crisp shadows. Lighting shifts smoothly from bright afternoon to amber dusk to a glowing twilight harbour before sweeping back into an aerial overview of the entire unfolded world<br>Sample: How Railways Shrank Time (English narration): a 3D pop-up paper diorama unfolding from a sepia blueprint sheet — painted grass, river and cobble tiles flip over ahead of a folk-art steam train while barns, spinning windmills, a six-arch stone viaduct, crossed-card trees, lanterns and a glowing twilight harbour town hinge 90° upright under a miniature tilt-shift lens · [GIF](examples/popup/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/popup.mp4)<br><sub>Built in Three.js + procedural paper textures, no photos · sources: Encyclopaedia Britannica, National Railway Museum, Royal Museums Greenwich</sub>
 - **`tapestry`**: a Bayeux-Tapestry embroidered scroll: undyed linen with a visible weave, everything stitched in a few wool colours — stem-stitch outlines, laid-and-couched fills, bare linen for faces and hands; upper and lower borders of birds and beasts between diagonal bars; stylised trees divide the scenes; flat side-on figures with big gestures; act titles under a branch arch and running captions stitched in Chinese; figures and objects stitch themselves on thread by thread while one long cloth scrolls past, pushing in until single threads show<br>Sample: How the book came to be: clay tablets, papyrus scrolls, the parchment codex, Cai Lun's paper, the Diamond Sutra, Bi Sheng's movable type, Gutenberg's Bible, the steam press, the first e-book · [GIF](examples/tapestry/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/tapestry.mp4)<br><sub>Generic stitched figures · sources: British Museum, The Met, Britannica, Book of the Later Han, Dream Pool Essays, British Library, Library of Congress, Project Gutenberg</sub>
+- **`tarot`**: tarot domino: thick gilt-edged Tarot cards drawn in code on a mirror-dark velvet table with an inlaid golden astrolabe, candles and stars. One card is tipped and everything knocks itself down on the beat, each contact a mallet note: runs and curves, a gate that forks into three lanes, a spiral that counts up, a last card hanging on the edge — then every card leaves the floor, comes back as giant letters and flips to show its picture. The domino physics is solved every frame (box against box), so cards rest on, push and carry each other and never pass through one another (Three.js)<br>Sample: BB Video — Tarot Domino (128 BPM, music-only, 16:9 &amp; 9:16): you tip one card ("you only pick the style") and the workflow falls into place, splits into 16:9 / 1:1 / 9:16, counts through a spiral of all 44 style samples and rebuilds itself as a giant BB · [GIF](examples/tarot/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/tarot.mp4)<br><sub>Original procedural Tarot engravings drawn in code · pictures are this repository's samples · facts from this repository</sub>
 
 </details>
 

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>__TITLE__ · tarot</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/500.css">
+<style>html,body{margin:0;background:#05060d}#stage{position:relative;overflow:hidden}</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<script src="assets/manifest.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/promo.js"></script>
+<script src="lib/tarot.js"></script>
+</head><body><div id="stage"></div><script>
+// __TITLE__ · tarot domino, on the beat. Read styles/tarot/STYLE.md first.
+// This is a working shape, not the film: keep the rule (every contact on the beat grid), and design your own path, fork, figure and camera.
+const { M: L10N } = PROMO;
+PROMO.compose({
+  bpm: 120, offset: 0.25, duration: 21.0, grain: false, chapters: false,
+  theme: { bg: '#05060d', fg: '#f6eedc', ink: '#f6eedc', muted: '#b5a88d', accent: '#dfba62', paper: '#121830', fonts: { display: '"Cinzel", "Noto Serif SC", serif', serif: '"Cormorant Garamond", "Noto Serif SC", serif', sans: '"Noto Sans SC", sans-serif' } },
+  build: async (F) => {
+    const b = (n) => F.beat(n);
+    const sm = (q) => { q = Math.max(0, Math.min(1, q)); return q * q * (3 - 2 * q); };
+    const sg = (t, a, c) => sm((t - a) / (c - a));
+    const lerp = (a, c, q) => a + (c - a) * q;
+    const mix = (a, c, q) => [lerp(a[0], c[0], q), lerp(a[1], c[1], q), lerp(a[2], c[2], q)];
+    F.section(0, 1, { name: 'hook' }); F.section(b(4), 2, { name: 'run', hit: true }); F.section(b(14), 3, { name: 'split', hit: true });
+    F.section(b(19), 2, { name: 'spiral', build: true }); F.section(b(26), 0, { name: 'breath' }); F.section(b(28), 3, { name: 'drop', hit: true, gap: 0.3, hush: true });
+
+    const T = await PROMO.tarot(F, { look: 'midnight', seed: '__TITLE__', center: [6, -34], inlays: [{ x: 0, z: -2, r: 7 }] });
+    const L = T.L;
+    const ART = ['sun', 'moon', 'star', 'wheel', 'quill', 'waveform', 'mirror', 'eye', 'prism', 'key'], TONE = ['dark', 'ivory', 'dark', 'emerald', 'crimson'];
+    let n = 0; const small = (x = {}) => { const i = n++; return { art: ART[i % ART.length], tone: TONE[i % TONE.length], h: 3.2, w: 1.86, ...x }; };
+
+    // ── cards ──
+    const w = T.walk(0, 0, 0);
+    w.put('c0', { hero: true, h: 3.9, w: 2.27, d: 0.13, art: 'magician', tone: 'ivory', name: '__TITLE__' });
+    for (let i = 0; i < 6; i++) w.put('r' + i, small({ turn: i < 3 ? 0.15 : -0.15 }), i ? 1.55 : 2.05);
+    const HERO = [{ id: 'h1', art: 'quill', tone: 'ivory', name: L10N('第一件事', 'First thing'), sub: L10N('一句话说清', 'In one line') }, { id: 'h2', art: 'waveform', tone: 'crimson', name: L10N('第二件事', 'Second thing'), sub: L10N('一句话说清', 'In one line') }];
+    let f = 0;
+    HERO.forEach((H, i) => { w.put(H.id, { ...H, hero: true, h: 4.3, w: 2.5, d: 0.13, turn: i ? -0.15 : 0.15 }, 2.15); if (!i) for (let j = 0; j < 4; j++) w.put('f' + f++, small({ turn: -0.15 }), j ? 1.55 : 2.5); });
+    // a gate card strikes two lanes at once; the lanes strike one card together
+    const G = w.put('gate', { kind: 'plate', w: 7, h: 3.2, d: 0.15, name: L10N('两条路', 'Two ways'), tone: 'emerald', heading: 0 }, 2.5);
+    const LANES = [{ key: 'A', side: -1.9, name: 'A' }, { key: 'B', side: 1.9, name: 'B' }];
+    for (const ln of LANES) for (let k = 0; k < 6; k++) T.card(ln.key + k, { kind: 'plate', w: 2.2, h: 1.8, d: 0.09, name: ln.name, tone: k % 2 ? 'ivory' : 'dark', x: G.x + ln.side, z: G.z - 2.0 - k * 1.05, heading: 0 });
+    const MZ = G.z - 2.0 - 5 * 1.05 - 1.15;
+    T.card('merge', { kind: 'plate', w: 7, h: 3.0, d: 0.14, name: L10N('合在一起', 'Together'), tone: 'crimson', x: G.x, z: MZ, heading: 0 });
+    [2.4, 4.1, 5.8].forEach((d, i) => T.card('l' + i, small({ x: G.x, z: MZ - d, h: 2.6, w: 1.5, d: 0.09 })));
+    // a spiral of exactly as many cards as the figure has cells
+    const FIG = ['#.....', '###...', '#####.', '######', '#####.', '###...', '#.....'];   // 24 cells: a play arrow
+    const S = Array.from({ length: 24 }, (_, i) => 's' + i);
+    const sp = T.spiral({ ids: S, entry: [G.x, MZ - 5.8 - 1.62], heading: 0, r0: 9, pitch: 3.2, step: 1.62, spec: () => small({ h: 2.6, w: 1.5, d: 0.09 }) });
+    const C = sp.center;
+
+    // ── contacts, every one on the grid ──
+    T.push('c0', b(2));
+    T.hit(b(4), 'c0', 'r0', { accent: true });
+    for (let i = 1; i < 6; i++) T.hit(b(4 + i * 0.5), 'r' + (i - 1), 'r' + i);
+    T.hit(b(7), 'r5', 'h1', { accent: 0.65 });
+    T.hit(b(8), 'h1', 'f0', { accent: 0.45 });
+    for (let j = 1; j < 4; j++) T.hit(b(8 + j * 0.5), 'f' + (j - 1), 'f' + j);
+    T.hit(b(10.5), 'f3', 'h2', { accent: 0.65 });
+    T.hit(b(12), 'h2', 'gate', { accent: true });
+    T.hit(b(14), 'gate', ['A0', 'B0'], { accent: 0.6 });
+    for (let k = 1; k < 6; k++) T.hit(b(14 + k * 0.5), ['A' + (k - 1), 'B' + (k - 1)], ['A' + k, 'B' + k], { sparks: 8 });
+    T.hit(b(17), ['A5', 'B5'], 'merge', { accent: true });
+    T.hit(b(18), 'merge', 'l0'); T.hit(b(18.5), 'l0', 'l1'); T.hit(b(19), 'l1', 'l2');
+    const SB = S.map((_, i) => (i < 4 ? 19.5 + i * 0.5 : 21.25 + (i - 4) * 0.25));   // eighths, then sixteenths
+    S.forEach((id, i) => T.hit(b(SB[i]), i ? S[i - 1] : 'l2', id, { sparks: 9 }));
+    T.teeter('s23', b(26.4), b(28));
+    // ── drop: everything leaves the floor and builds a figure ──
+    T.flash(b(28), 0.85); T.punch(b(28), 2.2); F.sfx(b(28), 'hit', 1);
+    T.ring(b(28), [C[0], 0.03, C[1]], { r: 15, dur: 1.2, k: 1.3 });
+    T.sparks(b(28), [C[0], 0.4, C[1]], { n: 420, speed: 11, life: 1.5, size: 0.15 });
+    T.burst(S, b(28.08), { center: C, lift: 6, spread: 0.55, dur: 0.5 });
+    const MY = 15, slots = T.letters(FIG, { x: C[0], y: MY, z: C[1] }).sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+    T.mosaic(S, b(29), { slots, lands: S.map((_, i) => b(29.6) + (i / 23) * (b(32) - b(29.6))), travel: 0.7, depth: 34 });
+    T.halo(b(31.4), { pos: [C[0], 18, C[1] - 48], r: 32 });
+    T.flash(b(32), 0.4); T.punch(b(32), 1.2); F.sfx(b(32), 'hit', 0.8);
+    [33, 34, 35, 36, 37, 38, 39].forEach((k) => { T.pulse(b(k), k % 2 ? 0.8 : 1.2); T.punch(b(k), 0.3); });
+    const cols = [...new Set(slots.map((p) => p[0].toFixed(1)))];
+    S.forEach((id, i) => T.flip(id, b(36) + cols.indexOf(slots[i][0].toFixed(1)) * 0.07));
+    F.sfx(b(36), 'flip', 0.9, { dur: 0.9 });
+
+    // ── camera: one new angle per idea, cut on the beat ──
+    T.shot(0, (t) => { const q = sg(t, 0, b(2.2)), k = sg(t, b(2), b(4)); return { pos: mix(mix(L([1.5, 0.8, 5.6], [1.2, 0.9, 8]), L([4.4, 2.2, 7.2], [3.4, 2.6, 10.6]), q), L([9.6, 2.4, 1.6], [12.4, 3.6, 4.4]), k), look: mix(L([-2.05, 2.2, 0], [0, 3.2, 0]), L([0, 1.75, -1.6], [0, 2.4, -1.2]), k), fov: L(36, 46) }; });
+    T.shot(b(4), (t) => { const v = T.wave(t); return { pos: T.rel(v.p, v.h * 0.4, 1.4, L(8.2, 10.5), L(1.5, 3.4)), look: T.rel(v.p, v.h * 0.4, -0.6, 0, L(1.7, 2.1)), fov: L(36, 52) }; });
+    T.shot(b(7), (t) => { const H = T.at('h1'), v = T.wave(t), q = sg(t, b(8.2), b(10.5)); return { pos: mix(T.rel(H.p, 0, L(6.4, 8.2), L(3.4, 1.6), L(4.8, 6.2)), T.rel(v.p, 0, L(5.6, 7.6), L(3, 1.4), L(4.6, 6.2)), q), look: mix(T.rel(H.p, 0, 0, L(-1.7, 0), L(1.9, 2.5)), T.rel(v.p, 0, -1.2, L(-1.2, 0), 1), q), fov: L(38, 52) }; });
+    T.shot(b(10.5), (t) => { const H = T.at('h2'), v = T.wave(t), q = sg(t, b(11.4), b(14)); return { pos: mix(T.rel(H.p, 0, L(5.4, 8.4), L(-4.2, -2.2), L(1.3, 2.2)), T.rel(v.p, 0, L(8, 12), L(-4.5, -2), L(5.5, 8)), q), look: mix(T.rel(H.p, 0, -0.4, L(1.9, 0), L(2, 2.4)), T.rel(v.p, 0, -1.6, 0, 1.2), q), fov: L(40, 54), roll: 0.05 * (1 - q) }; });
+    T.shot(b(14), (t) => { const v = T.wave(t, undefined, 1.1), q = sg(t, b(14), b(17)); return { pos: [G.x + lerp(-2.4, 2.2, q), L(lerp(7.4, 9.4, q), 13), v.p[2] + L(10, 13.5)], look: [G.x, L(0.9, 0.4), v.p[2] - 2], fov: L(40, 54) }; });
+    T.shot(b(18), (t) => { const v = T.wave(t, undefined, 1.0), q = sg(t, b(20.5), b(25.4)); return { pos: mix(T.rel(v.p, v.h, L(7.8, 10), L(-3, -1.6), L(4.8, 7.6)), [C[0] + Math.sin(0.4) * 8, L(30, 48), C[1] + L(10, 14)], q), look: mix(T.rel(v.p, v.h, -1.8, 0, 0.6), [C[0], 0, C[1] + 0.6], sm(q * 1.35)), fov: L(42, lerp(56, 52, q)) }; });
+    const last = T.at('s23');
+    T.shot(b(26), (t) => { const q = sg(t, b(26), b(28)); return { pos: T.rel(last.p, last.h, lerp(2.2, 0.4, q), lerp(L(6.4, 8.8), L(4.9, 6.8), q), lerp(2.5, 1.7, q)), look: T.rel(last.p, last.h, -1.1, 0, L(1.35, 1.7)), fov: lerp(L(38, 50), L(33, 44), q) }; });
+    T.shot(b(28), (t) => { const q = sg(t, b(28), b(29)); return { pos: [C[0], L(32, 50) + q * 6, C[1] + L(15, 20)], look: [C[0], 1 + q * 4, C[1]], fov: L(50, 62), roll: 0.12 * (1 - q) }; });
+    T.shot(b(29), (t) => { const q = sg(t, b(29), b(32.4)), k = Math.max(0, t - b(32)); const front = [C[0] + Math.sin(k * 0.8) * 2.4, L(13, 11), C[1] + L(34, 56) - k * 0.6]; return { pos: mix([C[0] + L(17, 11), L(5, 6), C[1] + L(14, 30)], front, q), look: [C[0], L(11.4, 9.6), C[1]], fov: lerp(L(52, 60), L(40, 50), q), roll: lerp(-0.14, 0, q) }; });
+    [b(4), b(7), b(10.5), b(12), b(14), b(17)].forEach((t) => T.punch(t, 1.1));
+    T.fade(0, b(1.2), 1, 0);
+
+    // ── type ──
+    T.words('__TITLE__', { at: b(0.4), until: b(3.9), size: L(120, 120), x: L(-430, 0), y: L(-40, -620), sound: 'chime' });
+    T.words(L10N('推倒第一张牌', 'Tip the first card'), { at: b(1.6), until: b(3.9), size: L(48, 52), x: L(-430, 0), y: L(90, -480), font: 'sans', weight: 500, track: 0.2, color: T.look.gold });
+    HERO.forEach((H, i) => { const at = i ? 10.5 : 7; T.words(L10N('怎么做到', 'How it works'), { at: b(at + 0.15), until: b(at + (i ? 1.4 : 3.4)), size: L(104, 104), x: L(i ? 440 : -620, 0), y: L(i ? 220 : -60, -650), gold: true }); F.info('card', b(at), b(at + 3), { group: 'hero-' + i }); });
+    T.words(L10N('同时开工', 'All at once'), { at: b(14.5), until: b(17.8), size: L(112, 116), y: L(-400, -690), gold: true });
+    T.counter({ times: SB.map(b), at: b(19.5), until: b(26), size: L(170, 180), final: 24, x: L(-640, 0), y: L(-320, -600) });
+    T.words('__TITLE__', { at: b(32.2), size: L(112, 112), y: L(300, 240), gold: true, track: 0.1 });
+    T.words(L10N('现已推出', 'Available now'), { at: b(34), size: L(48, 52), y: L(420, 380), font: 'sans', weight: 500, track: 0.2 });
+    F.info('compare', b(14), b(18), { group: 'fork' }); F.info('chart', b(19.5), b(26), { group: 'counter' });
+    F.info('mosaic', b(29), F.duration, { group: 'mosaic' });
+    F.coverAt(b(35));
+  },
+});
+</script></body></html>
