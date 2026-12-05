@@ -14,8 +14,9 @@
 //   CARDS     T.card(id, { x, z, heading, w, h, d, kind: 'arcana' | 'plate' | 'poster', roman, name, sub, stat, points, art, tone, img, imgCrop, poster, mosaic, hero })  (nameTop: name plate on top)
 //             T.walk(x, z, heading) → w.put(id, spec, gap) · w.turn(rad) · w.at(gap)        lay cards along a path
 //             T.spiral({ ids, spec(i), entry: [x, z], heading, r0, pitch, step })           lay cards along an inward spiral
+//             T.grow({ id, x, z, heading, n, h0, ratio, spec(i, h), giant })                  ever bigger cards, then a giant one
 //   CHAIN     T.push(id, t) · T.hit(t, from | [from…], to | [to…], o) · T.fall(id, dur) · T.teeter(id, t0, t1)
-//   FLIGHT    T.burst(ids, t, o) · T.mosaic(ids, t, { slots, lands }) · T.letters(rows, o) · T.flip(id, t, dur) · T.pulse(t, amp)
+//   FLIGHT    T.burst(ids, t, o) · T.shockwave(t, giantId, o) · T.mosaic(ids, t, { slots, lands }) · T.letters(rows, o) · T.flip(id, t, dur) · T.pulse(t, amp)
 //   CAMERA    T.shot(t, (t, u) => ({ pos, look, fov, roll }), { blend }) · T.wave(t, ids) · T.at(id) · T.rel(p, heading, back, side, up)
 //             T.punch(t, k) · T.flash(t, k, color) · T.fade(a, b, from, to)
 //   FX        T.ring(t, pos, o) · T.sparks(t, pos, o) · T.halo(t, o)
@@ -980,6 +981,23 @@
       return { center: C, at };
     };
 
+    // Magnification: n small cards, each `ratio` times the one before, then a giant one. (x, z) is where the first small card stands;
+    // the chain runs along `heading`, and the gaps follow from the sizes, so every card reaches the next
+    T.grow = (o) => {
+      const n = o.n ?? 6, ratio = o.ratio ?? 1.45, hd = o.heading ?? 0, f = [Math.sin(hd), -Math.cos(hd)], tag = o.id || 'grow';
+      const size = (h) => ({ h, w: h * 0.6, d: 0.035 * h + 0.04 });
+      const ids = []; let x = o.x ?? 0, z = o.z ?? 0, h = o.h0 ?? 1;
+      for (let i = 0; i < n; i++) {
+        if (i) { const gap = 0.72 * h; h *= ratio; x += f[0] * gap; z += f[1] * gap; }
+        T.card(tag + i, { ...(o.spec ? o.spec(i, h) : {}), ...size(h), x, z, heading: hd });
+        ids.push(tag + i);
+      }
+      const gap = 0.7 * h, H = h * ratio; x += f[0] * gap; z += f[1] * gap;
+      const giant = tag + 'Giant';
+      T.card(giant, { hero: true, ...(o.giant || {}), ...size(H), x, z, heading: hd });
+      return { ids, giant, height: H, center: [x + (f[0] * H) / 2, 0, z + (f[1] * H) / 2] };
+    };
+
     // ---------- chain ----------
     T.push = (id, t, o = {}) => {
       const k = need(id); k.start = t; k.pushed = true;
@@ -1074,6 +1092,14 @@
       burstJob.push({ ks, t, o });
       F.sfx(t, 'burst', o.gain ?? 0.9, { dur: o.dur ?? 0.9 }); F.appear(t);
       return T;
+    };
+    // A giant card lands and the blast takes every other card off the table, all from the giant's centre by one ratio. Cards that rest on
+    // each other have to leave together: lift only some of them and they run into the ones still lying on them (--check reports it)
+    T.shockwave = (t, giantId, o = {}) => {
+      const g = need(giantId), hd = g.heading ?? 0, center = [g.x + (Math.sin(hd) * g.h) / 2, g.z - (Math.cos(hd) * g.h) / 2];
+      const ids = list.filter((k) => k !== g && !(o.keep || []).includes(k.id)).map((k) => k.id);
+      T.burst(ids, t, { center, lift: o.lift ?? 6, spread: o.spread ?? T.L(0.42, 0.95), dur: o.dur ?? 0.75, gain: o.gain });
+      return center;
     };
     // The cards come back out of the dark, each straight down its own lane into a slot, landing on its own time (they end showing their backs)
     T.mosaic = (ids, t, o) => {

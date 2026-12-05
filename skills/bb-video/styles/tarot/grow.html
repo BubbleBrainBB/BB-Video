@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>__TITLE__ · tarot grow</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/500.css">
+<style>html,body{margin:0;background:#080b13}#stage{position:relative;overflow:hidden}</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<script src="assets/manifest.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/promo.js"></script>
+<script src="lib/tarot.js"></script>
+</head><body><div id="stage"></div><script>
+// __TITLE__ · tarot domino, the "it all adds up" shape (read styles/tarot/STYLE.md, "Two shapes"):
+// one card tipped → real work on the cards → a hero → a straight avenue counted off → a collector → each card bigger than the last →
+// a giant one hangs, slams down, and its blast clears the table so the product's own page lies open.
+// Use screenshots: give cards img: 'shots/x.jpg', imgCrop: [x, y, w, h] and name each card what the picture really is.
+const { M: L10N } = PROMO;
+PROMO.compose({
+  bpm: 124, offset: 0.25, duration: 19.5, grain: false, chapters: false,
+  theme: { bg: '#080b13', fg: '#fdf4e6', ink: '#fdf4e6', muted: '#c4b3a0', accent: '#f37058', paper: '#171d2b', fonts: { display: '"Cinzel", "Noto Serif SC", serif', serif: '"Noto Serif SC", serif', sans: '"Noto Sans SC", sans-serif' } },
+  build: async (F) => {
+    const b = (n) => F.beat(n);
+    const sm = (q) => { q = Math.max(0, Math.min(1, q)); return q * q * (3 - 2 * q); };
+    const sg = (t, a, c) => sm((t - a) / (c - a));
+    const lerp = (a, c, q) => a + (c - a) * q;
+    const mix = (a, c, q) => [lerp(a[0], c[0], q), lerp(a[1], c[1], q), lerp(a[2], c[2], q)];
+    F.section(0, 1, { name: 'hook' }); F.section(b(4), 2, { name: 'run', hit: true }); F.section(b(10), 3, { name: 'avenue', hit: true });
+    F.section(b(16), 2, { name: 'grow', build: true }); F.section(b(23), 0, { name: 'breath' }); F.section(b(26), 3, { name: 'drop', hit: true, gap: 0.3, hush: true });
+
+    const BRAND = '#f37058';   // the product's colour: the blast, the rings and the call to action
+    const T = await PROMO.tarot(F, { look: { accent: BRAND, bg0: '#171d2b', bg1: '#070a12' }, seed: '__TITLE__', center: [0, -26], inlays: [{ x: 0, z: -1, r: 7 }] });
+    const L = T.L;
+    const ART = ['star', 'quill', 'prism', 'eye', 'waveform', 'wheel', 'key', 'sun'], TONE = ['dark', 'ivory', 'crimson', 'dark', 'emerald'];
+    let n = 0; const plain = (name, x = {}) => { const i = n++; return { art: ART[i % ART.length], tone: TONE[i % TONE.length], name, nameTop: !!name, h: 3.2, w: 1.86, ...x }; };
+    const word = (i) => L10N('第 ' + i + ' 项', 'Item ' + i);
+
+    // ── cards ──
+    const w = T.walk(0, 0, 0);
+    w.put('c0', { hero: true, h: 4.2, w: 2.44, d: 0.13, tone: 'ivory', art: 'magician', name: '__TITLE__' });
+    for (let i = 0; i < 6; i++) w.put('r' + i, plain(word(i + 1), { turn: i < 3 ? 0.18 : -0.18 }), i ? 1.58 : 2.15);
+    w.put('h1', { hero: true, h: 4.3, w: 2.5, d: 0.13, tone: 'crimson', art: 'check', name: L10N('主打功能', 'The feature'), sub: L10N('一句话说清', 'In one line') }, 2.15);
+    for (let j = 0; j < 3; j++) w.put('f' + j, plain(''), j ? 1.55 : 2.5);
+    const LIST = Array.from({ length: 8 }, (_, i) => L10N('名单 ' + (i + 1), 'Name ' + (i + 1)));
+    LIST.forEach((s, i) => w.put('m' + i, plain(s, { w: 2.3 }), i ? 1.7 : 2.1));
+    const P = w.put('plate', { kind: 'plate', w: 8.4, h: 3.0, d: 0.15, name: L10N('都收在这里', 'All in one place'), tone: 'emerald', heading: 0 }, 2.0);
+    const SMALL = ['一', '二', '三', '四', '五', '六'];
+    const G = T.grow({ x: P.x, z: P.z - 1.6, n: 6, spec: (i) => plain(L10N('第' + SMALL[i] + '步', 'Step ' + (i + 1))),
+      giant: { tone: 'ivory', art: 'world', name: '__TITLE__', sub: 'example.com' } });   // give the giant img: the product's own page
+    const GC = G.center, GZ = T.at(G.giant).p[2];
+
+    // ── contacts ──
+    T.push('c0', b(2));
+    T.hit(b(4), 'c0', 'r0', { accent: true });
+    for (let i = 1; i < 6; i++) T.hit(b(4 + i * 0.5), 'r' + (i - 1), 'r' + i);
+    T.hit(b(7), 'r5', 'h1', { accent: 0.65 });
+    T.hit(b(8), 'h1', 'f0', { accent: 0.45 }); T.hit(b(8.5), 'f0', 'f1'); T.hit(b(9), 'f1', 'f2');
+    const MB = LIST.map((_, i) => 10 + i * 0.5);
+    LIST.forEach((_, i) => T.hit(b(MB[i]), i ? 'm' + (i - 1) : 'f2', 'm' + i, { accent: i ? undefined : 0.7 }));
+    T.hit(b(15), 'm7', 'plate', { accent: true, sparks: 130 });
+    // bigger is slower and lower
+    const GB = [16, 16.5, 17.5, 18.5, 19.5, 21], LOW = ['D5', 'A4', 'F4', 'D4', 'A3', 'F3'];
+    GB.forEach((at, i) => T.hit(b(at), i ? G.ids[i - 1] : 'plate', G.ids[i], { note: LOW[i], size: 0.3 + i * 0.13, gain: 0.55 + i * 0.06, accent: i >= 3 ? 0.3 + i * 0.08 : undefined }));
+    T.hit(b(22.5), G.ids[5], G.giant, { note: 'D3', size: 1, gain: 0.95, accent: 0.7, sparks: 110 });
+    T.teeter(G.giant, b(23.6), b(26));
+    F.sfx(b(23.75), 'chime', 0.5); F.sfx(b(24.5), 'tick', 0.5); F.sfx(b(25.25), 'tick', 0.65);
+
+    // ── the slam ──
+    T.flash(b(26), 0.9, '#ffc2a8'); T.punch(b(26), 2.8); F.sfx(b(26), 'hit', 1);
+    T.ring(b(26), [GC[0], 0.04, GC[2]], { r: 20, dur: 1.4, color: BRAND, k: 1.6 });
+    T.sparks(b(26), [GC[0], 0.5, GC[2]], { n: 600, speed: 13, life: 1.6, size: 0.17, color: '#ffb098' });
+    T.shockwave(b(26.1), G.giant);
+    T.burst([G.giant], b(33), { center: [GC[0], GC[2]], lift: 3.4, spread: 0, dur: 1.1 });   // then it rises to meet the camera
+    T.flash(b(33), 0.4, '#ffc2a8'); T.punch(b(33), 1.3); F.sfx(b(33), 'hit', 0.7);
+    [28, 29, 30, 31, 32, 34, 35, 36, 37].forEach((k, i) => { T.punch(b(k), 0.35); T.ring(b(k), [GC[0], 0.04, GC[2]], { r: 9 + (i % 2) * 5, dur: 0.9, color: i % 2 ? BRAND : undefined, k: 0.8 }); });
+
+    // ── camera ──
+    T.shot(0, (t) => { const q = sg(t, 0, b(2.2)), k = sg(t, b(2), b(4)); return { pos: mix(mix(L([-1.6, 0.8, 5.8], [-1.2, 0.9, 8.4]), L([-4.8, 2.4, 7.4], [-3.6, 2.8, 11]), q), L([-10.4, 2.6, 0.6], [-13, 4, 4]), k), look: mix(L([2.15, 2.3, 0], [0, 3.4, 0]), L([0, 1.9, -1.8], [0, 2.6, -1.4]), k), fov: L(37, 47) }; });
+    T.shot(b(4), (t) => { const v = T.wave(t, undefined, 0.8), q = sg(t, b(4), b(7)); return { pos: T.rel(v.p, v.h * 0.4, L(lerp(3.2, 6, q), lerp(4.6, 8.2, q)), -L(lerp(6.2, 3.4, q), lerp(4, 1.8, q)), L(lerp(3, 5.2, q), lerp(4.6, 7, q))), look: T.rel(v.p, v.h * 0.4, -0.6, 0, L(2.3, 2.6)), fov: L(37, 52) }; });
+    T.shot(b(7), (t) => { const A = T.at('h1'), v = T.wave(t), q = sg(t, b(8.2), b(10)); return { pos: mix(T.rel(A.p, 0, L(6.6, 8.6), L(3.6, 1.6), L(4.8, 6.4)), T.rel(v.p, 0, L(5.6, 7.8), L(3, 1.4), L(4.6, 6.4)), q), look: mix(T.rel(A.p, 0, 0, L(-1.8, 0), L(2, 2.7)), T.rel(v.p, 0, -1.2, L(-1.3, 0), 1.1), q), fov: L(39, 52) }; });
+    const m0 = T.at('m0').p;
+    T.shot(b(10), (t) => { const v = T.wave(t, undefined, 0.8); return { pos: [m0[0] + lerp(1.6, -1.4, sg(t, b(10), b(14))), L(5.3, 7.4), v.p[2] + L(6.6, 9.4)], look: [m0[0], 0.7, v.p[2] - 2.4], fov: L(40, 54) }; });
+    T.shot(b(14), (t) => { const q = sg(t, b(14), b(15.5)); return { pos: [P.x + lerp(3, 0.5, q), L(lerp(6.5, 8.6, q), 13), P.z + L(12, 18)], look: [P.x, 1, P.z - 1], fov: L(42, 56) }; });
+    const g0 = T.at(G.ids[0]).p[2];
+    T.shot(b(16), (t) => { const e = Math.pow(sg(t, b(16), b(23)), 1.25); return { pos: [P.x + L(lerp(6.2, 19.5, e), lerp(9, 27, e)), L(lerp(1.5, 5.2, e), lerp(2.6, 8, e)), lerp(g0 + 3.6, GZ + 6.5, e)], look: [P.x, L(lerp(0.9, 3.7, e), lerp(1, 4, e)), lerp(g0 - 1, GZ + 1.2, e)], fov: L(38, 50) }; });
+    T.shot(b(23), (t) => { const q = sg(t, b(23), b(26)); return { pos: [P.x + L(lerp(9.4, 11.4, q), lerp(9, 12, q)), L(lerp(1.2, 2.4, q), lerp(1.6, 3, q)), GZ + L(lerp(11.5, 9, q), lerp(19, 17, q))], look: [P.x + L(0.6, 0), L(lerp(5.2, 3.4, q), lerp(5.2, 3.8, q)), GZ - 0.8], fov: lerp(L(46, 58), L(40, 52), q), roll: lerp(0.07, 0.02, q) }; });
+    const top = (k) => ({ pos: [GC[0] + L(-4.9, 0), L(18.4, 31) - k * 0.55, GC[2] + L(4.4, 6.4)], look: [GC[0] + L(-4.9, 0), 0, GC[2] + L(0, 0.55)], fov: L(40, 50), roll: 0 });
+    T.shot(b(26), (t) => { const q = 1 - Math.pow(1 - Math.min(1, (t - b(26)) / 1.2), 3), f = top(t - b(26)); return { ...f, pos: [f.pos[0], f.pos[1] - (1 - q) * 6, f.pos[2]], roll: lerp(0.16, 0, q) }; });
+    T.shot(b(30), (t) => { const q = sg(t, b(30), b(33)); return { pos: [GC[0] + L(lerp(9.5, 6.5, q), lerp(7, 4, q)), L(lerp(2.6, 7.6, q), lerp(6, 12, q)), GC[2] + L(lerp(10.5, 2.5, q), lerp(17, 9, q))], look: [GC[0] + L(-2.6, 0), 0.4, GC[2] + lerp(1.4, -1.2, q)], fov: L(40, 53), roll: lerp(-0.09, 0.02, q) }; });
+    T.shot(b(33), (t) => { const k = t - b(33), f = top(k * 0.5), q = 1 - Math.pow(1 - Math.min(1, k / 0.9), 3); return { ...f, pos: [f.pos[0], f.pos[1] + 2.4 + (1 - q) * 5, f.pos[2] + 2.2 - k * 0.25], look: [f.look[0], 2, f.look[2]], roll: (1 - q) * -0.1 }; });
+    [b(4), b(7), b(10), b(15)].forEach((t) => T.punch(t, 1.1));
+    T.fade(0, b(1.2), 1, 0);
+
+    // ── type ──
+    T.words(L10N('推倒第一张', 'Tip the first'), { at: b(0.4), until: b(3.9), size: L(120, 130), x: L(430, 0), y: L(-60, -640), sound: 'chime' });
+    T.words(L10N('一张接一张', 'One after another'), { at: b(4.4), until: b(6.9), size: L(100, 104), y: L(-390, -690) });
+    T.words(L10N('怎么做到', 'How it works'), { at: b(7.2), until: b(9.9), size: L(104, 112), x: L(-540, 0), y: L(-90, -660), gold: true });
+    T.words(L10N('一份名单', 'The line-up'), { at: b(10.2), until: b(14.8), size: L(108, 112), y: L(-390, -690), mode: 'slam', gold: true, plate: true });
+    T.ticker({ items: LIST, times: MB.map(b), at: b(10), until: b(14.8), size: L(76, 74), y: L(400, 470), w: 900 });
+    T.words(L10N('越做越大', 'It adds up'), { at: b(16.5), until: b(22.9), size: L(104, 112), x: L(-480, 0), y: L(-390, -660), gold: true });
+    T.words('__TITLE__', { at: b(27), size: L(140, 128), x: L(-470, 0), y: L(-200, -670), mode: 'slam', gold: true });
+    T.words(L10N('一句话总结', 'One line to remember'), { at: b(28.5), size: L(60, 60), x: L(-470, 0), y: L(-40, -520) });
+    T.words('example.com', { at: b(33.5), size: L(70, 64), x: L(-470, 0), y: L(150, 430), font: 'mono', weight: 400, plate: true, mode: 'type', stagger: 0.04, sound: 'tick' });
+    T.words(L10N('现在就试', 'Try it now'), { at: b(35), size: L(56, 52), x: L(-470, 0), y: L(290, 540), color: '#ff8d74', mode: 'slam', plate: true });
+    F.info('card', b(7), b(10), { group: 'hero' }); F.info('chart', b(10), b(15), { group: 'list' }); F.info('compare', b(16), b(23), { group: 'grow' });
+    F.coverAt(b(36));
+  },
+});
+</script></body></html>
