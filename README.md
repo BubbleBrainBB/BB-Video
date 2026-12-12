@@ -8,7 +8,7 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-97ca00" alt="MIT license"></a>
-<a href="#style-gallery"><img src="https://img.shields.io/badge/styles-44-fe7d37" alt="44 styles"></a>
+<a href="#style-gallery"><img src="https://img.shields.io/badge/styles-45-fe7d37" alt="45 styles"></a>
 <a href="#install-and-requirements"><img src="https://img.shields.io/badge/npm%20deps-0-44cc11" alt="no npm dependencies"></a>
 <a href="#what-it-makes"><img src="https://img.shields.io/badge/aspect-16%3A9%20%C2%B7%209%3A16-007ec6" alt="16:9 and 9:16"></a>
 <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/README-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-8250df" alt="简体中文 README"></a>
@@ -58,7 +58,7 @@ The video follows the language of your request. Chinese and English are fully tu
 <!-- gallery:start -->
 ## Style gallery
 
-44 styles, one sample each, all made with this skill. Click a thumbnail for the full video with sound; the mp4s are on the [samples release](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples). The top row of each group plays a 7 s GIF and the other rows show stills; the full description of every style is folded under its group. Narration is mostly in Chinese; the four website promos, the swiss sample and the tarot domino film are music-only.
+45 styles, each with a sample made with this skill. The [samples release](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples) hosts 44 full videos. [Kinetic print](examples/kinetic-print/) includes a locally renderable sample. The top row of each group plays a 7 s GIF and the other rows show stills. Expand each group for descriptions and sources. Narration is mostly in Chinese.
 
 ### Hand-drawn & painted · 9 styles
 
@@ -192,7 +192,7 @@ The video follows the language of your request. Chinese and English are fully tu
 
 </details>
 
-### Print & graphic · 8 styles
+### Print & graphic · 9 styles
 
 <table>
 <tr>
@@ -239,10 +239,17 @@ The video follows the language of your request. Chinese and English are fully tu
 <sub>Manga pages that move</sub>
 </td>
 </tr>
+<tr>
+<td width="25%" valign="top">
+<a href="examples/kinetic-print/"><img src="examples/kinetic-print/poster.jpg" width="100%" alt="kinetic-print"></a><br>
+<b><code>kinetic-print</code></b><br>
+<sub>Plates spring into type · render locally</sub>
+</td>
+</tr>
 </table>
 
 <details>
-<summary>Full descriptions, samples and sources for these 8 styles</summary>
+<summary>Full descriptions, samples and sources for these 9 styles</summary>
 
 - **`pop`**: pop art: Ben-Day dots, bold outlines, comic panels<br>Sample: Why is the sky blue? · [GIF](examples/pop/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/pop.mp4)
 - **`bauhaus`**: constructivism / Bauhaus: geometry, primary colours, diagonal type<br>Sample: The Bauhaus: a school that lasted fourteen years · [GIF](examples/bauhaus/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/bauhaus.mp4)
@@ -252,6 +259,7 @@ The video follows the language of your request. Chinese and English are fully tu
 - **`op`**: op art: moving black-and-white fields (WebGL)<br>Sample: Stripe, from its homepage · [GIF](examples/op/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/op.mp4)<br><sub>Footage from its public website</sub>
 - **`grain`**: a flat vector illustration with grain shading: warm off-white paper, two spot colours (coral and navy by default) and their tints, no outlines; volume and light are stipple grain that never boils; round-head figures on a thin ground line, buildings, streets and rooms that transform from era to era; very little text — a timeline ruler whose year ticks over, signs and readouts; information drawn into the picture: circular close-up insets, a small navy diagram card, dial needles and clock wedges that move, counters that roll, rows of repeated things, columns rising from the ground line, a spotlight that dims the rest; the camera pushes, travels and opens an iris onto the next scene<br>Sample: How people lit the night: from stone lamps and tallow candles to gas, the electric bulb, fluorescent tubes and LEDs — light got brighter and far cheaper · [GIF](examples/grain/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/grain.mp4)<br><sub>Illustrative scenes, no real people drawn · sources: Nordhaus 1996, Fouquet &amp; Pearson 2006, Royal Swedish Academy of Sciences 2014, Edison Papers, IEEE</sub>
 - **`manga`**: a black-and-white manga page that moves: screentone, panels with gutters, slanted and bleeding frames, speed and focus lines, drawn Japanese sound effects and balloons; the camera reads panel by panel, punches in and shakes on the hits, pages turn or get slashed open, a full-page splash for the climax; original code-drawn characters<br>Sample: Caffeine's 45 minutes: how a cup of coffee keeps you awake, told as a shōnen battle · [GIF](examples/manga/preview.gif) · [full video](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/manga.mp4)<br><sub>General health information, not medical advice · original characters drawn in code · sources: IOM, EFSA, FDA, Reichert et al. 2022</sub>
+- **`kinetic-print`** A registration pin leads the camera through three plates of sun, mountains and waves. The rim becomes a taut line that stops and springs into letters.<br>Paper Tides · [GIF](examples/kinetic-print/preview.gif) · [source and local render](examples/kinetic-print/)
 
 </details>
 
