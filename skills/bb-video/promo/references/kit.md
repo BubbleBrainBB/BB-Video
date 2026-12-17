@@ -295,6 +295,8 @@ Staged twilight photography (`tableau`) likewise: hand-written only (`PROMO.tabl
 
 Tarot domino (`tarot`) likewise: hand-written only (`await PROMO.tarot(F, opt)`, `styles/tarot/STYLE.md`; the page needs the `three` import map), starters `styles/tarot/index.html` and `grow.html` (on the beat: the primary case) and `explain.html` (narrated). Cards are placed (`T.card`, `T.walk`, `T.spiral`) and struck on the beat (`T.push`, `T.hit`, `T.teeter`); every angle is solved from box-against-box contact, and `--check` reports any card or camera overlap. Magnification: `T.grow`. Flight: `T.burst`, `T.shockwave`, `T.mosaic` into `T.letters`, `T.flip`, `T.pulse`. Camera `T.shot` / `T.wave` / `T.rel`; type `T.words` (characters stand up like dominoes), `T.counter`, `T.ticker`.
 
+Y2K pocket chrome (`y2k`) uses the shared screenshot, chart and text verbs with oblique type, animated chrome orbits, a foil star and a shutter flash. For the 3D camera, CD and split images use the [native starter](../../styles/y2k/STYLE.md) with `PROMO.y2k(F)`.
+
 ## Adding a style
 
 1. Write `../styles/<name>/STYLE.md` from `../styles/TEMPLATE.md` (Chinese version: `../styles/TEMPLATE.zh.md`), and make `runtime/<name>.js`, the starter page, sound and score.

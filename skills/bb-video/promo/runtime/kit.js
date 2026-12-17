@@ -1733,6 +1733,52 @@
     },
   });
 
+  // Y2K: retain the common UI and chart verbs, with a camera flash and chrome accents.
+  P.kit.register('y2k', {
+    runtime: 'y2k',
+    theme: {
+      bg: '#ffdeef', ink: '#251638', fg: '#251638', paper: '#fffaff', accent: '#be0052', muted: '#613865',
+      fonts: { display: '"Helvetica Neue", "PingFang SC", system-ui, sans-serif', sans: 'system-ui, sans-serif', serif: 'Georgia, serif' }
+    },
+    tint: c => ({ theme: { accent: c } }),
+    make(F, opt) {
+      const S = KITS.launch.make(F, opt), word = S.word;
+      S.raw = P.y2k;
+      S.bg = (layer, o = {}) => {
+        const Y = P.y2k(F, layer);
+        const pal = (o.variant ?? 0) % 2 ? ['#c3caff', '#f6eafa', '#ffdee9', '#c19efa'] : undefined;
+        F.add(t => {
+          if (!layer.getClientRects().length) return;
+          Y.bg(t, pal);
+          Y.orbits(t, F.W * .53, F.H * .52, Math.max(F.W * .51, F.H * .69));
+        });
+        return { el: Y.el };
+      };
+      S.word = (layer, o) => {
+        const part = word(layer, o);
+        part.text.style.fontStyle = 'italic';
+        return part;
+      };
+      S.accent = (layer, o) => {
+        const d = el('div', 'width:100px;height:100px;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);background:linear-gradient(125deg,#fff,#c661af,#fff,#513761,#fff)', layer);
+        set(d, { left: (o.x ?? F.W * .83) + 'px', top: (o.y ?? F.H * .22) + 'px' });
+        win(F, d, o.at, o.until ?? F.duration);
+        F.add(t => set(d, { transform: `translate(-50%,-50%) rotate(${t * 40}deg) scale(${.86 + .27 * Math.sin(t * 6)})` }));
+        if (o.sfx !== false) F.sfx(o.at, 'glint', .55);
+        return { el: d };
+      };
+      S.wipe = ({ cover }) => {
+        const light = el('div', 'inset:0;background:#fff6ed;pointer-events:none;z-index:800', F.stage);
+        F.transition(cover - .17, cover + .26);
+        F.cut(cover);
+        F.sfx(cover, 'shutter', .6);
+        F.add(t => set(light, { opacity: String(seg(t, cover - .17, cover) - seg(t, cover, cover + .26)) }));
+        return { show: cover, hide: cover };
+      };
+      return S;
+    }
+  });
+
   // ======================= Launch motion (default style) =======================
   // uses promo.js's own components directly: impact words, word-by-word headline, browser window, light leak, flash, end card
   P.kit.register('launch', {

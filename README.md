@@ -8,7 +8,7 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-97ca00" alt="MIT license"></a>
-<a href="#style-gallery"><img src="https://img.shields.io/badge/styles-44-fe7d37" alt="44 styles"></a>
+<a href="#style-gallery"><img src="https://img.shields.io/badge/styles-45-fe7d37" alt="45 styles"></a>
 <a href="#install-and-requirements"><img src="https://img.shields.io/badge/npm%20deps-0-44cc11" alt="no npm dependencies"></a>
 <a href="#what-it-makes"><img src="https://img.shields.io/badge/aspect-16%3A9%20%C2%B7%209%3A16-007ec6" alt="16:9 and 9:16"></a>
 <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/README-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-8250df" alt="简体中文 README"></a>
@@ -58,7 +58,9 @@ The video follows the language of your request. Chinese and English are fully tu
 <!-- gallery:start -->
 ## Style gallery
 
-44 styles, one sample each, all made with this skill. Click a thumbnail for the full video with sound; the mp4s are on the [samples release](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples). The top row of each group plays a 7 s GIF and the other rows show stills; the full description of every style is folded under its group. Narration is mostly in Chinese; the four website promos, the swiss sample and the tarot domino film are music-only.
+**New [Y2K pocket chrome](skills/bb-video/styles/y2k/STYLE.md)** — Render the SPIN starter locally with `--style y2k` for a pink digital camera, iridescent CD and shutter cuts.
+
+The gallery below contains 44 styles with published samples. Click a thumbnail for the full video with sound; the mp4s are on the [samples release](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples). The top row of each group plays a 7 s GIF and the other rows show stills; the full description of every style is folded under its group. Narration is mostly in Chinese; the four website promos, the swiss sample and the tarot domino film are music-only.
 
 ### Hand-drawn & painted · 9 styles
 

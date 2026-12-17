@@ -8,7 +8,7 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-97ca00" alt="MIT license"></a>
-<a href="#风格画廊"><img src="https://img.shields.io/badge/%E9%A3%8E%E6%A0%BC-44%20%E7%A7%8D-fe7d37" alt="44 种风格"></a>
+<a href="#风格画廊"><img src="https://img.shields.io/badge/%E9%A3%8E%E6%A0%BC-45%20%E7%A7%8D-fe7d37" alt="45 种风格"></a>
 <a href="#安装与环境"><img src="https://img.shields.io/badge/npm%20%E4%BE%9D%E8%B5%96-0-44cc11" alt="没有 npm 依赖"></a>
 <a href="#能做什么"><img src="https://img.shields.io/badge/%E7%94%BB%E5%B9%85-16%3A9%20%C2%B7%209%3A16-007ec6" alt="横屏 16:9，竖屏 9:16"></a>
 <a href="README.md"><img src="https://img.shields.io/badge/README-English-8250df" alt="English README"></a>
@@ -58,7 +58,9 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 <!-- gallery:start -->
 ## 风格画廊
 
-44 种风格，每种一支用这个技能做的样片。点图看带声音的完整视频，mp4 都在 [samples 发布页](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples)。每组第一排是 7 秒的动图，其余是静态封面；每种风格的完整说明折叠在各组下面。旁白以中文为主；四支网站宣传片、swiss 样片与 tarot 多米诺片只有音乐。
+**新增 [Y2K 千禧年数码](skills/bb-video/styles/y2k/STYLE.md)**　用 `--style y2k` 在本地渲染《电子花园》，体验粉色数码相机、镭射光盘和快门分屏。
+
+下方收录 44 种风格的样片。点图看带声音的完整视频，mp4 都在 [samples 发布页](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples)。每组第一排是 7 秒的动图，其余是静态封面；每种风格的完整说明折叠在各组下面。旁白以中文为主；四支网站宣传片、swiss 样片与 tarot 多米诺片只有音乐。
 
 ### 手绘与笔触 · 9 种
 
