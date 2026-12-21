@@ -2521,6 +2521,31 @@
     }
   });
 
+  // Signal glitch shares launch's responsive cards and UI. Keep the signal on a dark ground.
+  P.kit.register('glitch', {
+    runtime: 'glitch',
+    theme: { ...P.kit.ground('launch', 'dark'), bg: '#030913', fg: '#f3faff', ink: '#ffffff', accent: '#60fff0' },
+    make(F, opt) {
+      const S = KITS.launch.make(F, opt), G = P.glitch(F), wipe = S.wipe;
+      S.raw = G;
+      S.bg = layer => ({
+        el: el('div', 'inset:0;background:repeating-linear-gradient(0deg,#06101c 0px 2px,#081725 2px 4px)', layer)
+      });
+      S.word = (layer, o) => G.label(layer, { size: 180, kind: 'slam', ...o });
+      S.accent = (layer, o) => {
+        const d = el('div', `left:0;top:${o.y ?? F.H / 2}px;width:100%;height:4px;background:#32ffff;box-shadow:-80px 9px #ff2644`, layer);
+        F.add(t => {
+          const q = (t - o.at) / 0.24;
+          set(d, { opacity: q >= 0 && q < 1 ? String(0.85 * (1 - q)) : '0', transform: `translateX(${Math.round((q - 0.5) * F.W)}px)` });
+        });
+        return { el: d };
+      };
+      // Launch's heavy cuts normally flash white. Glitch only uses short, local bursts.
+      S.wipe = o => wipe({ ...o, flash: false });
+      return S;
+    }
+  });
+
   // ======================= Brand colour applied to each style's material (used by P.kit.brand) =======================
   // launch and ASCII have grounds, so the brand colour becomes the accent; ink only has ink and vermilion, unchanged.
   KITS.bauhaus.tint = (c) => {   // constructivism: a dark enough brand colour replaces red (the main colour); a too-light one (yellow, light green) becomes the accent, red and black stay

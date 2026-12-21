@@ -8,7 +8,7 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-97ca00" alt="MIT license"></a>
-<a href="#style-gallery"><img src="https://img.shields.io/badge/styles-46-fe7d37" alt="46 styles"></a>
+<a href="#style-gallery"><img src="https://img.shields.io/badge/styles-47-fe7d37" alt="47 styles"></a>
 <a href="#install-and-requirements"><img src="https://img.shields.io/badge/npm%20deps-0-44cc11" alt="no npm dependencies"></a>
 <a href="#what-it-makes"><img src="https://img.shields.io/badge/aspect-16%3A9%20%C2%B7%209%3A16-007ec6" alt="16:9 and 9:16"></a>
 <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/README-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-8250df" alt="简体中文 README"></a>
@@ -60,7 +60,9 @@ The video follows the language of your request. Chinese and English are fully tu
 
 **New [Y2K pocket chrome](skills/bb-video/styles/y2k/STYLE.md)** — Render the SPIN starter locally with `--style y2k` for a pink digital camera, iridescent CD and shutter cuts.
 
-Choose from 46 styles. The [samples release](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples) hosts 44 full videos. [Kinetic print](examples/kinetic-print/) includes a locally renderable sample. The top row of each group plays a 7 s GIF and the other rows show stills. Expand each group for descriptions and sources. Narration is mostly in Chinese.
+**[Signal glitch](skills/bb-video/styles/glitch/STYLE.md)** — Run the 8-second starter locally with `--style glitch`. Red and cyan waveforms slip out of sync, then lock together on the beat.
+
+Choose from 47 styles. The [samples release](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples) hosts 44 full videos. [Kinetic print](examples/kinetic-print/) includes a locally renderable sample. The top row of each group plays a 7 s GIF and the other rows show stills. Expand each group for descriptions and sources. Narration is mostly in Chinese.
 
 ### Hand-drawn & painted · 9 styles
 

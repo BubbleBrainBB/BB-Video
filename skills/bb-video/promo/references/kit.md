@@ -299,6 +299,8 @@ Y2K pocket chrome (`y2k`) uses the shared screenshot, chart and text verbs with 
 
 Kinetic print (`kinetic-print`) supports the common kit. Use `--quick` or narration for individual cues on paper with an orbiting pin, compressed type and split-paper wipes. For the continuous move, create the standard starter and call `PROMO.kineticPrint(F, { title, subtitle, word, plates })` once. See the [plate API](../../styles/kinetic-print/STYLE.md) and [complete sample](../../styles/kinetic-print/index.html).
 
+Signal glitch (`glitch`) uses a scan-line background, split-channel headlines and dark transitions in quick and narrated projects. For timed distortion on images or drawings, use `PROMO.glitch(F).plate(draw, pulses)` in the [native starter](../../styles/glitch/STYLE.md). Keep captions outside the distorted layer.
+
 ## Adding a style
 
 1. Write `../styles/<name>/STYLE.md` from `../styles/TEMPLATE.md` (Chinese version: `../styles/TEMPLATE.zh.md`), and make `runtime/<name>.js`, the starter page, sound and score.

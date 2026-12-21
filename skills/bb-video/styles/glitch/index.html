@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>__TITLE__</title>
+<style>body{margin:0;background:#030913}#stage{position:relative;overflow:hidden}</style>
+<script src="lib/core.js"></script><script src="lib/promo.js"></script><script src="lib/glitch.js"></script>
+<div id="stage"></div><script>
+PROMO.compose({bpm:120,duration:8,grain:false,cover:1,theme:{bg:'#030913'},build(F){
+  const G=PROMO.glitch(F);
+  G.plate((g,t,w,h)=>{
+    g.fillStyle='#030913';g.fillRect(0,0,w,h);
+    // Two displaced waveforms lock at 6 s.
+    const delay=Math.max(0,1-t/6);
+    for(let i=0;i<240;i++){
+      for(const dir of [-1,1]){
+        g.fillStyle=dir===1?'#69e8ff':'#ff3257';
+        const a=12+90*(1+Math.sin(i*.062+t*4+delay*dir*1.7));
+        g.fillRect(w*i/240+dir*delay*5,h*.65-a/2,3,a);
+      }
+    }
+  },[0,2,3,4,6]);
+  F.section(0,1,{name:'space'});F.section(2,2,{name:'pulse'});F.section(6,1,{name:'resolve'});
+  for (const [at,until,text] of [[0,2,'信号接入'],[2,4,'通道错位'],[4,6,'校准信号'],[6,8,'同步完成']]) {
+    F.info('flow',at,until);F.sfx(at+1,'trace',.4);
+    G.label(F.layer(),{text,at,until,y:F.H*.4,size:168});F.sfx(at,'sync',.6);
+  }
+}});
+</script></html>
