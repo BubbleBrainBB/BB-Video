@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>__TITLE__</title>
+<style>body{margin:0}#stage{position:relative;overflow:hidden}</style>
+<script src="lib/core.js"></script>
+<script src="lib/promo.js"></script>
+<script src="lib/kinetic-print.js"></script>
+</head><body><div id="stage"></div><script>
+// Paper Tides. Replace these three drawings with your own separations.
+// The common local coordinate system is a disc of radius 500.
+const bpm = 120, zh = document.documentElement.lang.startsWith('zh');
+const theme = { bg: '#f8f3e5', fg: '#162d39', muted: '#398381', accent: '#e34823' };
+function stroke(g, y, ink, weight) {
+  g.beginPath();
+  for (let x = -510; x <= 510; x += 3) g.lineTo(x, y(x));
+  g.lineWidth = weight;
+  g.strokeStyle = ink;
+  g.stroke();
+}
+function sun(g, { accent, muted }) {
+  for (let j = -20; j < 10; j++) {
+    stroke(g, x => j * 22 + 10 * Math.sin(x / 88 + j / 12), muted, 1);
+  }
+  g.translate(80, -160);
+  g.fillStyle = accent;
+  g.beginPath();
+  g.arc(0, 0, 145, 0, Math.PI * 2);
+  g.fill();
+  for (let j = 0; j < 120; j++) {
+    g.rotate(Math.PI / 60);
+    g.fillRect(159, -0.85, j % 5 ? 17 : 36, 1.7);
+  }
+}
+function ridge(g, { bg, fg, muted }) {
+  // Cut a ridge profile, then engrave a field of slightly pitched lines into it.
+  for (let j = 0; j < 3; j++) {
+    g.save();
+    g.beginPath();
+    for (let x = -515; x <= 515; x++) {
+      const y = 49 + j * 91 - 259 * Math.exp(-(((x + 205 - j * 277) / 206) ** 2));
+      g.lineTo(x, y + 18 * Math.sin(x / 44 + j) + 6 * Math.sin(x / 12) + 2 * Math.cos(x / 3));
+    }
+    g.lineTo(515, 520); g.lineTo(-515, 520); g.closePath();
+    g.fillStyle = j === 0 ? muted : fg;
+    g.fill(); g.clip();
+    for (let i = -75; i <= 75; i++) {
+      stroke(g, x => i * 9 + (j === 1 ? 0.57 : -0.45) * x + 16 * Math.cos(x / 65), bg, 1.2 + j * 0.42);
+    }
+    g.restore();
+  }
+}
+function sea(g, { bg, fg, muted }) {
+  for (let j = 0; j < 56; j++) {
+    const wave = x => 126 + j * 9 + 40 * Math.sin(x / 104 - j / 13) + 22 * Math.cos(x / 57 + j / 21);
+    stroke(g, wave, bg, 16);
+    stroke(g, wave, j % 9 < 6 ? muted : fg, 4 + 2 * Math.sin(j * 0.7));
+  }
+}
+PROMO.compose({
+  bpm, duration: 28 * 60 / bpm, theme, grain: false, cover: 2 * 60 / bpm,
+  build(F) {
+    PROMO.kineticPrint(F, {
+      title: zh ? ['纸上', '潮汐'] : ['Paper', 'Tides'],
+      subtitle: 'PAPER TIDES', word: zh ? '潮汐' : 'Tides',
+      plates: [
+        { label: zh ? '日轮' : 'Sun', draw: sun },
+        { label: zh ? '山脊' : 'Ridge', draw: ridge },
+        { label: zh ? '海浪' : 'Sea', draw: sea }
+      ]
+    });
+  }
+});
+</script></body></html>

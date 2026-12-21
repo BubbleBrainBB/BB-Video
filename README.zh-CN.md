@@ -8,7 +8,7 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-97ca00" alt="MIT license"></a>
-<a href="#风格画廊"><img src="https://img.shields.io/badge/%E9%A3%8E%E6%A0%BC-45%20%E7%A7%8D-fe7d37" alt="45 种风格"></a>
+<a href="#风格画廊"><img src="https://img.shields.io/badge/%E9%A3%8E%E6%A0%BC-46%20%E7%A7%8D-fe7d37" alt="46 种风格"></a>
 <a href="#安装与环境"><img src="https://img.shields.io/badge/npm%20%E4%BE%9D%E8%B5%96-0-44cc11" alt="没有 npm 依赖"></a>
 <a href="#能做什么"><img src="https://img.shields.io/badge/%E7%94%BB%E5%B9%85-16%3A9%20%C2%B7%209%3A16-007ec6" alt="横屏 16:9，竖屏 9:16"></a>
 <a href="README.md"><img src="https://img.shields.io/badge/README-English-8250df" alt="English README"></a>
@@ -60,7 +60,7 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 
 **新增 [Y2K 千禧年数码](skills/bb-video/styles/y2k/STYLE.md)**　用 `--style y2k` 在本地渲染《电子花园》，体验粉色数码相机、镭射光盘和快门分屏。
 
-下方收录 44 种风格的样片。点图看带声音的完整视频，mp4 都在 [samples 发布页](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples)。每组第一排是 7 秒的动图，其余是静态封面；每种风格的完整说明折叠在各组下面。旁白以中文为主；四支网站宣传片、swiss 样片与 tarot 多米诺片只有音乐。
+共 46 种风格。已有 44 支完整视频可在 [samples 发布页](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples) 播放或下载。[动态印刷](examples/kinetic-print/) 提供本地渲染示例。每组第一排是 7 秒动图，其余是静态封面。展开各组可查看说明和来源。旁白以中文为主。
 
 ### 手绘与笔触 · 9 种
 
@@ -194,7 +194,7 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 
 </details>
 
-### 印刷与平面 · 8 种
+### 印刷与平面 · 9 种
 
 <table>
 <tr>
@@ -241,10 +241,17 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 <sub>会动的黑白漫画页</sub>
 </td>
 </tr>
+<tr>
+<td width="25%" valign="top">
+<a href="examples/kinetic-print/"><img src="examples/kinetic-print/poster.jpg" width="100%" alt="kinetic-print"></a><br>
+<b><code>kinetic-print</code></b> 动态印刷<br>
+<sub>分版、牵引、回弹成字 · 本地渲染</sub>
+</td>
+</tr>
 </table>
 
 <details>
-<summary>这 8 种风格的完整说明、样片和资料来源</summary>
+<summary>这 9 种风格的完整说明、样片和资料来源</summary>
 
 - **`pop` 波普**：网点、粗描边、漫画格<br>样片：为什么天空是蓝色的 · [动图](examples/pop/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/pop.mp4)
 - **`bauhaus` 构成主义 / 包豪斯**：几何、三原色、斜排的大字<br>样片：包豪斯：一所只办了十四年的学校 · [动图](examples/bauhaus/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/bauhaus.mp4)
@@ -254,6 +261,7 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 - **`op` 欧普**：黑白错视图案在动（WebGL）<br>样片：Stripe 官网宣传片 · [动图](examples/op/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/op.mp4)<br><sub>画面取自其公开官网</sub>
 - **`grain` 扁平颗粒插画**：暖白纸底、两种专色（默认珊瑚红和藏青）加它们的浅色，没有描边；体积和光全靠颗粒点，颗粒固定不闪；圆脑袋小人站在一条细地平线上，房子、街道、屋子随年代变成下一幕；字很少：底部会跳年份的时间尺、招牌和读数；信息画进画面里：圆形放大镜头、小小的藏青示意卡、转动的表针和时钟扇区、滚动的计数、一排排重复的东西、从地平线升起的柱子、压暗其余部分的聚光；镜头推近、横移，用圆形转场进入下一幕<br>样片：《人类怎么点亮夜晚》：从石灯、牛油蜡烛到煤气灯、电灯泡、荧光灯和 LED——光越来越亮，也便宜了几千倍 · [动图](examples/grain/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/grain.mp4)<br><sub>示意插画，不画真人 · 资料：Nordhaus 1996、Fouquet &amp; Pearson 2006、瑞典皇家科学院 2014、Edison Papers、IEEE</sub>
 - **`manga` 日漫 · 漫画分镜**：会动的黑白漫画页：网点、分格和格间距、斜格和出血格、速度线和集中线、画进画面里的拟声词（ドン / ゴゴゴ）和对话框；镜头按阅读顺序一格格读，关键格推进、打击时震屏，翻页或斩切换页，高潮用整页大图；角色全部原创、用代码画<br>样片：《咖啡因的45分钟》：一杯咖啡为什么让人清醒，讲成一场少年漫对决 · [动图](examples/manga/preview.gif) · [完整视频](https://github.com/BubbleBrainBB/BB-Video/releases/download/samples/manga.mp4)<br><sub>一般健康信息，不构成医疗建议 · 角色原创、由代码绘制 · 资料来源：IOM、EFSA、FDA、Reichert 等 2022</sub>
+- **`kinetic-print` 动态印刷**　一枚套准点牵着镜头穿过日轮、山脊和海浪三张印版。合版后，圆边拉成细线，骤停，再回弹成字。<br>《纸上潮汐》 · [动图](examples/kinetic-print/preview.gif) · [源码与本地渲染](examples/kinetic-print/)
 
 </details>
 

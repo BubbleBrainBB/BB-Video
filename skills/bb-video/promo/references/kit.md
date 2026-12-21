@@ -1,6 +1,6 @@
 # The styles' common interface and the quick version
 
-The user picks only the **style**. So that any telling (the start of `references/structure.md`) can play in any style — including **explainers in promo styles and promos on the explainer boards** — eight styles implement the same set of **common moves** (`runtime/kit.js`): launch motion, origami, pop, op and cut-out use their own components; whiteboard, riso and ink bring the explainer board (`explainer/runtime/`) into the promo. On top of it sits a **quick version** (`PROMO.film` in `runtime/formats.js`): write one script, change `style`, and you have the film in another style.
+The user picks only the **style**. So that any telling (the start of `references/structure.md`) can play in any style — including **explainers in promo styles and promos on the explainer boards** — registered styles implement the same set of **common moves** (`runtime/kit.js`): launch motion, origami, pop, op and cut-out use their own components; whiteboard, riso and ink bring the explainer board (`explainer/runtime/`) into the promo. On top of it sits a **quick version** (`PROMO.film` in `runtime/formats.js`): write one script, change `style`, and you have the film in another style.
 
 Both are internal tools, not something the user chooses:
 - **When to use the quick version**: the user wants to "see a few styles first / pick one", wants a version fast, or a series needs a shared structure. It is a "big type first" telling (big words, explanatory lines, lists, screenshots, numbers, end card).
@@ -296,6 +296,8 @@ Staged twilight photography (`tableau`) likewise: hand-written only (`PROMO.tabl
 Tarot domino (`tarot`) likewise: hand-written only (`await PROMO.tarot(F, opt)`, `styles/tarot/STYLE.md`; the page needs the `three` import map), starters `styles/tarot/index.html` and `grow.html` (on the beat: the primary case) and `explain.html` (narrated). Cards are placed (`T.card`, `T.walk`, `T.spiral`) and struck on the beat (`T.push`, `T.hit`, `T.teeter`); every angle is solved from box-against-box contact, and `--check` reports any card or camera overlap. Magnification: `T.grow`. Flight: `T.burst`, `T.shockwave`, `T.mosaic` into `T.letters`, `T.flip`, `T.pulse`. Camera `T.shot` / `T.wave` / `T.rel`; type `T.words` (characters stand up like dominoes), `T.counter`, `T.ticker`.
 
 Y2K pocket chrome (`y2k`) uses the shared screenshot, chart and text verbs with oblique type, animated chrome orbits, a foil star and a shutter flash. For the 3D camera, CD and split images use the [native starter](../../styles/y2k/STYLE.md) with `PROMO.y2k(F)`.
+
+Kinetic print (`kinetic-print`) supports the common kit. Use `--quick` or narration for individual cues on paper with an orbiting pin, compressed type and split-paper wipes. For the continuous move, create the standard starter and call `PROMO.kineticPrint(F, { title, subtitle, word, plates })` once. See the [plate API](../../styles/kinetic-print/STYLE.md) and [complete sample](../../styles/kinetic-print/index.html).
 
 ## Adding a style
 

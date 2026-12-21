@@ -2457,6 +2457,70 @@
     },
   });
 
+  // Kinetic print. The full 28-beat composition lives in kinetic-print.js.
+  // These independent gestures also fit short scenes and narration cues.
+  P.kit.register('kinetic-print', {
+    runtime: 'kineticPrint', file: 'kinetic-print',
+    theme: {
+      bg: '#f8f3e5', paper: '#f8f3e5', fg: '#162d39', ink: '#162d39', muted: '#398381', accent: '#e34823',
+      fonts: { display: 'Baskerville, "Songti SC", "Noto Serif CJK SC", serif', sans: 'system-ui, sans-serif', serif: 'Baskerville, "Songti SC", serif' }
+    },
+    tint: c => ({ theme: { accent: c }, color: c }),
+    make(F, opt) {
+      // Share the standard screenshot, label and data layouts.
+      const S = KITS.launch.make(F, opt), { bg, fg, accent, fonts } = F.theme;
+      S.raw = P.kineticPrint;
+      F.sfx(0, 'orbit', 0.42);
+      S.bg = (layer, o = {}) => {
+        const paper = el('div', `inset:0;overflow:hidden;background:${bg}`, layer);
+        const r = Math.min(F.W, F.H) * 0.45;
+        const dial = el('div', `left:50%;top:50%;width:${2*r}px;height:${2*r}px;border-radius:50%;border:2px solid ${fg};outline:1px solid ${fg};outline-offset:12px;opacity:.34`, paper);
+        el('div', `inset:5px;border-radius:50%;background:repeating-conic-gradient(${fg} 0deg .36deg,transparent .36deg 5deg);mask:radial-gradient(closest-side,transparent 95%,black 95%)`, dial);
+        F.add(t => set(dial, { transform: `translate(-50%,-50%) rotate(${t * 11}deg) scale(${1 + 0.05 * Math.sin(t * 2 + (o.variant ?? 0))})` }));
+        return { el: paper };
+      };
+      S.word = (layer, o) => {
+        const a = o.at, b = o.until ?? 1e9;
+        const size = Math.min(F.px(o.size ?? 200), (o.maxW ?? F.W * 0.86) * 100 / textW(o.text, '700 100px ' + fonts.display));
+        const d = el('div', `left:${o.x ?? F.W/2}px;top:${o.y ?? F.H/2}px;font:700 ${size}px/1.1 ${fonts.display};white-space:nowrap;color:${o.color ?? fg}`, layer);
+        d.textContent = o.text;
+        F.text(d, o.kind ?? 'slam', o.text, a, b);
+        F.add(t => {
+          const u = seg(t, a - S.lead, a), v = Math.max(0, t - a - 0.08);
+          const squeeze = 0.14 * Math.cos(22 * v) * Math.exp(-10 * v);
+          set(d, { display: t >= a - S.lead && t < b ? '' : 'none', opacity: String(u),
+            transform: `translate(-50%,-50%) scale(${1 + squeeze * 0.35},${u * (1 - squeeze)})` });
+        });
+        if (o.sfx !== false) F.sfx(a + 0.08, 'spring', 0.48);
+        return { el: d, text: d };
+      };
+      S.accent = (layer, o) => {
+        const r = F.px(o.size ?? 216), pin = el('div', `left:${o.x ?? F.W/2}px;top:${o.y ?? F.H/2}px;width:${r/7}px;height:${r/7}px;border-radius:50%;background:${accent}`, layer);
+        win(F, pin, o.at, o.until ?? F.duration);
+        F.add(t => {
+          const a = (t - o.at) * Math.PI;
+          set(pin, { transform: `translate(-50%,-50%) translate(${r * 1.6 * Math.cos(a)}px,${r * 0.74 * Math.sin(a)}px)` });
+        });
+        return { el: pin };
+      };
+      S.wipe = ({ cover }) => {
+        F.transition(cover - 0.32, cover + 0.42);
+        F.cut(cover); // Both halves meet before the underlying scene switches.
+        for (const side of [-1, 1]) {
+          const half = el('div', `top:0;bottom:0;width:50%;${side < 0 ? 'left' : 'right'}:0;background:${bg};border-${side < 0 ? 'right' : 'left'}:2px solid ${accent};z-index:800`, F.stage);
+          F.add(t => {
+            const u = seg(t, cover - 0.32, cover - 0.04, E.cubicInOut) - seg(t, cover + 0.04, cover + 0.42, E.expoOut);
+            set(half, { display: u > 0 ? '' : 'none', transform: `translateX(${side * 100 * (1 - u)}%)` });
+          });
+        }
+        F.sfx(cover, 'separate', 0.65);
+        return { show: cover, hide: cover };
+      };
+      S.end = (layer, o) => P.endcard(F, layer, { at: o.at, logo: { text: o.title, font: fonts.display, weight: 700, size: F.portrait ? 170 : 220 }, tagline: o.tagline, url: o.url, bg: 'transparent', color: fg });
+      return S;
+    }
+  });
+
   // ======================= Brand colour applied to each style's material (used by P.kit.brand) =======================
   // launch and ASCII have grounds, so the brand colour becomes the accent; ink only has ink and vermilion, unchanged.
   KITS.bauhaus.tint = (c) => {   // constructivism: a dark enough brand colour replaces red (the main colour); a too-light one (yellow, light green) becomes the accent, red and black stay
