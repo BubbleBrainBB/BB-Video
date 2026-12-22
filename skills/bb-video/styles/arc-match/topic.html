@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Arc match</title>
+<style>body{margin:0;background:#111}#stage{position:relative;overflow:hidden}</style>
+<script src="lib/core.js"></script>
+<script src="lib/promo.js"></script>
+<script src="lib/arc-match.js"></script>
+</head><body><div id="stage"></div><script>
+// Source the user's subject first. Each row pairs two locally captured views.
+// {beat:0, above:'shots/source.jpg', below:'shots/result.jpg', text:'…', color:'#171D2B',
+//  top:{focus:[.5,.42]}, bottom:{crop:[0,.5,1,.5]}}
+const story = [];
+const bpm = 120, beats = 40;
+PROMO.compose({
+  bpm, duration: beats*60/bpm, grain:false, cover:1,
+  async build(F) {
+    if (!story.length) throw Error('先按主题选材，在 index.html 填写 story，并将来源写入 brief.md。Add subject images to story and record their sources in brief.md.');
+    const load = async path => {
+      const img = new Image();
+      img.src = path;
+      await img.decode();
+      return img;
+    };
+    const arc = PROMO.arcMatch(F);
+    const shots = await Promise.all(story.map(async row => {
+      const [a,b] = await Promise.all([load(row.above), load(row.below)]);
+      return {beat:row.beat, draw(v) {
+        const gap = F.portrait ? 144 : 111;
+        v.g.fillStyle = row.color || '#171D2B';
+        v.g.fillRect(0,0,v.w,v.h);
+        v.above(box => v.cover(a, {box, zoom:1+.06*v.u, ...row.top}));
+        v.below(box => v.cover(b, {box, zoom:1.08-.06*v.u, ...row.bottom}), gap);
+        v.type(row.text, {offset:gap*.75, ink:row.ink || '#fff9f0', size:gap*.62});
+      }};
+    }));
+    for(const [i,row] of story.entries()){
+      const at = F.beat(row.beat);
+      F.fact(row.text,at,F.beat(story[i+1]?.beat ?? beats));
+      F.sfx(at,'vowel',.56,{cut:true,midi:row.midi ?? [69,74,71,66][i%4]});
+    }
+    [1,2,2,3,1].forEach((energy,i)=>F.section(F.beat(i*beats/5),energy));
+    arc.reel({shots, crest:.44, radius:({beat})=>1.45-.5*beat/beats});
+  }
+});
+</script></body></html>

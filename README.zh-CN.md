@@ -8,7 +8,7 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-97ca00" alt="MIT license"></a>
-<a href="#风格画廊"><img src="https://img.shields.io/badge/%E9%A3%8E%E6%A0%BC-47%20%E7%A7%8D-fe7d37" alt="47 种风格"></a>
+<a href="#风格画廊"><img src="https://img.shields.io/badge/%E9%A3%8E%E6%A0%BC-48%20%E7%A7%8D-fe7d37" alt="48 种风格"></a>
 <a href="#安装与环境"><img src="https://img.shields.io/badge/npm%20%E4%BE%9D%E8%B5%96-0-44cc11" alt="没有 npm 依赖"></a>
 <a href="#能做什么"><img src="https://img.shields.io/badge/%E7%94%BB%E5%B9%85-16%3A9%20%C2%B7%209%3A16-007ec6" alt="横屏 16:9，竖屏 9:16"></a>
 <a href="README.md"><img src="https://img.shields.io/badge/README-English-8250df" alt="English README"></a>
@@ -58,11 +58,13 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 <!-- gallery:start -->
 ## 风格画廊
 
-**新增 [Y2K 千禧年数码](skills/bb-video/styles/y2k/STYLE.md)**　用 `--style y2k` 在本地渲染《电子花园》，体验粉色数码相机、镭射光盘和快门分屏。
+**新增 [弧线匹配剪辑 Arc match](examples/arc-match/)**　根据主题找素材，让不同画面在同一条弧线上交接。用 `--style arc-match --topic "主题或网址"` 创建主题工程。省略 `--topic` 可体验《万物有弧》。[看动图](examples/arc-match/preview.gif) · [风格说明](skills/bb-video/styles/arc-match/STYLE.md)
+
+**[Y2K 千禧年数码](skills/bb-video/styles/y2k/STYLE.md)**　用 `--style y2k` 在本地渲染《电子花园》，体验粉色数码相机、镭射光盘和快门分屏。
 
 **[信号故障 Glitch](skills/bb-video/styles/glitch/STYLE.md)**　用 `--style glitch` 在本地体验 8 秒示例，红、青两路波形短暂错位，随后踩着节拍重新同步。
 
-共 47 种风格。已有 44 支完整视频可在 [samples 发布页](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples) 播放或下载。[动态印刷](examples/kinetic-print/) 提供本地渲染示例。每组第一排是 7 秒动图，其余是静态封面。展开各组可查看说明和来源。旁白以中文为主。
+共 48 种风格。已有 44 支完整视频可在 [samples 发布页](https://github.com/BubbleBrainBB/BB-Video/releases/tag/samples) 播放或下载。[动态印刷](examples/kinetic-print/) 提供本地渲染示例。每组第一排是 7 秒动图，其余是静态封面。展开各组可查看说明和来源。旁白以中文为主。
 
 ### 手绘与笔触 · 9 种
 

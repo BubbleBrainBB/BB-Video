@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // new.mjs: create a new promo project
-// Usage: node new.mjs <project dir> [--title name] [--style origami | pop | op | cutout | ascii | shadow | bauhaus | pixel | chat | toy3d | newsreel | filmroom | mystery | isometric | trailer | dossier | manga | map | swiss | lumen | blueprint | collage | grain | storybook | tapestry | parable | pencil | drawnworld | goldenage | rubberhose | supercut | cutaway | watercolour | marker | impressionist | popup | hudson | monolith | tableau | tarot | y2k | kinetic-print | glitch] [--quick]
+// Usage: node new.mjs <project dir> [--title name] [--style origami | pop | op | cutout | ascii | shadow | bauhaus | pixel | chat | toy3d | newsreel | filmroom | mystery | isometric | trailer | dossier | manga | map | swiss | lumen | blueprint | collage | grain | storybook | tapestry | parable | pencil | drawnworld | goldenage | rubberhose | supercut | cutaway | watercolour | marker | impressionist | popup | hudson | monolith | tableau | tarot | y2k | kinetic-print | glitch | arc-match] [--quick]
 //       --style: visual style (a folder name under styles/); omitted = the default launch motion. The style's index.html / sound.js replace the generic skeleton
+//       --style arc-match --topic <subject or URL>: start with a blank subject shot list instead of the artwork study
 //       --quick: quick mode (use with --style): index.html becomes the "write a script, PROMO.film renders it" skeleton, fonts taken from the style (references/kit.md)
 //       node new.mjs <project dir> --update-lib     only refresh lib/ (after a runtime update)
 import fs from 'node:fs';
@@ -22,7 +23,7 @@ fs.cpSync(path.join(skill, '..', 'core', 'runtime', 'core.js'), path.join(lib, '
 const BOARDS = { whiteboard: { files: ['whiteboard.js', 'whiteboard.css', 'media.js'], fonts: 'fonts.css' }, riso: { files: ['riso.js', 'riso.css', 'media.js'], fonts: 'fonts-riso.css' }, ink: { files: ['ink.js', 'ink.css', 'media.js'], fonts: 'fonts-ink.css' } };
 const boardStyle = opt('style', null) && BOARDS[opt('style')] ? opt('style') : Object.keys(BOARDS).find((k) => fs.existsSync(path.join(lib, `${k}.js`)));
 if (boardStyle) { const ert = path.join(skill, '..', 'explainer', 'runtime'); for (const f of BOARDS[boardStyle].files) fs.cpSync(path.join(ert, f), path.join(lib, f)); fs.cpSync(path.join(ert, BOARDS[boardStyle].fonts), path.join(lib, 'fonts.css')); }
-for (const f of ['promo.js', 'origami.js', 'pop.js', 'op.js', 'cutout.js', 'ascii.js', 'shadow.js', 'bauhaus.js', 'pixel.js', 'chat.js', 'toy3d.js', 'newsreel.js', 'filmroom.js', 'mystery.js', 'isometric.js', 'trailer.js', 'dossier.js', 'manga.js', 'map.js', 'swiss.js', 'lumen.js', 'blueprint.js', 'collage.js', 'grain.js', 'storybook.js', 'tapestry.js', 'parable.js', 'pencil.js', 'drawnworld.js', 'goldenage.js', 'rubberhose.js', 'supercut.js', 'cutaway.js', 'watercolour.js', 'marker.js', 'impressionist.js', 'popup.js', 'hudson.js', 'monolith.js', 'tableau.js', 'tarot.js', 'y2k.js', 'y2k-camera.js', 'kinetic-print.js', 'glitch.js', 'kit.js', 'formats.js']) fs.cpSync(path.join(skill, 'runtime', f), path.join(lib, f));
+for (const f of ['promo.js', 'origami.js', 'pop.js', 'op.js', 'cutout.js', 'ascii.js', 'shadow.js', 'bauhaus.js', 'pixel.js', 'chat.js', 'toy3d.js', 'newsreel.js', 'filmroom.js', 'mystery.js', 'isometric.js', 'trailer.js', 'dossier.js', 'manga.js', 'map.js', 'swiss.js', 'lumen.js', 'blueprint.js', 'collage.js', 'grain.js', 'storybook.js', 'tapestry.js', 'parable.js', 'pencil.js', 'drawnworld.js', 'goldenage.js', 'rubberhose.js', 'supercut.js', 'cutaway.js', 'watercolour.js', 'marker.js', 'impressionist.js', 'popup.js', 'hudson.js', 'monolith.js', 'tableau.js', 'tarot.js', 'y2k.js', 'y2k-camera.js', 'kinetic-print.js', 'glitch.js', 'arc-match.js', 'kit.js', 'formats.js']) fs.cpSync(path.join(skill, 'runtime', f), path.join(lib, f));
 // Only the native Y2K starter uses the optional 3D camera. Keep its modules local.
 const y2kFlag = path.join(lib, 'y2k-three.js');
 if (args.includes('--update-lib') ? fs.existsSync(y2kFlag) :
@@ -59,8 +60,24 @@ if (format && !fs.existsSync(fmtFile)) { console.error(M(`快速版没有这种�
 for (const d of ['shots', 'research', 'review', 'out', 'assets/src']) fs.mkdirSync(path.join(proj, d), { recursive: true });
 // the media manifest (photos / footage in assets/src/ → explainer/scripts/assets.mjs writes it; footage.mjs adds each file's credit)
 if (!fs.existsSync(path.join(proj, 'assets', 'manifest.js'))) fs.writeFileSync(path.join(proj, 'assets', 'manifest.js'), 'window.MEDIA_ASSETS = { images: {}, clips: {} };\n');
+// A commissioned arc film starts with a source list. Keep the study's copy out of real briefs.
+const arcTopic = style === 'arc-match' && args.includes('--topic');
+const topic = arcTopic && opt('topic', '')?.trim();
+if (arcTopic && (!topic || topic.startsWith('--') || format)) {
+  console.error(M('请给弧线原生模板指定主题：--style arc-match --topic "主题或网址"（快速版和讲解版直接用各自的脚本）', 'Use --style arc-match --topic "subject or URL" for the native template. Quick and narrated projects use their own scripts.'));
+  process.exit(1);
+}
 for (const f of ['index.html', 'brief.md', 'shots.json', 'score.js', 'sound.js', ...(style && fs.existsSync(path.join(styleDir, 'toys.js')) ? ['toys.js'] : [])]) {   // toys.js: the toy3d parts list
   // Explainers (--explain) use the explainer brief template (sources / original text / facts / common knowledge / illustration / music), not the promo product fact sheet
+  if (arcTopic && f === 'index.html') {
+    fs.copyFileSync(path.join(styleDir, 'topic.html'), path.join(proj, f));
+    continue;
+  }
+  if (style === 'arc-match' && f === 'brief.md' && (arcTopic || format) && !explain) {
+    const brief = fs.readFileSync(path.join(skill, 'templates', 'project', f), 'utf8').replaceAll('__TITLE__', () => topic || title);
+    fs.writeFileSync(path.join(proj, f), brief + M('\n## 镜头来源\n逐镜写下素材路径、来源链接、作者和它与主题的关系。\n', '\n## Shot sources\nFor each shot record its path, source, author and relevance to the subject.\n'));
+    continue;
+  }
   const src = f === 'brief.md' && explain ? path.join(skill, 'templates', 'project', 'brief-explain.md') : style && fs.existsSync(path.join(styleDir, f)) ? path.join(styleDir, f) : path.join(skill, 'templates', 'project', f);
   fs.writeFileSync(path.join(proj, f), fs.readFileSync(src, 'utf8').replaceAll('__TITLE__', title).replaceAll('__MUSIC__', M('- 垫底的配乐（score.js；说话时自动退到人声后面，只在停顿、换场、片尾出来）或者不要配乐（script.json 写 "bgm": false）', '- Background music (score.js; it drops behind the voice while someone speaks and comes up only in pauses, scene changes and the ending), or no music ("bgm": false in script.json)')));
 }

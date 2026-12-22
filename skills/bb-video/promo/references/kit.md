@@ -301,6 +301,8 @@ Kinetic print (`kinetic-print`) supports the common kit. Use `--quick` or narrat
 
 Signal glitch (`glitch`) uses a scan-line background, split-channel headlines and dark transitions in quick and narrated projects. For timed distortion on images or drawings, use `PROMO.glitch(F).plate(draw, pulses)` in the [native starter](../../styles/glitch/STYLE.md). Keep captions outside the distorted layer.
 
+Arc match cuts (`arc-match`) use curved serif headlines and a shared edge between scenes. In quick or narrated films pass `kit: {images: ['shots/source.jpg','shots/result.jpg']}` to put local subject artwork on the arc. Otherwise it carries just the accent colour. For a continuous sequence use the [topic starter](../../styles/arc-match/topic.html) and [sourcing and drawing guide](../../styles/arc-match/STYLE.md).
+
 ## Adding a style
 
 1. Write `../styles/<name>/STYLE.md` from `../styles/TEMPLATE.md` (Chinese version: `../styles/TEMPLATE.zh.md`), and make `runtime/<name>.js`, the starter page, sound and score.

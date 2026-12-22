@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>__TITLE__</title>
+<style>body{margin:0;background:#101619}#stage{position:relative;overflow:hidden}</style>
+<script src="lib/core.js"></script>
+<script src="lib/promo.js"></script>
+<script src="lib/arc-match.js"></script>
+</head><body><div id="stage"></div><script>
+const bpm=120, zh=document.documentElement.lang.startsWith('zh');
+PROMO.compose({
+  bpm, duration:40*60/bpm, grain:false, cover:11.55,
+  build(F) {
+    const arc=PROMO.arcMatch(F);
+    arc.sequence({
+      shots:arc.plates,
+      phrases:zh ? [[17.5,21.25,'一条弧线',65],[21.25,25,'藏着',78],[25,32,'多少世界？',92]]
+                 : [[17.5,21.25,'One curve',73],[21.25,25,'How many',89],[25,32,'worlds?',122]],
+      title:zh?'万物有弧':'In the Round', name:'BB Video'
+    });
+  }
+});
+</script></body></html>

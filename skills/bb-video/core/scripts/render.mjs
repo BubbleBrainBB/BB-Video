@@ -21,6 +21,7 @@
 //   node render.mjs <project> --rhythm          re-measure the rendered video against the rhythm sheet (quick mode) → review/rhythm-*.png
 //   node render.mjs <project> --scan [--aspect]  re-run the frame check (jumps, flashes, frozen frames, dead air) on the rendered video, no re-render
 // Options: --workers 4  --fps 30  --out file  --no-audio  --html page  --offline  --force  --frame-timeout 60 (if a frame takes longer than this many seconds, retake it on a fresh page)
+// --software: render without GPU acceleration for image-heavy 2D films on machines with unreliable GPU frames.
 //   --encoder auto|nvenc|cpu (default auto: uses h264_nvenc when available and falls back to libx264; also configurable via BB_ENCODER)  --cq 16 (NVENC quality)
 //   --blur 6     motion blur: 6 sub-frames per frame in a 180° shutter (promo finals default 6; everything else 1 = off)
 //   --poster     put the cover frame (compose's cover) at frame 0
@@ -165,6 +166,7 @@ async function launch() {
     '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', '--mute-audio',
     '--allow-file-access-from-files', '--force-color-profile=srgb', '--font-render-hinting=none',
     '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
+    ...(flag('software') ? ['--disable-gpu', '--disable-accelerated-2d-canvas'] : []),
     'about:blank',
   ], { stdio: 'ignore' });
   const portFile = path.join(dir, 'DevToolsActivePort');

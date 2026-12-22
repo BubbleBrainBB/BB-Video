@@ -2546,6 +2546,67 @@
     }
   });
 
+  // Keep a common tangent across cues. The native starter also changes the material on each cut.
+  P.kit.register('arc-match', {
+    runtime: 'arcMatch', file: 'arc-match',
+    theme: {
+      ...P.kit.ground('launch', 'dark'), bg: '#101619', fg: '#f9efdf', accent: '#ffab69',
+      fonts: { display: 'Baskerville, "Songti SC", "Noto Serif CJK SC", serif', serif: 'Baskerville, "Songti SC", serif', sans: 'system-ui, sans-serif' }
+    },
+    tint: c => ({ theme: { accent: c }, color: c }),
+    make(F, opt) {
+      const S = KITS.launch.make(F, opt), arc = P.arcMatch(F), { fg, fonts, accent } = F.theme;
+      S.raw = arc;
+      F.sfx(0, 'vowel', .28, { midi: 66 });
+      S.bg = (layer, o = {}) => {
+        const v = o.variant ?? 0, images = opt.images || [];
+        const bg = el('div', `inset:0;background:${F.theme.bg};overflow:hidden`, layer);
+        const r = 1.22 * F.W;
+        const edge = el('div', `top:71%;left:50%;width:${r*2}px;height:${r*2}px;border-radius:50%;border:2px solid ${accent};overflow:hidden;background:linear-gradient(${accent}33,transparent 17%)`, bg);
+        if (images.length) {
+          const art = el('img', `top:0;left:50%;width:${F.W * 1.14}px;height:${F.H * .36}px;transform:translateX(-50%);object-fit:cover;opacity:.64`, edge);
+          art.src = images[v % images.length];
+        }
+        F.add(t => set(edge, { transform: `translate(-50%,${.026 * F.H * Math.sin(t * 1.6 + v)}px)` }));
+        return { el: bg };
+      };
+      S.word = (layer, o) => {
+        const a = o.at, b = o.until ?? 1e9, font = fonts.display, text = String(o.text);
+        const maxW = o.maxW ?? F.W * .84;
+        const em = Math.max(.5, textW(text, '600 100px ' + font) / 100 + .035 * Array.from(text).length);
+        const size = Math.min(F.px(o.size ?? 166), maxW / (em + .38));
+        const w = Math.ceil(size * (em + .38)), radius = Math.max(F.W * .82, w * 1.8);
+        const h = Math.ceil(size * 1.35 + w * w / (8 * radius));
+        const d = el('canvas', `left:${o.x ?? F.W / 2}px;top:${o.y ?? F.H / 2}px;font:600 ${size}px ${font};color:${o.color ?? fg}`, layer);
+        d.width = w; d.height = h;
+        arc.curve(d.getContext('2d'), text, { x: w / 2, y: size, radius, font, size, maxWidth: size * em, ink: o.color ?? fg });
+        F.text(d, o.kind ?? 'slam', text, a, b);
+        F.appear(a);
+        F.add(t => set(d, { display: t >= a && t < b ? '' : 'none',
+          transform: `translate(-50%,-50%) scale(${.91 + .09 * seg(t, a, a + 1.15)})` }));
+        if (o.sfx !== false) F.sfx(a, 'vowel', .44, { midi: (o.variant ?? 0) % 2 ? 74 : 69 });
+        return { el: d, text: d };
+      };
+      S.accent = (layer, o) => {
+        const r = F.W * .87;
+        const d = el('div', `left:50%;top:${o.y ?? F.H / 2}px;width:${2*r}px;height:${2*r}px;border:3px solid ${accent};border-radius:50%;pointer-events:none`, layer);
+        F.add(t => {
+          const u = seg(t, o.at, o.at + .65);
+          set(d, { display: u > 0 && u < 1 ? '' : 'none', opacity: String(.75 * (1-u)),
+            transform: `translate(-50%,${F.px(105 + 85*u)}px)` });
+        });
+        return { el: d };
+      };
+      S.wipe = ({ cover }) => {
+        F.cut(cover);
+        F.sfx(cover, 'vowel', .46, { midi: 66, cut: true });
+        return { show: cover, hide: cover };
+      };
+      S.end = (layer, o) => P.endcard(F, layer, { at: o.at, logo: { text: o.title, font: fonts.display, weight: 600, size: F.portrait ? 154 : 188 }, tagline: o.tagline, url: o.url, bg: 'transparent', color: fg });
+      return S;
+    }
+  });
+
   // ======================= Brand colour applied to each style's material (used by P.kit.brand) =======================
   // launch and ASCII have grounds, so the brand colour becomes the accent; ink only has ink and vermilion, unchanged.
   KITS.bauhaus.tint = (c) => {   // constructivism: a dark enough brand colour replaces red (the main colour); a too-light one (yellow, light green) becomes the accent, red and black stay
