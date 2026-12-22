@@ -163,7 +163,7 @@
       }
     };
     const ink='#201a18', paper='#f3e1ba';
-    if (typeof name==='function') {name(g,a);return;}
+    if (typeof name==='function') return name(g,a);
     if (name==='nectar' || name==='wine' || name==='seafoam') {
       const gold=name==='nectar', red=name==='wine';
       base(stops(g.createLinearGradient(-X,-Y,X,0), gold?['#0b141a','#202524','#080a10']:['#090b0e','#18101b','#100e12']));
@@ -383,13 +383,170 @@
       field=Float32Array.from({length:65536},()=>2*r()-1);
     }
     g.translate(X,Y);
-    drawPlate(material,{g,w:X*2,h:Y*2,X,Y,R,edge,rng});
+    // A photo keeps its own curvature: the type, the roll and the zoom all follow the radius it returns.
+    const own=drawPlate(material,{g,w:X*2,h:Y*2,X,Y,R,edge,rng});
     // A few elongated flecks belong to the stock and move with it.
     for(let i=0;i<370;i++){
       const x=(rng()*2-1)*X, y=(rng()*2-1)*Y;
       path(g,i%2?'#fce8c234':'#11061938',rng()*1.5+.2,p=>{p.moveTo(x,y);p.lineTo(x+rng()**9*18,y+4*rng());});
     }
-    return {image:g.canvas,unit,R,X,Y};
+    return {image:g.canvas,unit,R:own>0?own:R,X,Y};
+  }
+  // ---- Photographs whose own edge is the arc ----
+  // Circle through three points, in image pixels.
+  function circle([ax,ay],[bx,by],[cx,cy]) {
+    const d=2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by));
+    if(abs(d)<1e-6)return null;
+    const a=ax*ax+ay*ay,b=bx*bx+by*by,c=cx*cx+cy*cy;
+    const x=(a*(by-cy)+b*(cy-ay)+c*(ay-by))/d, y=(a*(cx-bx)+b*(ax-cx)+c*(bx-ax))/d;
+    return {x,y,r:sqrt((ax-x)**2+(ay-y)**2)};
+  }
+  // Three points read off a picture by eye are a percent or two out, which shows as a jump at the cut.
+  // Slide each one along its radius until the circle through them lies on the strongest continuous edge nearby.
+  function snapArc(image,pts,reach) {
+    const iw=image.naturalWidth||image.width, ih=image.naturalHeight||image.height;
+    const k=min(1,900/max(iw,ih)), W=max(8,Math.round(iw*k)), H=max(8,Math.round(ih*k));
+    const g=surface(W,H,true);
+    g.filter='blur(1.1px)';g.drawImage(image,0,0,W,H);
+    const d=g.getImageData(0,0,W,H).data, c0=circle(...pts.map(([x,y])=>[x*W,y*H]));
+    if(!c0)return pts;
+    const at=(x,y,ch)=>d[(min(H-1,max(0,y|0))*W+min(W-1,max(0,x|0)))*4+ch];
+    const ang=pts.map(([x,y])=>Math.atan2(y*H-c0.y,x*W-c0.x));
+    const turn=a=>Math.atan2(sin(a),cos(a)), a0=ang[1], from=turn(ang[0]-a0), to=turn(ang[2]-a0);
+    const score=c=>{
+      let n=0,sum=[0,0,0],all=0;
+      for(let i=0;i<=56;i++){
+        const a=a0+from+(to-from)*i/56, x=cos(a), y=sin(a);
+        const px=c.x+c.r*x, py=c.y+c.r*y;
+        if(px<3||py<3||px>W-4||py>H-4)continue;
+        n++;let top=0;
+        for(let ch=0;ch<3;ch++){
+          const e=max(-70,min(70,at(px+2*x,py+2*y,ch)-at(px-2*x,py-2*y,ch)));
+          sum[ch]+=e;top=max(top,abs(e));
+        }
+        all+=top;
+      }
+      return n<20?-1:(.7*max(...sum.map(abs))+.3*all)/n;
+    };
+    const place=o=>circle(...ang.map((a,i)=>{
+      const [x,y]=[pts[i][0]*W,pts[i][1]*H];return [x+cos(a)*o[i],y+sin(a)*o[i]];
+    }));
+    let best=[0,0,0], top=-1;
+    const span=reach*max(W,H);
+    for(const [range,step] of [[span,span/7],[span/7,span/28],[span/28,span/90]]){
+      const mid=best;
+      for(let a=-range;a<=range+1e-6;a+=step)for(let b=-range;b<=range+1e-6;b+=step)for(let c=-range;c<=range+1e-6;c+=step){
+        const o=[mid[0]+a,mid[1]+b,mid[2]+c], q=place(o);
+        if(!q)continue;
+        const v=score(q)*(1-.12*max(...o.map(abs))/span);
+        if(v>top){top=v;best=o;}
+      }
+    }
+    return pts.map(([x,y],i)=>[x+cos(ang[i])*best[i]/W,y+sin(ang[i])*best[i]/H]);
+  }
+  /* A full-frame picture registered by an edge it already contains.
+     arc: three [x,y] points in image fractions along that edge (start, crest, end). The crest goes to the top centre of
+     the frame's arc and the picture turns so the object lies below it, so any stretch of a rim will do.
+     radius multiplies the shared radius (a tighter or flatter object still shares crest and tangent).
+     cut drops everything outside the edge and lays the object on `ground` (colour or list of gradient colours);
+     ground alone fills whatever the picture does not reach. grade is a canvas filter; ramp maps lightness to a list of hexes. */
+  function photo(image,{arc,snap=.03,radius=1,cut=false,inset=3,ground,grade,ramp,shade=0,ink}={}) {
+    if(!(image?.naturalWidth||image?.width))throw Error('arc.photo needs a decoded image');
+    if(arc?.length!==3||arc.flat().some(v=>!Number.isFinite(v)))throw Error('arc.photo needs arc:[[x,y],[x,y],[x,y]], three points on the edge in image fractions');
+    if(cut&&!ground)throw Error('arc.photo: cut needs a ground colour');
+    const iw=image.naturalWidth||image.width, ih=image.naturalHeight||image.height;
+    const pts=snap?snapArc(image,arc,snap):arc;
+    const c=circle(...pts.map(([x,y])=>[x*iw,y*ih]));
+    if(!c)throw Error('arc.photo: the three points are on a straight line');
+    const lean=Math.atan2(pts[1][1]*ih-c.y,pts[1][0]*iw-c.x)+PI/2;
+    let toned=image;
+    if(ramp){
+      const g=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+      g.canvas.width=iw;g.canvas.height=ih;g.drawImage(image,0,0);
+      const d=g.getImageData(0,0,iw,ih), px=new Uint32Array(d.data.buffer), q=d.data, map=lut(ramp);
+      for(let i=0;i<px.length;i++)if(q[i*4+3]>8)px[i]=map((.3*q[i*4]+.59*q[i*4+1]+.11*q[i*4+2])/255);
+      g.putImageData(d,0,0);toned=g.canvas;
+    }
+    const fit=R=>({R:R*radius,s:R*radius/c.r});
+    // A studio backdrop or clear sky that stops short carries on in its own colours: 16 averages along each side,
+    // so noise does not smear, and dithered, because a slow 8-bit gradient this large shows as stripes.
+    const LONG=960, DEEP=160;
+    let sides;
+    function backdrop(sx,sy,sw,sh,seed) {
+      const flat=sh===3, n=flat?sw:sh, q=surface(sw,sh,true);
+      q.drawImage(toned,sx,sy,sw,sh,0,0,sw,sh);
+      const d=q.getImageData(0,0,sw,sh).data, mean=[];
+      for(let c=0;c<16;c++){
+        const a=floor(n*c/16), b=max(a+1,floor(n*(c+1)/16)), m=[0,0,0];
+        for(let i=a;i<b;i++)for(let j=0;j<3;j++)for(let ch=0;ch<3;ch++)m[ch]+=d[4*(flat?j*sw+i:i*sw+j)+ch];
+        mean.push(m.map(v=>v/(3*(b-a))));
+      }
+      const W=flat?LONG:DEEP, H=flat?DEEP:LONG, g=surface(W,H), o=g.createImageData(W,H), r=EV.rng(seed);
+      for(let i=0;i<LONG;i++){
+        const u=min(15,max(0,16*(i+.5)/LONG-.5)), k=min(14,floor(u)), f=u-k;
+        const v=mean[k].map((a,ch)=>a+(mean[k+1][ch]-a)*f);
+        for(let j=0;j<DEEP;j++){
+          const at=4*(flat?j*W+i:i*W+j), e=2.4*(r()+r()-1);
+          for(let ch=0;ch<3;ch++)o.data[at+ch]=v[ch]+e+r()-.5;
+          o.data[at+3]=255;
+        }
+      }
+      g.putImageData(o,0,0);
+      return g.canvas;
+    }
+    function carryOn(g) {
+      const far=max(iw,ih)*2, step=DEEP*max(iw,ih)/LONG;
+      sides=sides||[backdrop(0,0,3,ih,11),backdrop(iw-3,0,3,ih,12),backdrop(0,0,iw,3,13),backdrop(0,ih-3,iw,3,14)];
+      for(let d=0;d<far;d+=step){
+        g.drawImage(sides[0],-d-step+2,0,step+2,ih);
+        g.drawImage(sides[1],iw+d-2,0,step+2,ih);
+      }
+      for(let d=0;d<far;d+=step){
+        g.drawImage(sides[2],0,-d-step+2,iw,step+2);
+        g.drawImage(sides[3],0,ih+d-2,iw,step+2);
+      }
+    }
+    const paint=(g,{X,Y,R})=>{
+      const {R:own,s}=fit(R);
+      const list=[].concat(ground||'#101619');
+      g.fillStyle=list.length>1?stops(g.createLinearGradient(0,-Y*.6,0,60),list):list[0];
+      g.fillRect(-X,-Y,2*X,2*Y);
+      g.save();
+      if(cut){g.beginPath();g.arc(0,own,own-inset,0,TAU);g.clip();}
+      if(grade)g.filter=grade;
+      g.imageSmoothingQuality='high';
+      g.translate(0,own);g.rotate(-lean);g.scale(s,s);
+      g.translate(-c.x,-c.y);
+      if(!ground)carryOn(g);
+      g.drawImage(toned,0,0);
+      g.restore();
+      if(shade){ // falls away from the rim, so a flat cut-out still has a body
+        g.save();g.beginPath();g.arc(0,own,own-(cut?inset:0),0,TAU);g.clip();
+        g.fillStyle=stops(g.createLinearGradient(0,0,0,Y),['rgba(0,0,0,0)','rgba(8,6,10,'+shade+')']);
+        g.fillRect(-X,-Y,2*X,2*Y);g.restore();
+      }
+      return own;
+    };
+    // What a still cannot show by itself: empty corners and enlargement past the pixels that exist.
+    paint.inspect=({R,w,h})=>{
+      const {R:own,s}=fit(R), out=[];
+      if(s>3)out.push('enlarged '+s.toFixed(1)+'×, will look soft: use a larger original or a smaller radius');
+      const inside=(x,y)=>{
+        const a=lean, dx=x/s, dy=(y-own)/s;
+        const u=c.x+dx*cos(a)-dy*sin(a), v=c.y+dx*sin(a)+dy*cos(a);
+        return u>=0&&v>=0&&u<=iw&&v<=ih;
+      };
+      let miss=0,n=0;
+      for(let i=0;i<=24;i++)for(let j=0;j<=24;j++){
+        const x=(i/24-.5)*w, y=h*(j/24-.49);
+        if(cut&&x*x+(y-own)**2>own*own)continue;
+        n++;if(!inside(x,y))miss++;
+      }
+      if(miss/n>(cut?0:.2))out.push(Math.round(100*miss/n)+'% of the frame lies outside the picture: raise radius, use another stretch of the edge, or cut it out onto a ground');
+      return out;
+    };
+    paint.ink=ink;paint.arc=pts;
+    return paint;
   }
   // A film grain tile changes independently of the surface. Avoid 2MP readbacks per frame.
   function stock() {
@@ -519,7 +676,15 @@
       g.translate(w/2,o.top);g.scale(unit*o.zoom,unit*o.zoom);
       g.translate(0,R);g.rotate(o.roll);g.translate(0,-R);
       // The final pull-back can reveal more sky than a normal cut.
-      if(z.material!=='dawn' && o.top>h*.58)g.drawImage(image,0,0,image.width,1,-X,-Y-2*h,image.width,2*h+1);
+      if(z.material!=='dawn' && o.top>h*.58){
+        if(typeof z.material==='function'){ // one stretched row of a photograph shows as stripes: mirror a band of its sky
+          const band=min(160,image.height);
+          for(let i=0;i*band<2*h;i++){
+            g.save();g.translate(-X,-Y-i*band);if(i%2)g.translate(0,-band);else g.scale(1,-1);
+            g.drawImage(image,0,0,image.width,band,0,-1,image.width,band+1);g.restore();
+          }
+        }else g.drawImage(image,0,0,image.width,1,-X,-Y-2*h,image.width,2*h+1);
+      }
       g.drawImage(image,-X,-Y);
       if(o.light>0){
         // The sun and its flare share a point on the rolling plate.
@@ -545,61 +710,69 @@
       });
       return {el:g.canvas};
     }
-    // 32 beats of cuts, then a four-second release. The title can bridge a cut.
-    function sequence({shots,phrases=[],title='',name='',url='',mark,notes=pitch}={}){
+    // Cuts, then an eight-beat release (32 + 8 in the 20-second study). The title can bridge a cut.
+    // radius: [first, last] in 1920-wide units. Photographs hold up best around [3400,1500].
+    function sequence({shots,phrases=[],title='',name='',url='',mark,notes=pitch,radius=[6080,1870],guide=false}={}){
+      const C=Math.round(((F.duration-F.offset)/F.B-8)*4)/4;
+      if(!(C>=8))throw Error('Arc match needs at least 16 beats: 8 or more of cuts and 8 for the release');
       if(!notes.length) throw Error('Arc match needs a pitched note for the first cut');
-      if(!shots?.length || shots[0][0]!==0 || shots.some(([b],i)=>!Number.isFinite(b) || b>=32 || (i&&b<=shots[i-1][0])))
-        throw Error('Arc match needs ascending cut beats from 0 to <32');
+      if(!shots?.length || shots[0][0]!==0 || shots.some(([b],i)=>!Number.isFinite(b) || b>=C || (i&&b<=shots[i-1][0])))
+        throw Error('Arc match needs ascending cut beats from 0 to <'+C);
       const {g,film}=screen(F.stage);
       const T=b=>F.beat(b), A=F.B;
       const scale=pt?.62:w===h?.74:1, lift=pt?.47:.488;
-      const cuts=shots.map(([b,m,ink=light],i)=>{
-        const a=T(b),end=T(shots[i+1]?.[0]??32);
-        const R=Math.round(scale*(6080-4210*Math.pow(b/32,.87)));
+      const cuts=shots.map(([b,m,ink=m.ink??light],i)=>{
+        const a=T(b),end=T(shots[i+1]?.[0]??C);
+        const R=Math.round(scale*(radius[0]-(radius[0]-radius[1])*Math.pow(b/C,.87)));
         if(i)F.cut(a);
         F.info('shape',a,end);
-        F.sfx(a,'vowel',b>26?.43:.63,{midi:notes[i%notes.length],dur:min(.38,(end-a)*.85),pan:.18*sin(i*2.1),cut:true});
+        F.sfx(a,'vowel',b>C-6?.43:.63,{midi:notes[i%notes.length],dur:min(.38,(end-a)*.85),pan:.18*sin(i*2.1),cut:true});
         return {a,end,ink,m,R};
       });
-      F.burst(T(0),T(32),4);
-      F.cut(T(32)); F.cut(T(35));
-      for(const [b,e,n] of [[0,1,'light'],[8,2,'life'],[16,2,'ink'],[24,3,'rush'],[32,1,'return']])
+      F.burst(T(0),T(C),4);
+      F.cut(T(C)); F.cut(T(C+3));
+      for(const [b,e,n] of [[0,1,'light'],[C/4,2,'life'],[C/2,2,'ink'],[C*3/4,3,'rush'],[C,1,'return']])
         F.section(T(b),e,{name:n});
+      (F.lints??=[]).push(()=>cuts.flatMap((c,i)=>(c.m.inspect?.({R:c.R,w:w/unit,h:h/unit})||[])
+        .map(msg=>({level:'warn',t:c.a,src:'',what:'arc shot '+(i+1),msg}))));
       for(const [b,s,txt] of phrases) F.fact(txt,T(b),T(s));
-      if(title)F.fact(title,T(32),T(35));
-      if(name)F.fact(name,T(35),T(39.15));
-      if(url)F.fact(url,T(35),T(39.15));
-      for(const [b,midi] of [[1.25,74],[32,74],[33.75,69],[37,69],[38.75,66]])
-        F.sfx(T(b),'vowel',b===32?.6:.32,{midi,dur:b===32?.53:.28});
-      F.sfx(T(27),'lift',.218,{dur:5*A});
-      F.sfx(T(35),'resolve',.63);
+      if(title)F.fact(title,T(C),T(C+3));
+      if(name)F.fact(name,T(C+3),T(C+7.15));
+      if(url)F.fact(url,T(C+3),T(C+7.15));
+      for(const [b,midi] of [[1.25,74],[C,74],[C+1.75,69],[C+5,69],[C+6.75,66]])
+        F.sfx(T(b),'vowel',b===C?.6:.32,{midi,dur:b===C?.53:.28});
+      F.sfx(T(C-5),'lift',.218,{dur:5*A});
+      F.sfx(T(C+3),'resolve',.63);
       F.add(t=>{
         const b=(t-F.offset)/A;
         // Tiny epsilon pins boundary decisions to the time grid, even in an out-of-order seek.
-        if(b<32-1e-6){
+        if(b<C-1e-6){
           const i=max(0,cuts.findLastIndex(s=>t>=s.a-1e-6));
           const {a,end,m,ink,R}=cuts[i];
           const z=get(i,m,R), u=clamp((t-a)/(end-a));
           const top=(lift+.017*sin(b*PI/17))*h;
           const zoom=1+(i===0?.091:.048)*u;
           const light=m==='dawn' ? sin(PI*u)**2 : 0;
-          frame(g,z,{top,zoom,light,roll:(i%2?-1:1)*(i===0?u:u-.5)*72/R,flock:m==='marsh'?u:null});
+          // A photo turns about its own centre: scale the roll to that, or an enlarged one swings its edge into frame.
+          const turn=typeof m==='function'?z.R+z.Y/2:R;
+          frame(g,z,{top,zoom,light,roll:(i%2?-1:1)*(i===0?u:u-.5)*72/turn,flock:m==='marsh'?u:null});
           for(const [start,stop,txt,size=88] of phrases) {
             if(b<start||b>=stop)continue;
             const grow=1+.21*(b-start)/(stop-start);
-            curve(g,txt,{x:w/2,y:top-44*unit,
+            curve(g,txt,{x:w/2,y:top-(m.lift??44)*unit,
               radius:z.R*unit*zoom,size:size*grow*(pt?1.19:1),maxWidth:w*.77,ink});
           }
+          if(guide){g.strokeStyle='#00ffcc';g.lineWidth=3;g.beginPath();g.arc(w/2,top+R*unit*zoom,R*unit*zoom,PI,TAU);g.stroke();}
         }else{
-          const back=ease((b-38.35)/1.65);
+          const back=ease((b-C-6.35)/1.65);
           // Keep the horizon moving below the name even before the loop accelerates.
-          const drift=clamp((b-32)/6.35);
+          const drift=clamp((b-C)/6.35);
           const top=h*(lift+(.666-.098*drift)*(1-back));
           frame(g,get(0,shots[0][1],cuts[0].R),{top,zoom:1,roll:0});
           g.save();g.translate(w/2,h*.476-back*h*.37);
-          g.globalAlpha=1-ease((b-38.55)/.6);
+          g.globalAlpha=1-ease((b-C-6.55)/.6);
           g.textAlign='center';g.textBaseline='middle';g.fillStyle=light;
-          if(b<35-1e-6){
+          if(b<C+3-1e-6){
             const size=pt?107:87;
             g.font='600 '+size+'px '+serif;g.fillText(title,0,0,w*.82);
           }else{
@@ -617,6 +790,6 @@
       });
       return {el:g.canvas,cuts};
     }
-    return {reel,sequence,horizon,curve,plates};
+    return {reel,sequence,horizon,curve,photo,plates};
   };
 })(window.PROMO);
