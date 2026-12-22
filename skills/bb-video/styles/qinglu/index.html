@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>__TITLE__ · qinglu</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ma-shan-zheng@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/700.css">
+<style>html,body{margin:0;background:#15110b}#stage{position:relative;overflow:hidden}</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
+<script src="assets/manifest.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/promo.js"></script>
+<script src="lib/qinglu.js"></script>
+</head><body><div id="stage"></div><script>
+// __TITLE__ · blue-green landscape, on the beat (a short for a museum, a town, a tea or silk brand). Read styles/qinglu/STYLE.md first.
+// Three places and a name: the picture opens, the map says where, the road says how far, the seal closes it. Replace every label with a fact from brief.md.
+const { M: L10N } = PROMO;
+const SERIF = '"Cormorant Garamond", "Noto Serif SC", "Songti SC", serif';
+PROMO.compose({
+  bpm: 72, offset: 0, duration: 31.6, grain: false, chapters: false,
+  theme: { bg: '#a98a52', fg: '#2a2118', ink: '#2a2118', muted: '#6b5a3a', accent: '#a5301f', paper: '#b89a60', fonts: { display: SERIF, serif: SERIF, sans: SERIF } },
+  build: async (F) => {
+    const b = (n) => F.beat(n), Q = await PROMO.qinglu(F, { seed: '__TITLE__' }), PARTY = ['groom', 'trader', 'lady', 'trader', 'scholar'];
+    // 1 the mounted picture, and into it
+    const v = Q.valley({ party: PARTY, hero: 1, speed: 0.55 });
+    Q.shot({ set: v, at: 0, energy: 1, name: 'hook', cam: v.enter({ at: b(2), dur: b(8), to: 'riders' }) }).slip(L10N(['第一句', '交代人物'], ['The first line', 'who sets out']), { at: b(8), to: v.party.at(1) });
+    // 2 where: a route on the map
+    const m = Q.map({ places: { a: { at: [108.94, 34.27], size: 3.2 }, b: [104.07, 30.66] } });
+    Q.shot({ set: m, at: b(13), energy: 2, name: 'build', dir: [0.2, 1], cam: [[b(13), m.over('a', 34)], [b(20), 'all']] }).slip(L10N('起点', 'From here'), { at: b(14.5), to: m.at('a') }).brush(m.route(['a', [107.2, 33.6], [105.6, 32.3], 'b']), { at: b(16), dur: b(4), arrow: true, red: true }).slip(L10N('终点', 'to here'), { at: b(20), to: m.at('b'), red: true });
+    // 3 how: the plank road
+    const r = Q.road({ party: [...PARTY, ...PARTY], start: -1 });
+    Q.shot({ set: r, at: b(23), energy: 3, name: 'drop', dir: [-1, 0.1], cam: [[b(23), 'close'], [b(26), 'side'], [b(31), 'wide']] }).slip(L10N(['一个数字', '它的意思'], ['One number', 'what it means']), { at: b(25), x: Q.L(1600, 840), y: Q.L(130, 200), red: true });
+    // 4 the name
+    Q.shot({ set: Q.blank(), at: b(32), energy: 1, name: 'resolve', dir: [1, 0.1] }).write('__TITLE__', { at: b(33), y: Q.L(380, 760), x: Q.L(960, 540), size: Q.L(150, 120), vertical: false }).write(L10N('一句话总结', 'One line to remember'), { at: b(34), y: Q.L(600, 940), size: Q.L(64, 60), vertical: false }).seal(L10N('印', 'EST'), { at: b(35), x: Q.L(960, 540), y: Q.L(790, 1140), size: 64 });
+    F.coverAt(b(1.4));
+  },
+});
+</script></body></html>

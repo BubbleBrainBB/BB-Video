@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>__TITLE__ · qinglu</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ma-shan-zheng@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/700.css">
+<style>html,body{margin:0;background:#15110b}#stage{position:relative;overflow:hidden}</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
+<script src="assets/manifest.js"></script>
+<script src="timeline.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/promo.js"></script>
+<script src="lib/qinglu.js"></script>
+</head><body><div id="stage"></div><script>
+// __TITLE__ · blue-green landscape, narrated. Read styles/qinglu/STYLE.md first.
+// The story is told directly: start where it happens and with whoever it happens to. A real painting is not needed.
+// This skeleton opens on the mounted picture and rides into it, gives every line a place, and rolls the picture up at the end.
+// Replace the sets, the people and every label with your own; each name, date and number on screen must be in brief.md.
+const { M: L10N } = PROMO;
+const SERIF = '"Cormorant Garamond", "Noto Serif SC", "Songti SC", serif';
+PROMO.compose({
+  bpm: 60, offset: 0, grain: false, tail: 2.4,
+  captions: { font: SERIF, color: '#f7ecd2', bg: 'rgba(24,17,9,.66)' }, chapters: { color: '#c8452c', font: SERIF },
+  theme: { bg: '#a98a52', fg: '#2a2118', ink: '#2a2118', muted: '#6b5a3a', accent: '#a5301f', paper: '#b89a60', fonts: { display: SERIF, serif: SERIF, sans: SERIF } },
+  build: async (F) => {
+    const Q = await PROMO.qinglu(F, { seed: '__TITLE__' }), lines = F.T.lines.filter((l) => !l.silence), last = lines[lines.length - 1], one = lines.length === 1;
+    const PARTY = ['guard', 'scholar', 'lady', 'trader', 'guard'];   // who is on the road: emperor guard lady hood groom pale scholar monk trader, or your own in opt.cast
+
+    // line 1: the mounted picture, then into it. Tie words to the narration: F.T.word('l1', 'word')
+    const v = Q.valley({ party: PARTY, hero: 1, speed: 0.5 }), first = lines[0];
+    Q.shot({ set: v, at: 0, cam: v.enter({ at: Math.min(1.8, first.start + 0.6), dur: 6.8, to: 'bridge' }) })
+      .slip(L10N(['人物', '他是谁'], ['Who', 'one line about them']), { at: Math.max(first.start + 0.4, Math.min(first.end - 1.2, 7.4)), until: one ? undefined : first.end + 0.2, to: v.party.at(1) });
+
+    // the middle lines: one place each. A line about a route wants the map, a crowd wants ranks, a decision wants a hall
+    const PLACES = [
+      (at, l) => { const m = Q.map({ places: { a: { at: [108.94, 34.27], size: 3.2 }, b: [104.07, 30.66] } });
+        Q.shot({ set: m, at, cam: [[at, m.over('a', 34)], [Math.max(at + 2.5, l.end - 1), m.views.all]], dir: [0.2, 1] })
+          .slip(L10N('起点', 'From here'), { at: l.start + 0.3, to: m.at('a') }).brush(m.route(['a', [107.2, 33.6], [105.6, 32.3], 'b']), { at: l.start + 0.9, dur: Math.max(1, (l.end - l.start) * 0.6), arrow: true, red: true }).slip(L10N('终点', 'to here'), { at: Math.max(l.start + 1.4, l.end - 1.4), to: m.at('b'), red: true }); },
+      (at, l) => { const r = Q.road({ party: PARTY, start: -2 }); Q.shot({ set: r, at, cam: [[at, 'close'], [l.start + 2.2, 'side'], [l.end + 1, 'wide']], dir: [-1, 0.1] }).slip(L10N(['路上', '有多难走'], ['The road', 'how hard it was']), { at: l.start + 0.4, x: Q.L(1640, 860), y: Q.L(130, 190) }); },
+      (at, l) => { const h = Q.hall({ people: [{ who: 'official', x: -1.6, face: 'right', pose: [[0, 'stand'], [l.start + 0.8, 'offer']] }, { who: 'scholar', x: 1.1 }, { who: 'clerk', x: 2.4, z: -0.6 }] }); Q.shot({ set: h, at, cam: [[at, 'front'], [l.start + 1.6, 'people'], [l.end + 1, 'near']], dir: [1, -0.1] }).slip(L10N(['两个人', '在谈什么'], ['Two people', 'what they settled']), { at: l.start + 0.6, to: h.folk.at(1) }); },
+      (at, l) => { const b = Q.beacons({ lit: { at: l.start + 0.7 } }); Q.shot({ set: b, at, cam: [[at, 'ridge'], [l.end + 1, 'terrace']], night: [[at + 0.6, 0], [at + 1.7, 1]], dir: [0.2, 1] }).slip(L10N('消息', 'the news'), { at: l.start + 1.4, to: b.at(4) }); },
+      (at, l) => { const c = Q.city(); Q.shot({ set: c, at, cam: c.arrive({ at, dur: Math.max(5, Math.min(9, l.end - at)) }), dir: [-1, -0.1] }).slip(L10N(['都城', '有多大'], ['The capital', 'how big it was']), { at: l.start + 0.4, x: Q.L(300, 220), y: Q.L(150, 200) }); },
+    ];
+    lines.slice(1, -1).forEach((l, i) => PLACES[i % PLACES.length](l.start - 0.7, l));
+
+    // the last line: back on the road, and the picture closes flat behind them
+    if (!one) { const at = last.start - 0.8, w = Q.valley({ party: PARTY, hero: 1, speed: 0.5, start: -5 }), shut = Math.max(at + 1.4, last.end - 2.6);
+      Q.shot({ set: w, at, cam: w.leave({ at: shut, dur: 5.2, from: 'bridge' }), dir: [0.2, 1] }).seal(L10N('印', 'END'), { x: Q.L(1500, 760), y: Q.L(700, 1180), at: last.end + 1.1 }); }
+
+    F.section(0, 1, { name: 'open' }); if (!one) { F.section(lines[1].start - 0.7, 2, { name: 'story' }); if (lines.length > 2) F.section(last.start - 0.8, 1, { name: 'close' }); }
+    F.coverAt(1.2);
+  },
+});
+</script></body></html>
