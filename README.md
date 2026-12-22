@@ -58,7 +58,7 @@ The video follows the language of your request. Chinese and English are fully tu
 <!-- gallery:start -->
 ## Style gallery
 
-**New [Arc match cuts](examples/arc-match/)** — Match scenes from your subject along one curve. Start a project with `--style arc-match --topic "subject or URL"`. Omit `--topic` to try the 20-second study *In the Round*. [Watch the GIF](examples/arc-match/preview.gif) · [Style guide](skills/bb-video/styles/arc-match/STYLE.md)
+**New [Arc match cuts](examples/arc-match/)** — Match scenes from your subject along one curve. Start a project with `--style arc-match --topic "subject or URL"`. Omit `--topic` to try *In the Round*, a 20-second study inspired by [Anthropic’s Claude Opus 5.5 launch film](https://x.com/claudeai/status/2102435511222890900). [Watch the GIF](examples/arc-match/preview.gif) · [Style guide](skills/bb-video/styles/arc-match/STYLE.md)
 
 **[Y2K pocket chrome](skills/bb-video/styles/y2k/STYLE.md)** — Render the SPIN starter locally with `--style y2k` for a pink digital camera, iridescent CD and shutter cuts.
 

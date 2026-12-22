@@ -6,6 +6,12 @@
 
 The full film lasts 20 seconds. A pitched breath marks each change of material. The silent preview shows selected shots at their original pace. [View the poster](poster.jpg).
 
+## 创作灵感 · Inspiration
+
+《万物有弧》的灵感来自 Anthropic 的 [Claude Opus 5.5 宣传片](https://x.com/claudeai/status/2102435511222890900)。原片里，地平线、叶片的边缘和插画中的山坡先后落在同一条弧线上。我们沿用了这个剪辑创意，用代码绘制画面、创作配乐并合成音效。
+
+[Anthropic’s Claude Opus 5.5 launch film](https://x.com/claudeai/status/2102435511222890900) inspired *In the Round*. In the launch film, the horizon, the edge of a leaf and an illustrated hillside all follow the same curve across cuts. We borrowed that editing idea and created the artwork, music and sound effects in code.
+
 ## 本地渲染 · Render locally
 
 在仓库根目录运行。使用 Node.js 18+、Chrome 或 Chromium、ffmpeg 和本地中文字体。首次运行前按仓库说明装好依赖。英文版在第一条命令后加 `--lang en`。

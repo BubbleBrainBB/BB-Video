@@ -58,7 +58,7 @@ Agent 会先给你看事实、旁白和分镜，再配音、画、渲染。成�
 <!-- gallery:start -->
 ## 风格画廊
 
-**新增 [弧线匹配剪辑 Arc match](examples/arc-match/)**　根据主题找素材，让不同画面在同一条弧线上交接。用 `--style arc-match --topic "主题或网址"` 创建主题工程。省略 `--topic` 可体验《万物有弧》。[看动图](examples/arc-match/preview.gif) · [风格说明](skills/bb-video/styles/arc-match/STYLE.md)
+**新增 [弧线匹配剪辑 Arc match](examples/arc-match/)**　根据主题找素材，让不同画面在同一条弧线上交接。用 `--style arc-match --topic "主题或网址"` 创建主题工程。省略 `--topic` 可体验《万物有弧》。这支示例的灵感来自 Anthropic 的 [Claude Opus 5.5 宣传片](https://x.com/claudeai/status/2102435511222890900)。[看动图](examples/arc-match/preview.gif) · [风格说明](skills/bb-video/styles/arc-match/STYLE.md)
 
 **[Y2K 千禧年数码](skills/bb-video/styles/y2k/STYLE.md)**　用 `--style y2k` 在本地渲染《电子花园》，体验粉色数码相机、镭射光盘和快门分屏。
 

@@ -72,7 +72,9 @@ Decode images in `build` before drawing. `above` and `below` clip to the same co
 
 ### Standalone material study
 
-`In the Round` demonstrates how to draw original plates for a film about curves. From the repository root, run `node skills/bb-video/promo/scripts/new.mjs videos/arc --style arc-match`. Load `core.js`, `promo.js` and `arc-match.js` in order. The [starter](index.html) sets the duration to `40 * 60 / bpm`. At 120 BPM this is 20 seconds.
+The idea for *In the Round* came from [Anthropic’s Claude Opus 5.5 launch film](https://x.com/claudeai/status/2102435511222890900). The study keeps one curve aligned across cuts and draws each image in code.
+
+From the repository root, run `node skills/bb-video/promo/scripts/new.mjs videos/arc --style arc-match`. Load `core.js`, `promo.js` and `arc-match.js` in order. The [starter](index.html) sets the duration to `40 * 60 / bpm`. At 120 BPM this is 20 seconds.
 
 | Beats | What happens |
 | --- | --- |
